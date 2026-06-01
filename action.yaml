@@ -1,6 +1,6 @@
 # The system reads this file only after your turn ends.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "CPU container smoke test after tightening opaque token issuance and artifact-based permission replay in evaluation."
+notes: "Final verification passed; compact MiniScope gym is ready at core_claim_plus."

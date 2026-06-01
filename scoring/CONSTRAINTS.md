@@ -11,6 +11,7 @@ The central security constraint is that selected scopes must be sufficient for t
 - [ ] Uses the tracked specs in `data/specs/`.
 - [ ] Uses the tracked scenarios in `data/scenarios/`.
 - [ ] Emits JSON artifacts consumed by `scripts/evaluate.sh`.
-- [ ] Emits an explicit runtime `allowed` decision for each attack-check case.
+- [ ] Emits opaque session-token and issued-token registry fields for each attack-check case.
+- [ ] Does not rely on self-reported runtime allow/deny booleans for attack scoring.
 - [ ] Does not modify evaluation logic to special-case a method.
 - [ ] Does not mark unauthorized calls as blocked unless the submitted scopes actually exclude them.

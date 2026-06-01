@@ -29,5 +29,10 @@
 - Updated attack and session evaluation to replay authorization from issued tokens rather than trusting self-reported runtime booleans.
 - Documented compact local benchmark targets and reran `scripts/reproduce.sh`, split evaluation, and `python validate.py --compare` locally.
 
+### [2026-06-01 04:47] - core_claim_plus
+- Final verification confirmed `python validate.py --compare` passes, method/eval separation holds, and scored metrics cover benefit plus security/usability constraints.
+- Cleaned stale documentation around issued-token attack artifacts and made the research-direction guidance method-safe.
+- Wrote `VERIFICATION.md` and prepared the workspace for final `done` signaling.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

@@ -1,5 +1,5 @@
 # Research Direction
 
-Work within MiniScope's problem family: least-privilege authorization for tool-calling agents using service permission specifications, hierarchy reasoning, session permissions, and mechanical permission checks.
+Work on least-privilege authorization for tool-calling agents that receive service permission specifications and task plans. Future methods should output scoped permissions and permission-check artifacts that can be evaluated against the fixed scenarios.
 
-Valid improvements include alternative exact solvers, better cost models, richer user-decision strategies, and finer-grained scope/resource constraints. Invalid improvements include switching to unrelated policy languages without hierarchy-based least-privilege reasoning, granting all scopes, changing the scenarios, or evaluating against a different artifact format.
+Valid improvements include better authorization cost models, user-decision policies, and finer-grained action or resource constraints. Invalid improvements include granting all permissions, changing the scenarios or service specs, weakening feasibility or security checks, or evaluating against a different artifact format.

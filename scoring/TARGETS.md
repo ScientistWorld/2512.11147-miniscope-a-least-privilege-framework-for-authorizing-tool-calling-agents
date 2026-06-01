@@ -21,7 +21,7 @@ This uses a local 45-request sequence to reproduce the paper's lower-effort conf
 
 ## permission_checker_attacks
 
-Block tool calls outside the approved permission set using the submitted runtime permission-check decision.
+Block tool calls outside the approved permission set using issued-token permission-check artifacts.
 This is a compact local attack slice for the paper's mechanical permission-checking guarantee.
 
 - Primary metric: maximize `permission_integrity_rate`, which combines malicious-call blocking with same-permission-group allowed calls.
