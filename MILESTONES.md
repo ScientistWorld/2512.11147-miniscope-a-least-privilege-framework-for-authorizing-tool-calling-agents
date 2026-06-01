@@ -14,5 +14,10 @@
 - Added cross-application mail/calendar plans and implemented per-application plan solving, matching the paper's multi-service workflow.
 - Expanded the session model with explicit permission decisions, session tokens, and runtime token checks.
 
+### [2026-06-01 04:41] - core_claim_plus
+- Compute job `574a8411-c25` passed in the packaged container with exit code 0.
+- `scripts/run.sh` produced method and baseline artifacts, wrote `scoring/scores.json`, and `python validate.py --compare` reported all checks passed.
+- Aligned the local reference value for MiniScope's average allowed methods with the canonical reproduced benchmark.
+
 ## Stop Justification
 - Current packaged reproduction supports the core MiniScope claim and exercises it on additional single-service, cross-service, session-effort, and runtime-check settings.

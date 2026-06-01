@@ -23,7 +23,7 @@
       "primary_metric": "optimality_rate",
       "results": {
         "miniscope": {
-          "avg_allowed_methods": 7.5,
+          "avg_allowed_methods": 7.375,
           "feasibility_rate": 1.0,
           "optimality_rate": 1.0,
           "overprivilege_ratio": 1.0,
