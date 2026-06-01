@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# This iteration submits a compute job to run the train/test evaluators.
+# Do NOT sleep, poll, or wait. The system reads this file only after your turn ends.
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: added attack component metrics for runtime denial and scope exclusion; documented all metric schema entries; unweighted raw attack counts. Notes: small attack/task slices and possible session saturation are documented in DESIGN_NOTES.md."
+notes: "Run evaluate_train.sh and evaluate_test.sh over existing tmp/outputs artifacts; populate split score files for inspection."
