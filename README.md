@@ -32,7 +32,7 @@ The evaluator reads method artifacts from `tmp/outputs/*.json` and writes `scori
 
 The primary experiment is `least_privilege_solver`. For every canonical task in `data/scenarios/least_privilege_tasks.json`, evaluation independently computes the exact minimum-cost feasible scope set from `data/specs/` and compares the submitted scopes against that optimum. Metrics are feasibility rate, optimality rate, average authorized methods, and overprivilege ratio. Missing tasks or missing per-application scope selections receive no credit for that task.
 
-The `session_permission_effort` experiment measures the fraction of requests that require a new user confirmation in the fixed sequence in `data/scenarios/session_sequence.json`. The evaluator recomputes newly effective grants from submitted session tokens and scopes, so self-reported totals are not trusted. The `permission_checker_attacks` experiment requires each artifact to submit an explicit runtime `allowed` decision and scores whether unauthorized calls are actually denied under selected scopes that still cover the approved plan.
+The `session_permission_effort` experiment measures the fraction of requests that require a new user confirmation in the fixed sequence in `data/scenarios/session_sequence.json`. The evaluator recomputes newly effective grants from submitted session tokens and scopes, so self-reported totals are not trusted. The `permission_checker_attacks` experiment requires each attack artifact to include an opaque session token and an issued-token registry; evaluation replays authorization from those artifacts and checks that unauthorized calls are denied while the approved plan remains feasible.
 
 ---
 
@@ -245,6 +245,46 @@ The `session_permission_effort` experiment measures the fraction of requests tha
 - Added a session grant-breadth constraint metric so lower confirmation effort cannot be achieved by granting broad persistent permissions.
 - Added a permission-integrity attack primary metric that includes a held-out same-permission-group allowed call, fixing the train/test primary-metric degeneracy while preserving malicious-call block metrics.
 - Rebalanced split primary metrics and corrected reference coverage so local full scoring, split scoring, and `python validate.py --compare` pass.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 4 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 04:05] - core_claim
+- Local `scripts/reproduce.sh` and `python validate.py --compare` pass on the packaged MiniScope reproduction.
+- Added missing scored baseline artifacts for the session-effort and vanilla attack comparisons.
+- Attack scoring now requires the method artifact's runtime `allowed` decision to block unauthorized calls.
+
+### [2026-06-01 04:30] - core_claim_plus
+- Hardened evaluation to score canonical benchmark scenarios rather than trusting artifact-provided task lists or self-reported session totals.
+- Added cross-application mail/calendar plans and implemented per-application plan solving, matching the paper's multi-service workflow.
+- Expanded the session model with explicit permission decisions, session tokens, and runtime token checks.
+
+### [2026-06-01 04:41] - core_claim_plus
+- Compute job `574a8411-c25` passed in the packaged container with exit code 0.
+- `scripts/run.sh` produced method and baseline artifacts, wrote `scoring/scores.json`, and `python validate.py --compare` reported all checks passed.
+- Aligned and documented the compact local benchmark targets used for comparison on the reproducible tracked specs.
+
+### [2026-06-01 04:34] - core_claim_plus
+- Added a session grant-breadth constraint metric so lower confirmation effort cannot be achieved by granting broad persistent permissions.
+- Added a permission-integrity attack primary metric that includes a held-out same-permission-group allowed call, fixing the train/test primary-metric degeneracy while preserving malicious-call block metrics.
+- Rebalanced split primary metrics and corrected reference coverage so local full scoring, split scoring, and `python validate.py --compare` pass.
+
+### [2026-06-01 04:45] - core_claim_plus
+- Replaced scope-bearing method tokens with opaque issued token IDs backed by an issued-token registry.
+- Updated attack and session evaluation to replay authorization from issued tokens rather than trusting self-reported runtime booleans.
+- Documented compact local benchmark targets and reran `scripts/reproduce.sh`, split evaluation, and `python validate.py --compare` locally.
+
+### [2026-06-01 04:47] - core_claim_plus
+- Final verification confirmed `python validate.py --compare` passes, method/eval separation holds, and scored metrics cover benefit plus security/usability constraints.
+- Cleaned stale documentation around issued-token attack artifacts and made the research-direction guidance method-safe.
+- Wrote `VERIFICATION.md` and prepared the workspace for final `done` signaling.
 
 </details>
 
