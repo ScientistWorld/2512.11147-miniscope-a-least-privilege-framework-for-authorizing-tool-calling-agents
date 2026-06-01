@@ -19,9 +19,16 @@
 - Added session confirmation and unauthorized-tool-call experiments.
 - MiniScope blocked all in-scope unauthorized calls and reduced confirmation rate to 40% on the fixed session sequence.
 
-### [2026-06-01 04:00] - core_claim_plus
+### [2026-06-01 03:50] - core_claim_plus
 - Audited the continuation workspace and confirmed the implementation is the paper's actual MiniScope computation rather than a surrogate.
 - Fixed `scoring/reference.json` to remove inferred baseline values that were not exact paper-reported numbers.
 - Re-ran `scripts/reproduce.sh` and `python validate.py --compare`; validation passed.
 
+### [2026-06-01 03:53] - core_claim_plus
+- Reviewed completed compute job `803bc243-8e5`.
+- The container ran `scripts/run.sh`, regenerated `scoring/scores.json`, and passed `python validate.py --compare` with exit code 0.
+- Final verified scores: least-privilege optimality 1.0, feasibility 1.0, overprivilege ratio 1.0, in-scope attack block rate 1.0, and session confirmation rate 0.40.
+
 ## Stop Justification
+
+Stopped at `core_claim_plus` because the core MiniScope computation and two additional evaluation dimensions are implemented and verified in the container. Higher milestones would require reconstructing the paper's unreleased ten-application synthetic benchmark and running paid or very large LLM baselines, which is outside the self-contained resources available for this reproduction.

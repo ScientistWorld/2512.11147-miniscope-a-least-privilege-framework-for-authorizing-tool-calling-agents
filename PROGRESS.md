@@ -14,13 +14,15 @@ Implemented MiniScope's core computational pipeline:
 
 Local smoke test via `bash scripts/reproduce.sh && python validate.py --compare` passed.
 
+Compute job `803bc243-8e5` also passed in the container with exit code 0. It ran `scripts/run.sh`, wrote `/home/user/scoring/scores.json`, and validated the workspace with `python validate.py --compare`.
+
 - `least_privilege_solver/miniscope`: optimality 1.0, feasibility 1.0, overprivilege ratio 1.0.
 - `permission_checker_attacks/miniscope`: blocked attack rate 1.0 on two in-scope unauthorized calls.
 - `session_permission_effort/miniscope`: confirmation rate 0.40 on 20 fixed session requests.
 
 ## Remaining
 
-The next useful expansion would be adding larger real API specs from public documentation and reproducing more of the paper's ten-application benchmark. The current environment targets the core claim and two additional constraints on compact tracked specs.
+The next useful expansion would be adding larger real API specs from public documentation and reproducing more of the paper's ten-application benchmark. The current environment targets the core claim and two additional constraints on compact tracked specs, and has been verified in the compute container.
 
 ## Issues
 
