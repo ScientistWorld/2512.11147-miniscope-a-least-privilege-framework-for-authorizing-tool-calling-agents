@@ -1,6 +1,5 @@
-# This iteration submits a compute job to run the train/test evaluators.
-# Do NOT sleep, poll, or wait. The system reads this file only after your turn ends.
-action: submit
+# This iteration is complete. The system reads this file only after your turn ends.
+action: done
 gpus: 0
 test: false
-notes: "Re-run split scoring after adding session authorized-method constraint and unweighting raw confirmation counts."
+notes: "Odd/even static split; 15 train metrics and 15 test metrics populated. Miniscope train/test: least-privilege optimality 1.0/1.0, attack block 1.0/1.0, confirmation rate 0.174/0.182, avg session authorized methods 10.48/9.45. Caveat: attack slices are one case each but include runtime-denial and scope-exclusion components."
