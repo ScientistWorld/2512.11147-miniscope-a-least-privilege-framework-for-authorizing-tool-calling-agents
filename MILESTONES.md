@@ -39,5 +39,10 @@
 - Regenerated train/test split scores from existing method artifacts.
 - Re-ran `python validate.py --compare`; all checks passed.
 
+### [2026-06-01 04:54] - core_claim_plus
+- Final verification removed tracked generated job and trajectory artifacts.
+- Tightened method-agnostic experiment documentation and added explicit local-substitution notes to `scoring/reference.json`.
+- Re-ran standalone, train, and test evaluation plus `python validate.py --compare`; all checks passed.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Reran scripts/reproduce.sh and python validate.py --compare on 2026-06-01 04:51 UTC; compact MiniScope gym remains ready at core_claim_plus."
+notes: "Final verification passed; cleaned generated artifacts from git and documented compact benchmark substitutions."

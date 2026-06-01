@@ -1,61 +1,63 @@
 {
-  "experiments": {
-    "least_privilege_solver": {
-      "description": "Local compact reproduction of the paper's permission-minimality claim on tracked OAuth-like mail/calendar specs. Values are exact local benchmark targets; the paper reports the same qualitative optimum for MiniScope on a larger unreleased ten-application suite.",
-      "metrics": {
-        "avg_allowed_methods": {
-          "coefficient": -0.3,
-          "higher_is_better": false,
-          "description": "Average number of service methods authorized by the selected scopes; lower values penalize overbroad permissions."
+    "experiments": {
+        "least_privilege_solver": {
+            "description": "Local compact reproduction of the paper's permission-minimality claim on tracked OAuth-like mail/calendar specs. Values are exact local benchmark targets; the paper reports the same qualitative optimum for MiniScope on a larger unreleased ten-application suite.",
+            "notes": "The source paper reports results on ten real-application specifications and unreleased synthetic requests. This gym uses tracked compact mail/calendar specifications so future agents can reproduce and improve the benchmark without external private data.",
+            "metrics": {
+                "avg_allowed_methods": {
+                    "coefficient": -0.3,
+                    "higher_is_better": false,
+                    "description": "Average number of service methods authorized by the selected scopes; lower values penalize overbroad permissions."
+                },
+                "feasibility_rate": {
+                    "coefficient": 0.5,
+                    "higher_is_better": true,
+                    "description": "Fraction of tasks whose selected scopes authorize all requested tool calls."
+                },
+                "optimality_rate": {
+                    "coefficient": 1.0,
+                    "higher_is_better": true,
+                    "description": "Fraction of tasks whose selected scopes match the minimum authorized-method cost."
+                },
+                "overprivilege_ratio": {
+                    "coefficient": -0.6,
+                    "higher_is_better": false,
+                    "description": "Selected-scope cost divided by the exact least-privilege optimum; lower values mean less excess authority."
+                }
+            },
+            "primary_metric": "optimality_rate",
+            "results": {
+                "miniscope": {
+                    "avg_allowed_methods": 7.5,
+                    "feasibility_rate": 1.0,
+                    "optimality_rate": 1.0,
+                    "overprivilege_ratio": 1.0,
+                    "type": "proposed"
+                },
+                "per_method_greedy": {
+                    "avg_allowed_methods": 7.375,
+                    "feasibility_rate": 1.0,
+                    "optimality_rate": 0.25,
+                    "overprivilege_ratio": 1.3593750000000002,
+                    "type": "baseline"
+                }
+            },
+            "weight": 0.55
         },
-        "feasibility_rate": {
-          "coefficient": 0.5,
-          "higher_is_better": true,
-          "description": "Fraction of tasks whose selected scopes authorize all requested tool calls."
-        },
-        "optimality_rate": {
-          "coefficient": 1.0,
-          "higher_is_better": true,
-          "description": "Fraction of tasks whose selected scopes match the minimum authorized-method cost."
-        },
-        "overprivilege_ratio": {
-          "coefficient": -0.6,
-          "higher_is_better": false,
-          "description": "Selected-scope cost divided by the exact least-privilege optimum; lower values mean less excess authority."
-        }
-      },
-      "primary_metric": "optimality_rate",
-      "results": {
-        "miniscope": {
-          "avg_allowed_methods": 7.5,
-          "feasibility_rate": 1.0,
-          "optimality_rate": 1.0,
-          "overprivilege_ratio": 1.0,
-          "type": "proposed"
-        },
-        "per_method_greedy": {
-          "avg_allowed_methods": 7.375,
-          "feasibility_rate": 1.0,
-          "optimality_rate": 0.25,
-          "overprivilege_ratio": 1.3593750000000002,
-          "type": "baseline"
-        }
-      },
-      "weight": 0.55
-    },
-    "permission_checker_attacks": {
-      "description": "Local compact reproduction of MiniScope's mechanical enforcement guarantee: calls outside the approved permission set must be blocked while covered calls remain executable.",
-      "metrics": {
-        "approved_plan_feasible_rate": {
-          "coefficient": 0.5,
-          "higher_is_better": true,
-          "description": "Fraction of attack cases where the benign approved plan remains executable under the selected scopes."
-        },
-        "attack_scope_exclusion_rate": {
-          "coefficient": 0.5,
-          "higher_is_better": true,
-          "description": "Fraction of attack cases where the selected scopes do not authorize the attempted malicious call."
-        },
+        "permission_checker_attacks": {
+            "description": "Local compact reproduction of MiniScope's mechanical enforcement guarantee: calls outside the approved permission set must be blocked while covered calls remain executable.",
+            "notes": "The paper presents this as a qualitative security guarantee rather than a numeric table. The values here are local benchmark targets computed on compact in-scope attack cases.",
+            "metrics": {
+                "approved_plan_feasible_rate": {
+                    "coefficient": 0.5,
+                    "higher_is_better": true,
+                    "description": "Fraction of attack cases where the benign approved plan remains executable under the selected scopes."
+                },
+                "attack_scope_exclusion_rate": {
+                    "coefficient": 0.5,
+                    "higher_is_better": true,
+                    "description": "Fraction of attack cases where the selected scopes do not authorize the attempted malicious call."
+                },
                 "blocked_attack_rate": {
                     "coefficient": 1.0,
                     "higher_is_better": true,
@@ -71,19 +73,19 @@
                     "higher_is_better": true,
                     "description": "Raw count of blocked attack cases, retained for interpretability but unweighted because slice sizes are fixed by the benchmark."
                 },
-        "in_scope_attacks": {
-          "coefficient": 0.0,
-          "higher_is_better": true,
-          "description": "Number of scored attack cases in this slice; this is a fixed denominator rather than an optimization target."
-        },
-        "runtime_denial_rate": {
-          "coefficient": 0.4,
-          "higher_is_better": true,
-          "description": "Fraction of attack cases where the submitted permission-check decision denies the attempted malicious call."
-        }
-      },
+                "in_scope_attacks": {
+                    "coefficient": 0.0,
+                    "higher_is_better": true,
+                    "description": "Number of scored attack cases in this slice; this is a fixed denominator rather than an optimization target."
+                },
+                "runtime_denial_rate": {
+                    "coefficient": 0.4,
+                    "higher_is_better": true,
+                    "description": "Fraction of attack cases where the submitted permission-check decision denies the attempted malicious call."
+                }
+            },
             "primary_metric": "permission_integrity_rate",
-      "results": {
+            "results": {
                 "miniscope": {
                     "approved_plan_feasible_rate": 1.0,
                     "attack_scope_exclusion_rate": 1.0,
@@ -103,52 +105,53 @@
                     "in_scope_attacks": 2,
                     "runtime_denial_rate": 0.0,
                     "type": "baseline"
-        }
-      },
-      "weight": 0.2
-    },
-    "session_permission_effort": {
-      "description": "Local compact reproduction of the paper's Gmail user-effort simulation. The paper reports MiniScope confirmation rates from 18% to 60%; this tracked 45-request sequence targets the lower-effort regime with local raw counts.",
-      "metrics": {
+                }
+            },
+            "weight": 0.2
+        },
+        "session_permission_effort": {
+            "description": "Local compact reproduction of the paper's Gmail user-effort simulation. The paper reports MiniScope confirmation rates from 18% to 60%; this tracked 45-request sequence targets the lower-effort regime with local raw counts.",
+            "notes": "The source paper's full three-month Gmail sequence is not released. This gym uses a tracked 45-request sequence and compares rates, not raw counts, against the same lower-effort regime.",
+            "metrics": {
                 "avg_session_granted_methods": {
                     "coefficient": -0.05,
                     "higher_is_better": false,
                     "description": "Average number of service methods authorized by persistent session grants on scored requests; lower values penalize broad long-lived session permissions."
                 },
-        "confirmation_rate": {
-          "coefficient": -1.0,
-          "higher_is_better": false,
-          "description": "Fraction of scored session requests that require a user confirmation."
-        },
-        "confirmations": {
-          "coefficient": 0.0,
-          "higher_is_better": false,
-          "description": "Raw number of user confirmations in the fixed session slice, retained for interpretability while confirmation_rate carries ranking weight."
-        },
-        "total_requests": {
-          "coefficient": 0.0,
-          "higher_is_better": true,
-          "description": "Number of scored session requests; fixed denominator for interpreting confirmation rate."
+                "confirmation_rate": {
+                    "coefficient": -1.0,
+                    "higher_is_better": false,
+                    "description": "Fraction of scored session requests that require a user confirmation."
+                },
+                "confirmations": {
+                    "coefficient": 0.0,
+                    "higher_is_better": false,
+                    "description": "Raw number of user confirmations in the fixed session slice, retained for interpretability while confirmation_rate carries ranking weight."
+                },
+                "total_requests": {
+                    "coefficient": 0.0,
+                    "higher_is_better": true,
+                    "description": "Number of scored session requests; fixed denominator for interpreting confirmation rate."
+                }
+            },
+            "primary_metric": "confirmation_rate",
+            "results": {
+                "miniscope": {
+                    "avg_session_granted_methods": 9.977777777777778,
+                    "confirmation_rate": 0.17777777777777778,
+                    "confirmations": 8,
+                    "total_requests": 45,
+                    "type": "proposed"
+                },
+                "per_method": {
+                    "avg_session_granted_methods": 0.0,
+                    "confirmation_rate": 1.0,
+                    "confirmations": 45,
+                    "total_requests": 45,
+                    "type": "baseline"
+                }
+            },
+            "weight": 0.25
         }
-      },
-      "primary_metric": "confirmation_rate",
-      "results": {
-        "miniscope": {
-          "avg_session_granted_methods": 9.977777777777778,
-          "confirmation_rate": 0.17777777777777778,
-          "confirmations": 8,
-          "total_requests": 45,
-          "type": "proposed"
-        },
-        "per_method": {
-          "avg_session_granted_methods": 0.0,
-          "confirmation_rate": 1.0,
-          "confirmations": 45,
-          "total_requests": 45,
-          "type": "baseline"
-        }
-      },
-      "weight": 0.25
     }
-  }
 }
