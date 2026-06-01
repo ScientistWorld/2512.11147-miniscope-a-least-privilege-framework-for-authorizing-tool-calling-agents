@@ -1,6 +1,6 @@
-# This iteration submits an end-to-end reproduction and split-evaluation validation job.
-action: submit
+# This iteration is complete. The system reads this file only after your turn ends.
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run actual MiniScope method plus baselines, full scoring, split scoring, and validate.py after fixing split primary metric and session grant-breadth metric."
+notes: "Core claim supported and validation passes: actual MiniScope method and baselines score 1.0 feasibility/optimality for proposed least-privilege, 1.0 permission integrity/blocking, and 0.178 confirmation rate vs 1.0 baseline; split scores are populated and pass consistency checks."

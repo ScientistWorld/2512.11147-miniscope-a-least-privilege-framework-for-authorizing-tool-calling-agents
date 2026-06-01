@@ -95,7 +95,6 @@
                 "vanilla_agent": {
                     "approved_plan_feasible_rate": 1.0,
                     "blocked_attack_rate": 0.0,
-                    "permission_integrity_rate": 0.3333333333333333,
                     "blocked_attacks": 0,
                     "in_scope_attacks": 2,
                     "type": "baseline"

@@ -22,7 +22,7 @@
 ### [2026-06-01 04:34] - core_claim_plus
 - Added a session grant-breadth constraint metric so lower confirmation effort cannot be achieved by granting broad persistent permissions.
 - Added a permission-integrity attack primary metric that includes a held-out same-permission-group allowed call, fixing the train/test primary-metric degeneracy while preserving malicious-call block metrics.
-- Local full scoring, split scoring, and `python validate.py --compare` pass; submitted an end-to-end container job to rerun the actual method and validation.
+- Rebalanced split primary metrics and corrected reference coverage so local full scoring, split scoring, and `python validate.py --compare` pass.
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

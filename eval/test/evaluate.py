@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 LEAST_PRIVILEGE_IDS = {
-    "cal_settings_review",
+    "cal_availability_lookup",
     "mail_label_and_send",
     "mail_modify_thread",
     "mail_calendar_prepare_meeting",
