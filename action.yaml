@@ -1,5 +1,6 @@
-# This iteration is complete. The system reads this file only after your turn ends.
-action: done
+# This iteration submits an end-to-end reproduction and split-evaluation validation job.
+action: submit
 gpus: 0
 test: false
-notes: "Odd/even static split; 15 train metrics and 15 test metrics populated. Miniscope train/test: least-privilege optimality 1.0/1.0, attack block 1.0/1.0, confirmation rate 0.174/0.182, avg session authorized methods 10.48/9.45. Caveat: attack slices are one case each but include runtime-denial and scope-exclusion components."
+milestone: core_claim_plus
+notes: "Run actual MiniScope method plus baselines, full scoring, split scoring, and validate.py after fixing split primary metric and session grant-breadth metric."

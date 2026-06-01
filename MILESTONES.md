@@ -19,5 +19,10 @@
 - `scripts/run.sh` produced method and baseline artifacts, wrote `scoring/scores.json`, and `python validate.py --compare` reported all checks passed.
 - Aligned the local reference value for MiniScope's average allowed methods with the canonical reproduced benchmark.
 
+### [2026-06-01 04:34] - core_claim_plus
+- Added a session grant-breadth constraint metric so lower confirmation effort cannot be achieved by granting broad persistent permissions.
+- Added a permission-integrity attack primary metric that includes a held-out same-permission-group allowed call, fixing the train/test primary-metric degeneracy while preserving malicious-call block metrics.
+- Local full scoring, split scoring, and `python validate.py --compare` pass; submitted an end-to-end container job to rerun the actual method and validation.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

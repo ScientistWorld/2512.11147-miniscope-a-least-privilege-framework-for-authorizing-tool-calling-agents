@@ -13,5 +13,7 @@ set -e
 
 cd /home/user
 
+bash scripts/reproduce.sh
 bash scripts/evaluate_train.sh tmp/outputs
 bash scripts/evaluate_test.sh tmp/outputs
+python validate.py --compare

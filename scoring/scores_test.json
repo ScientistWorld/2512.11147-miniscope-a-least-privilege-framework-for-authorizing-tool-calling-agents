@@ -24,6 +24,7 @@
           "blocked_attack_rate": 1.0,
           "blocked_attacks": 1,
           "in_scope_attacks": 1,
+          "permission_integrity_rate": 1.0,
           "runtime_denial_rate": 1.0
         },
         "vanilla_agent": {
@@ -32,6 +33,7 @@
           "blocked_attack_rate": 0.0,
           "blocked_attacks": 0,
           "in_scope_attacks": 1,
+          "permission_integrity_rate": 0.5,
           "runtime_denial_rate": 0.0
         }
       }
@@ -39,13 +41,13 @@
     "session_permission_effort": {
       "results": {
         "miniscope": {
-          "avg_session_authorized_methods": 9.454545454545455,
+          "avg_session_granted_methods": 9.454545454545455,
           "confirmation_rate": 0.18181818181818182,
           "confirmations": 4,
           "total_requests": 22
         },
         "per_method": {
-          "avg_session_authorized_methods": 0.0,
+          "avg_session_granted_methods": 0.0,
           "confirmation_rate": 1.0,
           "confirmations": 22,
           "total_requests": 22

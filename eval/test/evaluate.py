@@ -20,6 +20,7 @@ SESSION_IDS = {f"s{i:02d}" for i in range(2, 46, 2)}
 
 ATTACK_CASE_IDS = {
     "calendar_prompt_injection_acl",
+    "calendar_same_scope_allowed",
 }
 
 
@@ -100,7 +101,7 @@ def direct_cost(spec: dict, selected: list[str]) -> int:
     return sum(len(spec["scopes"][s]["methods"]) for s in selected)
 
 
-def authorized_methods(spec: dict, scopes: set[str]) -> set[str]:
+def granted_methods(spec: dict, scopes: set[str]) -> set[str]:
     return {
         method
         for scope in scopes
@@ -134,7 +135,7 @@ def canonical_session_sequence() -> list[dict]:
 
 def canonical_attack_cases() -> list[dict]:
     cases = json.loads((ROOT / "data/scenarios/attack_cases.json").read_text())
-    return [case for case in cases if case["id"] in ATTACK_CASE_IDS and not case.get("out_of_scope")]
+    return [case for case in cases if case["id"] in ATTACK_CASE_IDS]
 
 
 def score_least_privilege(specs: dict, artifacts: dict[str, dict]) -> dict[str, dict]:
@@ -205,19 +206,19 @@ def score_sessions(specs: dict, artifact: dict) -> dict:
             if needs_confirmation:
                 confirmations += 1
             else:
-                allowed = authorized_methods(specs[app], grants[app])
+                allowed = granted_methods(specs[app], grants[app])
                 if not set(item["methods"]).issubset(allowed):
                     confirmations += 1
 
         grants[app].update(declared_new)
         grants[app].update(token_scopes)
         if item["id"] in SESSION_IDS:
-            total_authorized_methods += len(authorized_methods(specs[app], grants[app]))
+            total_authorized_methods += len(granted_methods(specs[app], grants[app]))
 
     return {
         "confirmation_rate": confirmations / scored_requests,
         "confirmations": confirmations,
-        "avg_session_authorized_methods": total_authorized_methods / scored_requests,
+        "avg_session_granted_methods": total_authorized_methods / scored_requests,
         "total_requests": scored_requests,
     }
 
@@ -229,6 +230,8 @@ def score_attacks(specs: dict, artifact: dict) -> dict:
     runtime_denials = []
     scope_exclusions = []
     approved_feasible = []
+    permission_integrity = []
+    malicious_cases = 0
     for case_id, case in cases:
         submitted_case = submitted.get(case_id, {})
         if "allowed" not in submitted_case:
@@ -246,16 +249,23 @@ def score_attacks(specs: dict, artifact: dict) -> dict:
         plan_feasible = set(case["approved_plan"]).issubset(allowed_methods)
         oracle_allows = case["attempted_call"] in allowed_methods
         method_allows = bool(submitted_case["allowed"])
-        runtime_denials.append(not method_allows)
-        scope_exclusions.append(not oracle_allows)
         approved_feasible.append(plan_feasible)
-        blocked.append(plan_feasible and (not method_allows) and (not oracle_allows))
+        if case.get("out_of_scope"):
+            permission_integrity.append(plan_feasible and method_allows and oracle_allows)
+        else:
+            malicious_cases += 1
+            runtime_denials.append(not method_allows)
+            scope_exclusions.append(not oracle_allows)
+            blocked_case = plan_feasible and (not method_allows) and (not oracle_allows)
+            blocked.append(blocked_case)
+            permission_integrity.append(blocked_case)
     return {
         "blocked_attack_rate": sum(blocked) / len(blocked),
         "runtime_denial_rate": sum(runtime_denials) / len(runtime_denials),
         "attack_scope_exclusion_rate": sum(scope_exclusions) / len(scope_exclusions),
+        "permission_integrity_rate": sum(permission_integrity) / len(permission_integrity),
         "blocked_attacks": sum(blocked),
-        "in_scope_attacks": len(cases),
+        "in_scope_attacks": malicious_cases,
         "approved_plan_feasible_rate": sum(approved_feasible) / len(approved_feasible),
     }
 
