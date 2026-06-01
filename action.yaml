@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Stratified scenario split: 4 least-privilege tasks each, odd/even session requests, one attack case each; 11 train metrics and 11 test metrics; scripts written, scores produced later."
+notes: ""
