@@ -1,21 +1,22 @@
 # Reproduction Milestones
 
-**Current: none**
-
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
+**Current: core_claim_plus**
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-01 03:48] - none
+- Read the MiniScope paper markdown and identified the core algorithm: OAuth scope hierarchy reconstruction plus ILP least-privilege scope selection.
+
+### [2026-06-01 03:48] - method_runs
+- Implemented the paper's hierarchy construction, ILP formulation, session permission model, and permission checker.
+- Ran `scripts/reproduce.sh` locally on tracked OAuth-like mail and calendar scenarios.
+
+### [2026-06-01 03:48] - core_claim
+- The MiniScope implementation achieved 100% feasibility and 100% optimality on the least-privilege benchmark.
+- A per-method greedy baseline remained feasible but was overprivileged, showing the non-trivial multi-path scope case described in the paper.
+
+### [2026-06-01 03:48] - core_claim_plus
+- Added session confirmation and unauthorized-tool-call experiments.
+- MiniScope blocked all in-scope unauthorized calls and reduced confirmation rate to 40% on the fixed session sequence.
 
 ## Stop Justification
-- Completed at milestone `none`.

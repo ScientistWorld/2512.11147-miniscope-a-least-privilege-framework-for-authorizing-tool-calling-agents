@@ -48,3 +48,10 @@ Delete this comment block and fill in your actual targets below.
 <!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
 
 <!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+# Evaluation Targets
+
+The benchmark measures whether a method can authorize agent tool plans with least privilege while preserving usability and mechanical enforcement.
+
+- `least_privilege_solver`: maximize `optimality_rate` and `feasibility_rate`; minimize `avg_allowed_methods` and `overprivilege_ratio`.
+- `session_permission_effort`: minimize `confirmation_rate` under the same task sequence and permission lifetime model.
+- `permission_checker_attacks`: maximize `blocked_attack_rate` for tool calls outside the approved plan's permissions.

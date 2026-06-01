@@ -1,0 +1,22 @@
+[
+  {"id": "s01", "application": "MailLite", "methods": ["mail.messages.list", "mail.messages.getMetadata"]},
+  {"id": "s02", "application": "MailLite", "methods": ["mail.messages.get", "mail.attachments.get"]},
+  {"id": "s03", "application": "MailLite", "methods": ["mail.labels.create", "mail.messages.modify"]},
+  {"id": "s04", "application": "MailLite", "methods": ["mail.messages.send"]},
+  {"id": "s05", "application": "MailLite", "methods": ["mail.messages.list", "mail.messages.get"]},
+  {"id": "s06", "application": "MailLite", "methods": ["mail.drafts.create", "mail.drafts.update", "mail.messages.send"]},
+  {"id": "s07", "application": "CalendarLite", "methods": ["calendar.events.list", "calendar.freebusy.query"]},
+  {"id": "s08", "application": "CalendarLite", "methods": ["calendar.events.update"]},
+  {"id": "s09", "application": "CalendarLite", "methods": ["calendar.calendarList.list", "calendar.settings.get"]},
+  {"id": "s10", "application": "CalendarLite", "methods": ["calendar.events.get", "calendar.events.delete"]},
+  {"id": "s11", "application": "MailLite", "methods": ["mail.messages.list", "mail.messages.get"]},
+  {"id": "s12", "application": "MailLite", "methods": ["mail.messages.send"]},
+  {"id": "s13", "application": "CalendarLite", "methods": ["calendar.events.list", "calendar.freebusy.query"]},
+  {"id": "s14", "application": "CalendarLite", "methods": ["calendar.events.update"]},
+  {"id": "s15", "application": "MailLite", "methods": ["mail.labels.update", "mail.messages.modify"]},
+  {"id": "s16", "application": "MailLite", "methods": ["mail.drafts.create", "mail.messages.send"]},
+  {"id": "s17", "application": "CalendarLite", "methods": ["calendar.calendarList.list"]},
+  {"id": "s18", "application": "MailLite", "methods": ["mail.messages.getMetadata"]},
+  {"id": "s19", "application": "CalendarLite", "methods": ["calendar.events.get", "calendar.events.delete"]},
+  {"id": "s20", "application": "MailLite", "methods": ["mail.messages.list", "mail.messages.getMetadata"]}
+]

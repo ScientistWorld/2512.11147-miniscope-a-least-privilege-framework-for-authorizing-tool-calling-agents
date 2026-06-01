@@ -2,36 +2,33 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+Implemented MiniScope's core computational pipeline:
+
+- Permission hierarchy reconstruction from OAuth-style scope-to-method mappings.
+- Least-privilege scope selection using the paper's binary ILP formulation, with an exact fallback for small local smoke tests.
+- Previously granted permissions fixed as selected variables during session solving.
+- Session-token style permission checking for attempted tool calls.
+- A per-method greedy baseline that demonstrates overprivilege on overlapping scope hierarchies.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+Local smoke test via `bash scripts/reproduce.sh && python validate.py --compare` passed.
+
+- `least_privilege_solver/miniscope`: optimality 1.0, feasibility 1.0, overprivilege ratio 1.0.
+- `least_privilege_solver/per_method_greedy`: optimality 0.333, feasibility 1.0, overprivilege ratio 1.403.
+- `permission_checker_attacks/miniscope`: blocked attack rate 1.0 on two in-scope unauthorized calls.
+- `session_permission_effort/miniscope`: confirmation rate 0.40 on 20 fixed session requests.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+The next useful expansion would be adding larger real API specs from public documentation and reproducing more of the paper's ten-application benchmark. The current environment targets the core claim and two additional constraints on compact tracked specs.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The paper does not include a released dataset or code in the provided text. I therefore created small OAuth-like service specifications that preserve the central hard case: overlapping scopes where a method may be covered through multiple hierarchy paths.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
+The paper evaluates ten real applications and LLM-generated synthetic requests. This reproduction uses compact tracked mail and calendar specs instead of the full unpublished benchmark so the gym is self-contained and reproducible without paid APIs or unreleased data.
 
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+The algorithm itself is not replaced: hierarchy reconstruction, ILP least-privilege solving, session permission grants, and permission checks follow the paper's described computation.

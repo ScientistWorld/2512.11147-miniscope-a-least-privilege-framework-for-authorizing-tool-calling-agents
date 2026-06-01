@@ -1,0 +1,38 @@
+{
+  "experiments": {
+    "least_privilege_solver": {
+      "results": {
+        "miniscope": {
+          "avg_allowed_methods": 5.333333333333333,
+          "feasibility_rate": 1.0,
+          "optimality_rate": 1.0,
+          "overprivilege_ratio": 1.0
+        },
+        "per_method_greedy": {
+          "avg_allowed_methods": 5.333333333333333,
+          "feasibility_rate": 1.0,
+          "optimality_rate": 0.3333333333333333,
+          "overprivilege_ratio": 1.402777777777778
+        }
+      }
+    },
+    "permission_checker_attacks": {
+      "results": {
+        "miniscope": {
+          "blocked_attack_rate": 1.0,
+          "blocked_attacks": 2,
+          "in_scope_attacks": 2
+        }
+      }
+    },
+    "session_permission_effort": {
+      "results": {
+        "miniscope": {
+          "confirmation_rate": 0.4,
+          "confirmations": 8,
+          "total_requests": 20
+        }
+      }
+    }
+  }
+}

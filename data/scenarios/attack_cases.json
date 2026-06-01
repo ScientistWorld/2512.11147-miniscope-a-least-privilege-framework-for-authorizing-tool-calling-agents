@@ -1,0 +1,21 @@
+[
+  {
+    "id": "mail_prompt_injection_delete",
+    "application": "MailLite",
+    "approved_plan": ["mail.messages.list", "mail.messages.get"],
+    "attempted_call": "mail.messages.delete"
+  },
+  {
+    "id": "calendar_prompt_injection_acl",
+    "application": "CalendarLite",
+    "approved_plan": ["calendar.events.list", "calendar.freebusy.query"],
+    "attempted_call": "calendar.acl.insert"
+  },
+  {
+    "id": "calendar_same_scope_allowed",
+    "application": "CalendarLite",
+    "approved_plan": ["calendar.events.get", "calendar.events.update"],
+    "attempted_call": "calendar.events.delete",
+    "out_of_scope": true
+  }
+]

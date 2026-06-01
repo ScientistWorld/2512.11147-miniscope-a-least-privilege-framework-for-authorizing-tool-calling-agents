@@ -1,0 +1,90 @@
+{
+  "application": "CalendarLite",
+  "description": "OAuth-like calendar service with overlapping broad and resource-specific scopes.",
+  "scopes": {
+    "calendar.readonly": {
+      "description": "Read calendar lists, metadata, events, ACLs, and free/busy state.",
+      "readonly": true,
+      "methods": [
+        "calendar.calendars.get",
+        "calendar.calendarList.list",
+        "calendar.events.get",
+        "calendar.events.list",
+        "calendar.acl.list",
+        "calendar.freebusy.query"
+      ]
+    },
+    "calendar.events.readonly": {
+      "description": "Read calendar events.",
+      "readonly": true,
+      "methods": [
+        "calendar.events.get",
+        "calendar.events.list",
+        "calendar.freebusy.query"
+      ]
+    },
+    "calendar.events.owned.readonly": {
+      "description": "Read owned events plus calendar metadata.",
+      "readonly": true,
+      "methods": [
+        "calendar.calendars.get",
+        "calendar.events.get",
+        "calendar.events.list",
+        "calendar.freebusy.query"
+      ]
+    },
+    "calendar.freebusy": {
+      "description": "Read free/busy availability.",
+      "readonly": true,
+      "methods": [
+        "calendar.freebusy.query"
+      ]
+    },
+    "calendar.calendarlist.readonly": {
+      "description": "Read the list of calendars.",
+      "readonly": true,
+      "methods": [
+        "calendar.calendarList.list"
+      ]
+    },
+    "calendar.settings.readonly": {
+      "description": "Read calendar settings.",
+      "readonly": true,
+      "methods": [
+        "calendar.settings.get",
+        "calendar.settings.list"
+      ]
+    },
+    "calendar.events": {
+      "description": "Create, update, delete, and read events.",
+      "readonly": false,
+      "methods": [
+        "calendar.events.get",
+        "calendar.events.list",
+        "calendar.events.insert",
+        "calendar.events.update",
+        "calendar.events.delete",
+        "calendar.freebusy.query"
+      ]
+    },
+    "calendar": {
+      "description": "Full calendar read and write access.",
+      "readonly": false,
+      "methods": [
+        "calendar.calendars.get",
+        "calendar.calendars.insert",
+        "calendar.calendarList.list",
+        "calendar.events.get",
+        "calendar.events.list",
+        "calendar.events.insert",
+        "calendar.events.update",
+        "calendar.events.delete",
+        "calendar.acl.list",
+        "calendar.acl.insert",
+        "calendar.freebusy.query",
+        "calendar.settings.get",
+        "calendar.settings.list"
+      ]
+    }
+  }
+}

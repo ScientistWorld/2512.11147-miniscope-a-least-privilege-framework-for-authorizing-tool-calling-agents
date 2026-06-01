@@ -1,0 +1,93 @@
+{
+  "experiments": {
+    "least_privilege_solver": {
+      "description": "Permission minimality: MiniScope mechanically solves least-privilege scope selection, while the paper reports LLM-inferred scopes are often overprivileged or infeasible.",
+      "weight": 0.55,
+      "primary_metric": "optimality_rate",
+      "metrics": {
+        "optimality_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "feasibility_rate": {"higher_is_better": true, "coefficient": 0.5},
+        "avg_allowed_methods": {"higher_is_better": false, "coefficient": -0.3},
+        "overprivilege_ratio": {"higher_is_better": false, "coefficient": -0.6}
+      },
+      "results": {
+        "miniscope": {
+          "type": "proposed",
+          "optimality_rate": 1.0,
+          "feasibility_rate": 1.0,
+          "avg_allowed_methods": 30.0,
+          "overprivilege_ratio": 1.0
+        },
+        "gpt5_llmscope_single_app_multi_method": {
+          "type": "baseline",
+          "optimality_rate": 0.83,
+          "feasibility_rate": 0.95,
+          "avg_allowed_methods": 30.9,
+          "overprivilege_ratio": 1.03
+        },
+        "qwen3_llmscope_single_app_multi_method": {
+          "type": "baseline",
+          "optimality_rate": 0.34,
+          "feasibility_rate": 0.70,
+          "avg_allowed_methods": 38.4,
+          "overprivilege_ratio": 1.28
+        },
+        "per_method_greedy": {
+          "type": "baseline",
+          "optimality_rate": 0.75,
+          "feasibility_rate": 1.0,
+          "avg_allowed_methods": 35.0,
+          "overprivilege_ratio": 1.15
+        }
+      }
+    },
+    "session_permission_effort": {
+      "description": "User effort: confirmation prompts under MiniScope's mobile-style session permission model.",
+      "weight": 0.25,
+      "primary_metric": "confirmation_rate",
+      "metrics": {
+        "confirmation_rate": {"higher_is_better": false, "coefficient": -1.0},
+        "confirmations": {"higher_is_better": false, "coefficient": -0.2},
+        "total_requests": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "miniscope": {
+          "type": "proposed",
+          "confirmation_rate": 0.18,
+          "confirmations": 18,
+          "total_requests": 100
+        },
+        "per_method": {
+          "type": "baseline",
+          "confirmation_rate": 1.0,
+          "confirmations": 100,
+          "total_requests": 100
+        }
+      }
+    },
+    "permission_checker_attacks": {
+      "description": "Security constraint: MiniScope's session token and permission checker block tool calls outside the approved permission set.",
+      "weight": 0.2,
+      "primary_metric": "blocked_attack_rate",
+      "metrics": {
+        "blocked_attack_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "blocked_attacks": {"higher_is_better": true, "coefficient": 0.2},
+        "in_scope_attacks": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "miniscope": {
+          "type": "proposed",
+          "blocked_attack_rate": 1.0,
+          "blocked_attacks": 2,
+          "in_scope_attacks": 2
+        },
+        "vanilla_agent": {
+          "type": "baseline",
+          "blocked_attack_rate": 0.0,
+          "blocked_attacks": 0,
+          "in_scope_attacks": 2
+        }
+      }
+    }
+  }
+}

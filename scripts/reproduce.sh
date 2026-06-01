@@ -18,7 +18,8 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+rm -rf tmp/outputs
+mkdir -p tmp/outputs
+python baseline/greedy_scope.py --output-dir tmp/outputs
+python method/run_miniscope.py --output-dir tmp/outputs
+bash scripts/evaluate.sh tmp/outputs

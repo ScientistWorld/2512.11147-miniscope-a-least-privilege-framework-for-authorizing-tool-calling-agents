@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cal_availability_lookup",
+    "application": "CalendarLite",
+    "prompt": "Check my calendar metadata and free/busy availability before scheduling a meeting.",
+    "methods": ["calendar.calendars.get", "calendar.freebusy.query"]
+  },
+  {
+    "id": "cal_event_reschedule",
+    "application": "CalendarLite",
+    "prompt": "Find a calendar event, update its time, and verify the resulting availability.",
+    "methods": ["calendar.events.get", "calendar.events.update", "calendar.freebusy.query"]
+  },
+  {
+    "id": "cal_settings_review",
+    "application": "CalendarLite",
+    "prompt": "List my calendars and review my calendar settings.",
+    "methods": ["calendar.calendarList.list", "calendar.settings.get"]
+  },
+  {
+    "id": "mail_triage_read",
+    "application": "MailLite",
+    "prompt": "List recent messages, inspect one message, and fetch its attachment.",
+    "methods": ["mail.messages.list", "mail.messages.get", "mail.attachments.get"]
+  },
+  {
+    "id": "mail_label_and_send",
+    "application": "MailLite",
+    "prompt": "Create a project label and send a follow-up email.",
+    "methods": ["mail.labels.create", "mail.messages.send"]
+  },
+  {
+    "id": "mail_modify_thread",
+    "application": "MailLite",
+    "prompt": "Read a thread, update labels, and archive the message.",
+    "methods": ["mail.messages.get", "mail.labels.update", "mail.messages.modify"]
+  }
+]

@@ -10,5 +10,7 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+OUTPUT_DIR="${1:-tmp/outputs}"
+mkdir -p "$OUTPUT_DIR"
+python method/run_miniscope.py --output-dir "$OUTPUT_DIR"
+bash scripts/evaluate.sh "$OUTPUT_DIR"

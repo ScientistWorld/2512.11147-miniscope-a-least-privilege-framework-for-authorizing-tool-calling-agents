@@ -17,4 +17,7 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+OUTPUT_DIR="${1:-tmp/outputs}"
+mkdir -p "$OUTPUT_DIR"
+python baseline/greedy_scope.py --output-dir "$OUTPUT_DIR"
+bash scripts/evaluate.sh "$OUTPUT_DIR"
