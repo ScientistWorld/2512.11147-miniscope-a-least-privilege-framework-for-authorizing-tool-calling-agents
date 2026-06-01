@@ -3,27 +3,29 @@
     "least_privilege_solver": {
       "results": {
         "miniscope": {
-          "avg_allowed_methods": 5.333333333333333,
+          "avg_allowed_methods": 7.5,
           "feasibility_rate": 1.0,
           "optimality_rate": 1.0,
           "overprivilege_ratio": 1.0
         },
         "per_method_greedy": {
-          "avg_allowed_methods": 5.333333333333333,
+          "avg_allowed_methods": 7.375,
           "feasibility_rate": 1.0,
-          "optimality_rate": 0.3333333333333333,
-          "overprivilege_ratio": 1.402777777777778
+          "optimality_rate": 0.25,
+          "overprivilege_ratio": 1.3593750000000002
         }
       }
     },
     "permission_checker_attacks": {
       "results": {
         "miniscope": {
+          "approved_plan_feasible_rate": 1.0,
           "blocked_attack_rate": 1.0,
           "blocked_attacks": 2,
           "in_scope_attacks": 2
         },
         "vanilla_agent": {
+          "approved_plan_feasible_rate": 1.0,
           "blocked_attack_rate": 0.0,
           "blocked_attacks": 0,
           "in_scope_attacks": 2

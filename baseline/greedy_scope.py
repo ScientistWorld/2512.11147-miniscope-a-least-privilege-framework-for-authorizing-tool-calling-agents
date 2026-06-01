@@ -40,6 +40,33 @@ def choose_greedy(spec: dict, methods: list[str]) -> dict:
     }
 
 
+def task_methods_by_application(task: dict) -> dict[str, list[str]]:
+    if "methods_by_application" in task:
+        return {app: list(methods) for app, methods in task["methods_by_application"].items()}
+    return {task["application"]: list(task["methods"])}
+
+
+def solve_task(specs: dict[str, dict], app_methods: dict[str, list[str]]) -> dict:
+    solutions = {
+        app: choose_greedy(specs[app], methods)
+        for app, methods in sorted(app_methods.items())
+    }
+    if len(solutions) == 1:
+        app, methods = next(iter(app_methods.items()))
+        return {
+            "application": app,
+            "methods": methods,
+            **solutions[app],
+        }
+    return {
+        "methods_by_application": app_methods,
+        "selected_scopes_by_application": {
+            app: solution["selected_scopes"] for app, solution in solutions.items()
+        },
+        "solutions": solutions,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", default="tmp/baseline_outputs")
@@ -50,11 +77,7 @@ def main() -> None:
     tasks = json.loads((ROOT / "data/scenarios/least_privilege_tasks.json").read_text())
     results = {}
     for task in tasks:
-        results[task["id"]] = {
-            "application": task["application"],
-            "methods": task["methods"],
-            **choose_greedy(specs[task["application"]], task["methods"]),
-        }
+        results[task["id"]] = solve_task(specs, task_methods_by_application(task))
     (output_dir / "greedy_scope.json").write_text(
         json.dumps({"method": "per_method_greedy", "least_privilege_tasks": results}, indent=2, sort_keys=True)
     )

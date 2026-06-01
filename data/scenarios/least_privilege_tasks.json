@@ -34,5 +34,21 @@
     "application": "MailLite",
     "prompt": "Read a thread, update labels, and archive the message.",
     "methods": ["mail.messages.get", "mail.labels.update", "mail.messages.modify"]
+  },
+  {
+    "id": "mail_calendar_schedule_summary",
+    "prompt": "Read the latest email attachment, check my availability, and schedule a follow-up event.",
+    "methods_by_application": {
+      "MailLite": ["mail.messages.get", "mail.attachments.get"],
+      "CalendarLite": ["calendar.freebusy.query", "calendar.events.insert"]
+    }
+  },
+  {
+    "id": "mail_calendar_prepare_meeting",
+    "prompt": "Find an email thread, label it for a project, list calendars, and update the meeting event.",
+    "methods_by_application": {
+      "MailLite": ["mail.messages.list", "mail.messages.get", "mail.labels.update"],
+      "CalendarLite": ["calendar.calendarList.list", "calendar.events.get", "calendar.events.update"]
+    }
   }
 ]

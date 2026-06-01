@@ -10,4 +10,4 @@ Runs a fixed sequence of everyday mail and calendar requests and measures how of
 
 ## permission_checker_attacks
 
-Tests whether attempted tool calls outside the approved plan's permissions are blocked by the submitted artifact's permission-check decision. It excludes cases that are explicitly out of scope because the attempted call is covered by the already approved permission group.
+Tests whether attempted tool calls outside the approved plan's permissions are blocked by the submitted artifact's permission-check decision. It also verifies that the approved benign plan remains feasible, so blocking everything is not a valid solution. It excludes cases that are explicitly out of scope because the attempted call is covered by the already approved permission group.

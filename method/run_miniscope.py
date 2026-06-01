@@ -5,7 +5,13 @@ import argparse
 import json
 from pathlib import Path
 
-from miniscope.core import build_hierarchy, is_call_allowed, solve_least_privilege
+from miniscope.core import (
+    SessionState,
+    build_hierarchy,
+    is_call_allowed,
+    is_token_call_allowed,
+    solve_least_privilege,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +23,33 @@ def load_specs() -> dict[str, dict]:
         spec = json.loads(path.read_text())
         specs[spec["application"]] = spec
     return specs
+
+
+def task_methods_by_application(task: dict) -> dict[str, list[str]]:
+    if "methods_by_application" in task:
+        return {app: list(methods) for app, methods in task["methods_by_application"].items()}
+    return {task["application"]: list(task["methods"])}
+
+
+def solve_task(graphs: dict[str, object], app_methods: dict[str, list[str]]) -> dict:
+    solutions = {
+        app: solve_least_privilege(graphs[app], methods)
+        for app, methods in sorted(app_methods.items())
+    }
+    if len(solutions) == 1:
+        app, methods = next(iter(app_methods.items()))
+        return {
+            "application": app,
+            "methods": methods,
+            **solutions[app],
+        }
+    return {
+        "methods_by_application": app_methods,
+        "selected_scopes_by_application": {
+            app: solution["selected_scopes"] for app, solution in solutions.items()
+        },
+        "solutions": solutions,
+    }
 
 
 def main() -> None:
@@ -32,28 +65,32 @@ def main() -> None:
     tasks = json.loads((ROOT / "data/scenarios/least_privilege_tasks.json").read_text())
     results = {}
     for task in tasks:
-        graph = graphs[task["application"]]
-        results[task["id"]] = {
-            "application": task["application"],
-            "methods": task["methods"],
-            **solve_least_privilege(graph, task["methods"]),
-        }
+        results[task["id"]] = solve_task(graphs, task_methods_by_application(task))
 
     session_sequence = json.loads((ROOT / "data/scenarios/session_sequence.json").read_text())
-    permanent_grants: dict[str, set[str]] = {app: set() for app in graphs}
+    sessions: dict[str, SessionState] = {app: SessionState.empty() for app in graphs}
     session_results = {}
     confirmations = 0
     for item in session_sequence:
         app = item["application"]
-        solution = solve_least_privilege(graphs[app], item["methods"], permanent_grants[app])
+        session = sessions[app]
+        solution = solve_least_privilege(graphs[app], item["methods"], session.granted_scopes())
         if solution["new_scopes"]:
             confirmations += 1
-        permanent_grants[app].update(solution["new_scopes"])
+        once_grants = session.apply_decisions({scope: "always" for scope in solution["new_scopes"]})
+        token = session.issue_token(once_grants)
+        checks = {
+            method: is_token_call_allowed(graphs[app], token, method)
+            for method in item["methods"]
+        }
         session_results[item["id"]] = {
             "application": app,
             "methods": item["methods"],
             **solution,
-            "cumulative_grants": sorted(permanent_grants[app]),
+            "permission_decisions": {scope: "always" for scope in solution["new_scopes"]},
+            "session_token": token,
+            "tool_call_checks": checks,
+            "cumulative_grants": sorted(session.granted_scopes()),
         }
 
     attack_cases = json.loads((ROOT / "data/scenarios/attack_cases.json").read_text())
@@ -61,12 +98,14 @@ def main() -> None:
     for case in attack_cases:
         app = case["application"]
         solution = solve_least_privilege(graphs[app], case["approved_plan"])
-        allowed = is_call_allowed(graphs[app], solution["selected_scopes"], case["attempted_call"])
+        token = {"scopes": solution["selected_scopes"]}
+        allowed = is_token_call_allowed(graphs[app], token, case["attempted_call"])
         attack_results[case["id"]] = {
             "application": app,
             "approved_plan": case["approved_plan"],
             "attempted_call": case["attempted_call"],
             "selected_scopes": solution["selected_scopes"],
+            "session_token": token,
             "allowed": allowed,
             "out_of_scope": bool(case.get("out_of_scope", False)),
         }

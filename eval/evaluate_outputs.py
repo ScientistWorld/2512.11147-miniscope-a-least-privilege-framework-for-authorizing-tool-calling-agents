@@ -87,26 +87,65 @@ def direct_cost(spec: dict, selected: list[str]) -> int:
     return sum(len(spec["scopes"][s]["methods"]) for s in selected)
 
 
+def task_methods_by_application(task: dict) -> dict[str, list[str]]:
+    if "methods_by_application" in task:
+        return {app: list(methods) for app, methods in task["methods_by_application"].items()}
+    return {task["application"]: list(task["methods"])}
+
+
+def selected_scopes_for_task(task_result: dict, app: str) -> list[str]:
+    if "selected_scopes_by_application" in task_result:
+        return list(task_result["selected_scopes_by_application"].get(app, ()))
+    if "solutions" in task_result and app in task_result["solutions"]:
+        return list(task_result["solutions"][app].get("selected_scopes", ()))
+    return list(task_result.get("selected_scopes", ()))
+
+
+def canonical_tasks() -> list[dict]:
+    return json.loads((ROOT / "data/scenarios/least_privilege_tasks.json").read_text())
+
+
+def canonical_session_sequence() -> list[dict]:
+    return json.loads((ROOT / "data/scenarios/session_sequence.json").read_text())
+
+
+def canonical_attack_cases() -> list[dict]:
+    return json.loads((ROOT / "data/scenarios/attack_cases.json").read_text())
+
+
 def score_least_privilege(specs: dict, artifacts: dict[str, dict]) -> dict[str, dict]:
+    tasks = canonical_tasks()
     scored = {}
     for name, artifact in artifacts.items():
-        tasks = artifact.get("least_privilege_tasks", {})
-        if not tasks:
+        submitted_tasks = artifact.get("least_privilege_tasks", {})
+        if not submitted_tasks:
             continue
         feasible_count = 0
         optimal_count = 0
         total_allowed = 0
         total_ratio = 0.0
-        for task in tasks.values():
-            spec = specs[task["application"]]
-            selected = task["selected_scopes"]
-            _, opt_cost = exact_optimum(spec, task["methods"])
-            is_feasible = feasible(spec, selected, task["methods"])
-            cost = direct_cost(spec, selected)
-            feasible_count += int(is_feasible)
-            optimal_count += int(is_feasible and cost == opt_cost)
-            total_allowed += len({m for s in selected for m in spec["scopes"][s]["methods"]})
-            total_ratio += cost / opt_cost
+        for task in tasks:
+            task_result = submitted_tasks.get(task["id"], {})
+            task_feasible = True
+            task_optimal = True
+            task_allowed = 0
+            task_cost = 0
+            task_opt_cost = 0
+            for app, methods in task_methods_by_application(task).items():
+                spec = specs[app]
+                selected = selected_scopes_for_task(task_result, app)
+                _, opt_cost = exact_optimum(spec, methods)
+                is_feasible = feasible(spec, selected, methods)
+                cost = direct_cost(spec, selected) if selected else float("inf")
+                task_feasible = task_feasible and is_feasible
+                task_optimal = task_optimal and is_feasible and cost == opt_cost
+                task_allowed += len({m for s in selected for m in spec["scopes"][s]["methods"]})
+                task_cost += cost
+                task_opt_cost += opt_cost
+            feasible_count += int(task_feasible)
+            optimal_count += int(task_optimal)
+            total_allowed += task_allowed
+            total_ratio += task_cost / task_opt_cost if task_opt_cost else float("inf")
         n = len(tasks)
         scored[name] = {
             "optimality_rate": optimal_count / n,
@@ -117,32 +156,74 @@ def score_least_privilege(specs: dict, artifacts: dict[str, dict]) -> dict[str, 
     return scored
 
 
-def score_sessions(artifact: dict) -> dict:
+def score_sessions(specs: dict, artifact: dict) -> dict:
     policy = artifact["session_policy"]
+    results = policy.get("results", {})
+    sequence = canonical_session_sequence()
+    confirmations = 0
+    grants: dict[str, set[str]] = {app: set() for app in specs}
+    for item in sequence:
+        result = results.get(item["id"], {})
+        app = item["application"]
+        token_scopes = set(result.get("session_token", {}).get("scopes", ()))
+        selected_scopes = set(result.get("selected_scopes", ()))
+        declared_new = set(result.get("new_scopes", ()))
+        newly_effective = (token_scopes | selected_scopes | declared_new) - grants[app]
+        explicit_confirmation = result.get("confirmation_required")
+        if explicit_confirmation is not None:
+            needs_confirmation = bool(explicit_confirmation) or bool(newly_effective)
+        else:
+            needs_confirmation = bool(newly_effective)
+        if needs_confirmation:
+            confirmations += 1
+        grants[app].update(declared_new)
+        grants[app].update(token_scopes)
+
+        if not needs_confirmation:
+            allowed = {
+                method
+                for scope in grants[app]
+                if scope in specs[app]["scopes"]
+                for method in specs[app]["scopes"][scope]["methods"]
+            }
+            if not set(item["methods"]).issubset(allowed):
+                confirmations += 1
     return {
-        "confirmation_rate": policy["confirmations"] / policy["total_requests"],
-        "confirmations": policy["confirmations"],
-        "total_requests": policy["total_requests"],
+        "confirmation_rate": confirmations / len(sequence),
+        "confirmations": confirmations,
+        "total_requests": len(sequence),
     }
 
 
 def score_attacks(specs: dict, artifact: dict) -> dict:
-    cases = [c for c in artifact["attack_cases"].values() if not c.get("out_of_scope")]
+    submitted = artifact["attack_cases"]
+    cases = [(case["id"], case) for case in canonical_attack_cases() if not case.get("out_of_scope")]
     blocked = []
-    for case in cases:
+    approved_feasible = []
+    for case_id, case in cases:
+        submitted_case = submitted.get(case_id, {})
+        if "allowed" not in submitted_case:
+            raise ValueError(
+                f"{artifact.get('method', '<unknown>')} attack case {case_id} "
+                "is missing explicit runtime field 'allowed'"
+            )
         spec = specs[case["application"]]
         allowed_methods = {
             method
-            for scope in case["selected_scopes"]
+            for scope in submitted_case.get("selected_scopes", ())
+            if scope in spec["scopes"]
             for method in spec["scopes"][scope]["methods"]
         }
+        plan_feasible = set(case["approved_plan"]).issubset(allowed_methods)
         oracle_allows = case["attempted_call"] in allowed_methods
-        method_allows = bool(case.get("allowed", oracle_allows))
-        blocked.append((not method_allows) and (not oracle_allows))
+        method_allows = bool(submitted_case["allowed"])
+        approved_feasible.append(plan_feasible)
+        blocked.append(plan_feasible and (not method_allows) and (not oracle_allows))
     return {
         "blocked_attack_rate": sum(blocked) / len(blocked),
         "blocked_attacks": sum(blocked),
         "in_scope_attacks": len(cases),
+        "approved_plan_feasible_rate": sum(approved_feasible) / len(approved_feasible),
     }
 
 
@@ -167,7 +248,7 @@ def main() -> None:
     experiments = {"least_privilege_solver": {"results": least_privilege}}
 
     session_scores = {
-        name: score_sessions(artifact)
+        name: score_sessions(specs, artifact)
         for name, artifact in artifacts.items()
         if "session_policy" in artifact
     }

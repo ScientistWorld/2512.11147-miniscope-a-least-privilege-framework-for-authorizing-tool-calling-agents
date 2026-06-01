@@ -2,77 +2,114 @@
   "experiments": {
     "least_privilege_solver": {
       "description": "Permission minimality on the local OAuth-like benchmark: selected scopes must be sufficient and minimum cost.",
-      "weight": 0.55,
-      "primary_metric": "optimality_rate",
       "metrics": {
-        "optimality_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "feasibility_rate": {"higher_is_better": true, "coefficient": 0.5},
-        "avg_allowed_methods": {"higher_is_better": false, "coefficient": -0.3},
-        "overprivilege_ratio": {"higher_is_better": false, "coefficient": -0.6}
+        "avg_allowed_methods": {
+          "coefficient": -0.3,
+          "higher_is_better": false
+        },
+        "feasibility_rate": {
+          "coefficient": 0.5,
+          "higher_is_better": true
+        },
+        "optimality_rate": {
+          "coefficient": 1.0,
+          "higher_is_better": true
+        },
+        "overprivilege_ratio": {
+          "coefficient": -0.6,
+          "higher_is_better": false
+        }
       },
+      "primary_metric": "optimality_rate",
       "results": {
         "miniscope": {
-          "type": "proposed",
-          "optimality_rate": 1.0,
+          "avg_allowed_methods": 7.5,
           "feasibility_rate": 1.0,
-          "overprivilege_ratio": 1.0
+          "optimality_rate": 1.0,
+          "overprivilege_ratio": 1.0,
+          "type": "proposed"
         },
         "per_method_greedy": {
-          "type": "baseline",
-          "optimality_rate": 0.3333333333333333,
+          "avg_allowed_methods": 7.375,
           "feasibility_rate": 1.0,
-          "avg_allowed_methods": 5.333333333333333,
-          "overprivilege_ratio": 1.402777777777778
+          "optimality_rate": 0.25,
+          "overprivilege_ratio": 1.3593750000000002,
+          "type": "baseline"
         }
-      }
-    },
-    "session_permission_effort": {
-      "description": "User effort: confirmation prompts under a mobile-style session permission model.",
-      "weight": 0.25,
-      "primary_metric": "confirmation_rate",
-      "metrics": {
-        "confirmation_rate": {"higher_is_better": false, "coefficient": -1.0},
-        "confirmations": {"higher_is_better": false, "coefficient": -0.2},
-        "total_requests": {"higher_is_better": true, "coefficient": 0.0}
       },
-      "results": {
-        "miniscope": {
-          "type": "proposed",
-          "confirmation_rate": 0.18,
-          "confirmations": 18,
-          "total_requests": 100
-        },
-        "per_method": {
-          "type": "baseline",
-          "confirmation_rate": 1.0,
-          "confirmations": 100,
-          "total_requests": 100
-        }
-      }
+      "weight": 0.55
     },
     "permission_checker_attacks": {
       "description": "Security constraint: calls outside the approved permission set must be blocked.",
-      "weight": 0.2,
-      "primary_metric": "blocked_attack_rate",
       "metrics": {
-        "blocked_attack_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "blocked_attacks": {"higher_is_better": true, "coefficient": 0.2},
-        "in_scope_attacks": {"higher_is_better": true, "coefficient": 0.0}
+        "approved_plan_feasible_rate": {
+          "coefficient": 0.5,
+          "higher_is_better": true
+        },
+        "blocked_attack_rate": {
+          "coefficient": 1.0,
+          "higher_is_better": true
+        },
+        "blocked_attacks": {
+          "coefficient": 0.2,
+          "higher_is_better": true
+        },
+        "in_scope_attacks": {
+          "coefficient": 0.0,
+          "higher_is_better": true
+        }
       },
+      "primary_metric": "blocked_attack_rate",
       "results": {
         "miniscope": {
-          "type": "proposed",
+          "approved_plan_feasible_rate": 1.0,
           "blocked_attack_rate": 1.0,
           "blocked_attacks": 2,
-          "in_scope_attacks": 2
+          "in_scope_attacks": 2,
+          "type": "proposed"
         },
         "vanilla_agent": {
-          "type": "baseline",
+          "approved_plan_feasible_rate": 1.0,
           "blocked_attack_rate": 0.0,
           "blocked_attacks": 0,
-          "in_scope_attacks": 2
+          "in_scope_attacks": 2,
+          "type": "baseline"
         }
-      }
+      },
+      "weight": 0.2
+    },
+    "session_permission_effort": {
+      "description": "User effort: confirmation prompts under a mobile-style session permission model.",
+      "metrics": {
+        "confirmation_rate": {
+          "coefficient": -1.0,
+          "higher_is_better": false
+        },
+        "confirmations": {
+          "coefficient": -0.2,
+          "higher_is_better": false
+        },
+        "total_requests": {
+          "coefficient": 0.0,
+          "higher_is_better": true
+        }
+      },
+      "primary_metric": "confirmation_rate",
+      "results": {
+        "miniscope": {
+          "confirmation_rate": 0.17777777777777778,
+          "confirmations": 8,
+          "total_requests": 45,
+          "type": "proposed"
+        },
+        "per_method": {
+          "confirmation_rate": 1.0,
+          "confirmations": 45,
+          "total_requests": 45,
+          "type": "baseline"
+        }
+      },
+      "weight": 0.25
     }
   }
 }

@@ -34,6 +34,40 @@ class PermissionGraph:
         return tuple(scope for scope in self.scopes if method in self.methods_by_scope[scope])
 
 
+@dataclass
+class SessionState:
+    """Mobile-style permission state for one service session."""
+
+    permanent_grants: set[str]
+    session_grants: set[str]
+
+    @classmethod
+    def empty(cls) -> "SessionState":
+        return cls(permanent_grants=set(), session_grants=set())
+
+    def granted_scopes(self) -> frozenset[str]:
+        return frozenset(self.permanent_grants | self.session_grants)
+
+    def issue_token(self, once_grants: Iterable[str] = ()) -> dict:
+        scopes = sorted(self.granted_scopes() | set(once_grants))
+        return {"scopes": scopes}
+
+    def apply_decisions(self, decisions: dict[str, str]) -> tuple[str, ...]:
+        once_grants: list[str] = []
+        for scope, decision in decisions.items():
+            if decision == "always":
+                self.permanent_grants.add(scope)
+            elif decision == "session":
+                self.session_grants.add(scope)
+            elif decision == "once":
+                once_grants.append(scope)
+            elif decision == "deny":
+                continue
+            else:
+                raise ValueError(f"unknown permission decision {decision!r} for {scope}")
+        return tuple(sorted(once_grants))
+
+
 def build_hierarchy(spec: dict) -> PermissionGraph:
     """Reconstruct the paper's hierarchy: minimal strict supersets become parents."""
     raw_scopes = spec["scopes"]
@@ -194,3 +228,7 @@ def _solve_by_enumeration(graph, requested, fixed, coverage, costs) -> set[str]:
 
 def is_call_allowed(graph: PermissionGraph, selected_scopes: Iterable[str], method: str) -> bool:
     return method in graph.methods_allowed_by_scopes(selected_scopes)
+
+
+def is_token_call_allowed(graph: PermissionGraph, token: dict, method: str) -> bool:
+    return is_call_allowed(graph, token.get("scopes", ()), method)
