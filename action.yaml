@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: core_claim
-notes: "CPU smoke-test of the packaged MiniScope reproduction: run scripts/reproduce.sh and validate scores against the reference."
+milestone: core_claim_plus
+notes: "CPU smoke-test after canonical evaluator hardening and added cross-application MiniScope plans; run scripts/reproduce.sh and validate scores."
