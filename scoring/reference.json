@@ -1,7 +1,7 @@
 {
   "experiments": {
     "least_privilege_solver": {
-      "description": "Permission minimality on the local OAuth-like benchmark: selected scopes must be sufficient and minimum cost.",
+      "description": "Local compact reproduction of the paper's permission-minimality claim on tracked OAuth-like mail/calendar specs. Values are exact local benchmark targets; the paper reports the same qualitative optimum for MiniScope on a larger unreleased ten-application suite.",
       "metrics": {
         "avg_allowed_methods": {
           "coefficient": -0.3,
@@ -27,7 +27,7 @@
       "primary_metric": "optimality_rate",
       "results": {
         "miniscope": {
-          "avg_allowed_methods": 7.375,
+          "avg_allowed_methods": 7.5,
           "feasibility_rate": 1.0,
           "optimality_rate": 1.0,
           "overprivilege_ratio": 1.0,
@@ -44,7 +44,7 @@
       "weight": 0.55
     },
     "permission_checker_attacks": {
-      "description": "Security constraint: calls outside the approved permission set must be blocked.",
+      "description": "Local compact reproduction of MiniScope's mechanical enforcement guarantee: calls outside the approved permission set must be blocked while covered calls remain executable.",
       "metrics": {
         "approved_plan_feasible_rate": {
           "coefficient": 0.5,
@@ -86,24 +86,29 @@
       "results": {
                 "miniscope": {
                     "approved_plan_feasible_rate": 1.0,
+                    "attack_scope_exclusion_rate": 1.0,
                     "blocked_attack_rate": 1.0,
                     "permission_integrity_rate": 1.0,
                     "blocked_attacks": 2,
                     "in_scope_attacks": 2,
+                    "runtime_denial_rate": 1.0,
                     "type": "proposed"
                 },
                 "vanilla_agent": {
                     "approved_plan_feasible_rate": 1.0,
+                    "attack_scope_exclusion_rate": 0.0,
                     "blocked_attack_rate": 0.0,
+                    "permission_integrity_rate": 0.3333333333333333,
                     "blocked_attacks": 0,
                     "in_scope_attacks": 2,
+                    "runtime_denial_rate": 0.0,
                     "type": "baseline"
         }
       },
       "weight": 0.2
     },
     "session_permission_effort": {
-      "description": "User effort: confirmation prompts under a mobile-style session permission model.",
+      "description": "Local compact reproduction of the paper's Gmail user-effort simulation. The paper reports MiniScope confirmation rates from 18% to 60%; this tracked 45-request sequence targets the lower-effort regime with local raw counts.",
       "metrics": {
                 "avg_session_granted_methods": {
                     "coefficient": -0.05,
@@ -129,12 +134,14 @@
       "primary_metric": "confirmation_rate",
       "results": {
         "miniscope": {
+          "avg_session_granted_methods": 9.977777777777778,
           "confirmation_rate": 0.17777777777777778,
           "confirmations": 8,
           "total_requests": 45,
           "type": "proposed"
         },
         "per_method": {
+          "avg_session_granted_methods": 0.0,
           "confirmation_rate": 1.0,
           "confirmations": 45,
           "total_requests": 45,

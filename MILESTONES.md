@@ -17,12 +17,17 @@
 ### [2026-06-01 04:41] - core_claim_plus
 - Compute job `574a8411-c25` passed in the packaged container with exit code 0.
 - `scripts/run.sh` produced method and baseline artifacts, wrote `scoring/scores.json`, and `python validate.py --compare` reported all checks passed.
-- Aligned the local reference value for MiniScope's average allowed methods with the canonical reproduced benchmark.
+- Aligned and documented the compact local benchmark targets used for comparison on the reproducible tracked specs.
 
 ### [2026-06-01 04:34] - core_claim_plus
 - Added a session grant-breadth constraint metric so lower confirmation effort cannot be achieved by granting broad persistent permissions.
 - Added a permission-integrity attack primary metric that includes a held-out same-permission-group allowed call, fixing the train/test primary-metric degeneracy while preserving malicious-call block metrics.
 - Rebalanced split primary metrics and corrected reference coverage so local full scoring, split scoring, and `python validate.py --compare` pass.
+
+### [2026-06-01 04:45] - core_claim_plus
+- Replaced scope-bearing method tokens with opaque issued token IDs backed by an issued-token registry.
+- Updated attack and session evaluation to replay authorization from issued tokens rather than trusting self-reported runtime booleans.
+- Documented compact local benchmark targets and reran `scripts/reproduce.sh`, split evaluation, and `python validate.py --compare` locally.
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

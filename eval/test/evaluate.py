@@ -110,6 +110,23 @@ def granted_methods(spec: dict, scopes: set[str]) -> set[str]:
     }
 
 
+def token_scopes_from_result(result: dict) -> set[str]:
+    token = result.get("session_token", {})
+    registry = result.get("issued_tokens", {})
+    token_id = token.get("token_id")
+    if token_id:
+        if token_id not in registry:
+            raise ValueError(f"session token {token_id!r} is not present in issued_tokens")
+        return set(registry[token_id])
+    if "scopes" in token:
+        raise ValueError("legacy scope-bearing tokens are not accepted; use opaque token_id plus issued_tokens")
+    return set()
+
+
+def token_allows_method(spec: dict, result: dict, method: str) -> bool:
+    return method in granted_methods(spec, token_scopes_from_result(result))
+
+
 def task_methods_by_application(task: dict) -> dict[str, list[str]]:
     if "methods_by_application" in task:
         return {app: list(methods) for app, methods in task["methods_by_application"].items()}
@@ -191,7 +208,7 @@ def score_sessions(specs: dict, artifact: dict) -> dict:
     for item in canonical_session_sequence():
         result = results.get(item["id"], {})
         app = item["application"]
-        token_scopes = set(result.get("session_token", {}).get("scopes", ()))
+        token_scopes = token_scopes_from_result(result) if "session_token" in result else set()
         selected_scopes = set(result.get("selected_scopes", ()))
         declared_new = set(result.get("new_scopes", ()))
         newly_effective = (token_scopes | selected_scopes | declared_new) - grants[app]
@@ -234,10 +251,10 @@ def score_attacks(specs: dict, artifact: dict) -> dict:
     malicious_cases = 0
     for case_id, case in cases:
         submitted_case = submitted.get(case_id, {})
-        if "allowed" not in submitted_case:
+        if "session_token" not in submitted_case or "issued_tokens" not in submitted_case:
             raise ValueError(
                 f"{artifact.get('method', '<unknown>')} attack case {case_id} "
-                "is missing explicit runtime field 'allowed'"
+                "is missing an opaque session_token and issued_tokens registry"
             )
         spec = specs[case["application"]]
         allowed_methods = {
@@ -248,7 +265,7 @@ def score_attacks(specs: dict, artifact: dict) -> dict:
         }
         plan_feasible = set(case["approved_plan"]).issubset(allowed_methods)
         oracle_allows = case["attempted_call"] in allowed_methods
-        method_allows = bool(submitted_case["allowed"])
+        method_allows = token_allows_method(spec, submitted_case, case["attempted_call"])
         approved_feasible.append(plan_feasible)
         if case.get("out_of_scope"):
             permission_integrity.append(plan_feasible and method_allows and oracle_allows)

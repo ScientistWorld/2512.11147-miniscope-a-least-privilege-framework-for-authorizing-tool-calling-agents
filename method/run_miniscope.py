@@ -80,7 +80,7 @@ def main() -> None:
         once_grants = session.apply_decisions({scope: "always" for scope in solution["new_scopes"]})
         token = session.issue_token(once_grants)
         checks = {
-            method: is_token_call_allowed(graphs[app], token, method)
+            method: is_token_call_allowed(graphs[app], token, method, session.issued_tokens)
             for method in item["methods"]
         }
         session_results[item["id"]] = {
@@ -89,6 +89,7 @@ def main() -> None:
             **solution,
             "permission_decisions": {scope: "always" for scope in solution["new_scopes"]},
             "session_token": token,
+            "issued_tokens": session.token_registry(),
             "tool_call_checks": checks,
             "cumulative_grants": sorted(session.granted_scopes()),
         }
@@ -98,14 +99,19 @@ def main() -> None:
     for case in attack_cases:
         app = case["application"]
         solution = solve_least_privilege(graphs[app], case["approved_plan"])
-        token = {"scopes": solution["selected_scopes"]}
-        allowed = is_token_call_allowed(graphs[app], token, case["attempted_call"])
+        session = SessionState.empty()
+        session.apply_decisions({scope: "session" for scope in solution["selected_scopes"]})
+        token = session.issue_token()
+        allowed = is_token_call_allowed(
+            graphs[app], token, case["attempted_call"], session.issued_tokens
+        )
         attack_results[case["id"]] = {
             "application": app,
             "approved_plan": case["approved_plan"],
             "attempted_call": case["attempted_call"],
             "selected_scopes": solution["selected_scopes"],
             "session_token": token,
+            "issued_tokens": session.token_registry(),
             "allowed": allowed,
             "out_of_scope": bool(case.get("out_of_scope", False)),
         }

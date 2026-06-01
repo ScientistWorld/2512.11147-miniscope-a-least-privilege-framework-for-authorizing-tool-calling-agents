@@ -3,7 +3,7 @@
     "least_privilege_solver": {
       "results": {
         "miniscope": {
-          "avg_allowed_methods": 8.0,
+          "avg_allowed_methods": 8.25,
           "feasibility_rate": 1.0,
           "optimality_rate": 1.0,
           "overprivilege_ratio": 1.0

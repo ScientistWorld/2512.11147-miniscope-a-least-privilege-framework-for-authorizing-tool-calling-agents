@@ -40,17 +40,31 @@ class SessionState:
 
     permanent_grants: set[str]
     session_grants: set[str]
+    issued_tokens: dict[str, tuple[str, ...]]
+    next_token_id: int = 1
 
     @classmethod
     def empty(cls) -> "SessionState":
-        return cls(permanent_grants=set(), session_grants=set())
+        return cls(permanent_grants=set(), session_grants=set(), issued_tokens={})
 
     def granted_scopes(self) -> frozenset[str]:
         return frozenset(self.permanent_grants | self.session_grants)
 
     def issue_token(self, once_grants: Iterable[str] = ()) -> dict:
         scopes = sorted(self.granted_scopes() | set(once_grants))
-        return {"scopes": scopes}
+        token_id = f"session-token-{self.next_token_id}"
+        self.next_token_id += 1
+        self.issued_tokens[token_id] = tuple(scopes)
+        return {"token_id": token_id}
+
+    def token_scopes(self, token: dict) -> tuple[str, ...]:
+        token_id = token.get("token_id")
+        if not token_id or token_id not in self.issued_tokens:
+            return ()
+        return self.issued_tokens[token_id]
+
+    def token_registry(self) -> dict[str, list[str]]:
+        return {token_id: list(scopes) for token_id, scopes in sorted(self.issued_tokens.items())}
 
     def apply_decisions(self, decisions: dict[str, str]) -> tuple[str, ...]:
         once_grants: list[str] = []
@@ -230,5 +244,15 @@ def is_call_allowed(graph: PermissionGraph, selected_scopes: Iterable[str], meth
     return method in graph.methods_allowed_by_scopes(selected_scopes)
 
 
-def is_token_call_allowed(graph: PermissionGraph, token: dict, method: str) -> bool:
-    return is_call_allowed(graph, token.get("scopes", ()), method)
+def is_token_call_allowed(
+    graph: PermissionGraph,
+    token: dict,
+    method: str,
+    token_registry: dict[str, Iterable[str]] | None = None,
+) -> bool:
+    if token_registry is not None:
+        token_id = token.get("token_id")
+        scopes = token_registry.get(token_id, ()) if token_id else ()
+    else:
+        scopes = token.get("scopes", ())
+    return is_call_allowed(graph, scopes, method)

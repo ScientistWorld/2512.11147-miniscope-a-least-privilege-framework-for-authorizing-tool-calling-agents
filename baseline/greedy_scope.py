@@ -105,11 +105,14 @@ def main() -> None:
     vanilla_attacks = {}
     for case in attack_cases:
         scopes = sorted(specs[case["application"]]["scopes"])
+        token_id = f"vanilla-token-{case['id']}"
         vanilla_attacks[case["id"]] = {
             "application": case["application"],
             "approved_plan": case["approved_plan"],
             "attempted_call": case["attempted_call"],
             "selected_scopes": scopes,
+            "session_token": {"token_id": token_id},
+            "issued_tokens": {token_id: scopes},
             "allowed": True,
             "out_of_scope": bool(case.get("out_of_scope", False)),
         }
