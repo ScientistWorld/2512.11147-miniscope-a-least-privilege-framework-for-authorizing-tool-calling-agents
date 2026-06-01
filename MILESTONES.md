@@ -34,5 +34,4 @@
 - Re-ran reproduction and validation; MiniScope now reports confirmation rate 0.178, matching the paper's reported 0.18 regime.
 
 ## Stop Justification
-
-Stopped at `core_claim_plus` because the core MiniScope computation and two additional evaluation dimensions are implemented and validated. Higher milestones would require reconstructing the paper's unreleased ten-application synthetic benchmark and running paid or very large LLM baselines, which is outside the self-contained resources available for this reproduction.
+- Completed at milestone `core_claim_plus`.
