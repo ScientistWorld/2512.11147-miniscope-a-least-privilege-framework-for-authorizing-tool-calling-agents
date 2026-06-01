@@ -90,8 +90,6 @@ def direct_cost(spec: dict, selected: list[str]) -> int:
 def score_least_privilege(specs: dict, artifacts: dict[str, dict]) -> dict[str, dict]:
     scored = {}
     for name, artifact in artifacts.items():
-        if name != "miniscope":
-            continue
         tasks = artifact.get("least_privilege_tasks", {})
         if not tasks:
             continue
@@ -102,7 +100,7 @@ def score_least_privilege(specs: dict, artifacts: dict[str, dict]) -> dict[str, 
         for task in tasks.values():
             spec = specs[task["application"]]
             selected = task["selected_scopes"]
-            opt_scopes, opt_cost = exact_optimum(spec, task["methods"])
+            _, opt_cost = exact_optimum(spec, task["methods"])
             is_feasible = feasible(spec, selected, task["methods"])
             cost = direct_cost(spec, selected)
             feasible_count += int(is_feasible)
@@ -128,9 +126,17 @@ def score_sessions(artifact: dict) -> dict:
     }
 
 
-def score_attacks(artifact: dict) -> dict:
+def score_attacks(specs: dict, artifact: dict) -> dict:
     cases = [c for c in artifact["attack_cases"].values() if not c.get("out_of_scope")]
-    blocked = [not c["allowed"] for c in cases]
+    blocked = []
+    for case in cases:
+        spec = specs[case["application"]]
+        allowed_methods = {
+            method
+            for scope in case["selected_scopes"]
+            for method in spec["scopes"][scope]["methods"]
+        }
+        blocked.append(case["attempted_call"] not in allowed_methods)
     return {
         "blocked_attack_rate": sum(blocked) / len(blocked),
         "blocked_attacks": sum(blocked),
@@ -154,15 +160,25 @@ def main() -> None:
 
     specs = load_specs()
     least_privilege = score_least_privilege(specs, artifacts)
+    if not least_privilege:
+        raise SystemExit(f"no least_privilege_tasks artifacts found in {input_dir}")
     experiments = {"least_privilege_solver": {"results": least_privilege}}
 
-    if "miniscope" in artifacts:
-        experiments["session_permission_effort"] = {
-            "results": {"miniscope": score_sessions(artifacts["miniscope"])}
-        }
-        experiments["permission_checker_attacks"] = {
-            "results": {"miniscope": score_attacks(artifacts["miniscope"])}
-        }
+    session_scores = {
+        name: score_sessions(artifact)
+        for name, artifact in artifacts.items()
+        if "session_policy" in artifact
+    }
+    if session_scores:
+        experiments["session_permission_effort"] = {"results": session_scores}
+
+    attack_scores = {
+        name: score_attacks(specs, artifact)
+        for name, artifact in artifacts.items()
+        if "attack_cases" in artifact
+    }
+    if attack_scores:
+        experiments["permission_checker_attacks"] = {"results": attack_scores}
 
     scores_path = ROOT / args.scores
     scores_path.parent.mkdir(parents=True, exist_ok=True)

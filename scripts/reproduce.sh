@@ -1,9 +1,9 @@
 #!/bin/bash
 # Reproduce the paper's results end-to-end.
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
+# This script runs inside the compute container and writes both the paper's
+# method artifact and a local greedy-baseline artifact, then evaluates them
+# together with scripts/evaluate.sh.
 #
 # Assumes:
 #   - Container is built (environment/container.sif)
@@ -21,4 +21,5 @@ cd /home/user
 rm -rf tmp/outputs
 mkdir -p tmp/outputs
 python method/run_miniscope.py --output-dir tmp/outputs
+python baseline/greedy_scope.py --output-dir tmp/outputs
 bash scripts/evaluate.sh tmp/outputs
