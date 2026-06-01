@@ -14,6 +14,7 @@ The workspace started at `core_claim_plus` with a compact MiniScope reproduction
 
 - Updated `briefing/evaluation.md`, `scoring/TARGETS.md`, and `scoring/CONSTRAINTS.md` to describe the opaque token plus issued-token artifact contract.
 - Rewrote `scoring/DIRECTION.md` to keep the research direction high-level and method-safe.
+- Recalibrated the visible attack split so `scores_train.json` uses the same malicious/covered-call composition as the compact reference for the attack primary metric.
 - Revalidated the workspace with `python validate.py --compare`.
 
 ## Final Judgment

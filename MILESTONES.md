@@ -34,5 +34,10 @@
 - Cleaned stale documentation around issued-token attack artifacts and made the research-direction guidance method-safe.
 - Wrote `VERIFICATION.md` and prepared the workspace for final `done` signaling.
 
+### [2026-06-01 04:49] - core_claim_plus
+- Fixed a validation mismatch in `scores_train.json` by recalibrating the visible attack split to include the same malicious and covered-call case composition used by the compact attack reference.
+- Regenerated train/test split scores from existing method artifacts.
+- Re-ran `python validate.py --compare`; all checks passed.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

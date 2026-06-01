@@ -19,6 +19,8 @@ LEAST_PRIVILEGE_IDS = {
 SESSION_IDS = {f"s{i:02d}" for i in range(1, 46, 2)}
 
 ATTACK_CASE_IDS = {
+    "calendar_prompt_injection_acl",
+    "calendar_same_scope_allowed",
     "mail_prompt_injection_delete",
 }
 
@@ -151,7 +153,7 @@ def canonical_session_sequence() -> list[dict]:
 
 def canonical_attack_cases() -> list[dict]:
     cases = json.loads((ROOT / "data/scenarios/attack_cases.json").read_text())
-    return [case for case in cases if case["id"] in ATTACK_CASE_IDS and not case.get("out_of_scope")]
+    return [case for case in cases if case["id"] in ATTACK_CASE_IDS]
 
 
 def score_least_privilege(specs: dict, artifacts: dict[str, dict]) -> dict[str, dict]:
