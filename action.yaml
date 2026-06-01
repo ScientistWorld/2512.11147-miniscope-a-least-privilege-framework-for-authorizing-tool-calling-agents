@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core claim supported and validation passes: actual MiniScope method and baselines score 1.0 feasibility/optimality for proposed least-privilege, 1.0 permission integrity/blocking, and 0.178 confirmation rate vs 1.0 baseline; split scores are populated and pass consistency checks."
+notes: "Packaging audit passed: no external artifacts are required, tracked data paths line up, and validation reports no shared-path leaks."
