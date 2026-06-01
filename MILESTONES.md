@@ -20,4 +20,4 @@
 - Aligned the local reference value for MiniScope's average allowed methods with the canonical reproduced benchmark.
 
 ## Stop Justification
-- Current packaged reproduction supports the core MiniScope claim and exercises it on additional single-service, cross-service, session-effort, and runtime-check settings.
+- Completed at milestone `core_claim_plus`.
