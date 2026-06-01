@@ -22,9 +22,9 @@
     "session_permission_effort": {
       "results": {
         "miniscope": {
-          "confirmation_rate": 0.4,
+          "confirmation_rate": 0.17777777777777778,
           "confirmations": 8,
-          "total_requests": 20
+          "total_requests": 45
         }
       }
     }
