@@ -1,6 +1,6 @@
-# This iteration is complete. The system reads this file only after your turn ends.
-action: done
+# The system reads this file only after your turn ends.
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Packaging audit passed: no external artifacts are required, tracked data paths line up, and validation reports no shared-path leaks."
+notes: "CPU container smoke test after tightening opaque token issuance and artifact-based permission replay in evaluation."
