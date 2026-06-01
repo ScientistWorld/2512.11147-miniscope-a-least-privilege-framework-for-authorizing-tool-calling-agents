@@ -3,4 +3,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh over existing tmp/outputs artifacts; populate split score files for inspection."
+notes: "Re-run split scoring after adding session authorized-method constraint and unweighting raw confirmation counts."

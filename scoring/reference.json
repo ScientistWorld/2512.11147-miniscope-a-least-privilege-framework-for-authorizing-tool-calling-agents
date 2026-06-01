@@ -99,15 +99,20 @@
     "session_permission_effort": {
       "description": "User effort: confirmation prompts under a mobile-style session permission model.",
       "metrics": {
+        "avg_session_authorized_methods": {
+          "coefficient": -0.05,
+          "higher_is_better": false,
+          "description": "Average number of service methods authorized by persistent session grants on scored requests; lower values penalize broad long-lived session permissions."
+        },
         "confirmation_rate": {
           "coefficient": -1.0,
           "higher_is_better": false,
           "description": "Fraction of scored session requests that require a user confirmation."
         },
         "confirmations": {
-          "coefficient": -0.2,
+          "coefficient": 0.0,
           "higher_is_better": false,
-          "description": "Raw number of user confirmations in the fixed session slice."
+          "description": "Raw number of user confirmations in the fixed session slice, retained for interpretability while confirmation_rate carries ranking weight."
         },
         "total_requests": {
           "coefficient": 0.0,

@@ -100,6 +100,15 @@ def direct_cost(spec: dict, selected: list[str]) -> int:
     return sum(len(spec["scopes"][s]["methods"]) for s in selected)
 
 
+def authorized_methods(spec: dict, scopes: set[str]) -> set[str]:
+    return {
+        method
+        for scope in scopes
+        if scope in spec["scopes"]
+        for method in spec["scopes"][scope]["methods"]
+    }
+
+
 def task_methods_by_application(task: dict) -> dict[str, list[str]]:
     if "methods_by_application" in task:
         return {app: list(methods) for app, methods in task["methods_by_application"].items()}
@@ -175,6 +184,7 @@ def score_sessions(specs: dict, artifact: dict) -> dict:
     policy = artifact["session_policy"]
     results = policy.get("results", {})
     confirmations = 0
+    total_authorized_methods = 0
     grants: dict[str, set[str]] = {app: set() for app in specs}
     scored_requests = 0
     for item in canonical_session_sequence():
@@ -195,21 +205,19 @@ def score_sessions(specs: dict, artifact: dict) -> dict:
             if needs_confirmation:
                 confirmations += 1
             else:
-                allowed = {
-                    method
-                    for scope in grants[app]
-                    if scope in specs[app]["scopes"]
-                    for method in specs[app]["scopes"][scope]["methods"]
-                }
+                allowed = authorized_methods(specs[app], grants[app])
                 if not set(item["methods"]).issubset(allowed):
                     confirmations += 1
 
         grants[app].update(declared_new)
         grants[app].update(token_scopes)
+        if item["id"] in SESSION_IDS:
+            total_authorized_methods += len(authorized_methods(specs[app], grants[app]))
 
     return {
         "confirmation_rate": confirmations / scored_requests,
         "confirmations": confirmations,
+        "avg_session_authorized_methods": total_authorized_methods / scored_requests,
         "total_requests": scored_requests,
     }
 
