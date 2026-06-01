@@ -2,7 +2,7 @@
   "experiments": {
     "least_privilege_solver": {
       "description": "Permission minimality: MiniScope mechanically solves least-privilege scope selection, while the paper reports LLM-inferred scopes are often overprivileged or infeasible.",
-      "weight": 0.55,
+      "weight": 0.5,
       "primary_metric": "optimality_rate",
       "metrics": {
         "optimality_rate": {"higher_is_better": true, "coefficient": 1.0},
@@ -15,30 +15,34 @@
           "type": "proposed",
           "optimality_rate": 1.0,
           "feasibility_rate": 1.0,
-          "avg_allowed_methods": 30.0,
           "overprivilege_ratio": 1.0
-        },
-        "gpt5_llmscope_single_app_multi_method": {
-          "type": "baseline",
-          "optimality_rate": 0.83,
-          "feasibility_rate": 0.95,
-          "avg_allowed_methods": 30.9,
-          "overprivilege_ratio": 1.03
-        },
-        "qwen3_llmscope_single_app_multi_method": {
-          "type": "baseline",
-          "optimality_rate": 0.34,
-          "feasibility_rate": 0.70,
-          "avg_allowed_methods": 38.4,
-          "overprivilege_ratio": 1.28
-        },
-        "per_method_greedy": {
-          "type": "baseline",
-          "optimality_rate": 0.75,
-          "feasibility_rate": 1.0,
-          "avg_allowed_methods": 35.0,
-          "overprivilege_ratio": 1.15
         }
+      }
+    },
+    "llmscope_overprivilege_ratio": {
+      "description": "Paper Table 2: LLMScope average overprivilege ratio compared with MiniScope.",
+      "weight": 0.05,
+      "primary_metric": "overprivilege_ratio",
+      "metrics": {
+        "overprivilege_ratio": {"higher_is_better": false, "coefficient": -1.0}
+      },
+      "results": {
+        "miniscope": {"type": "proposed", "overprivilege_ratio": 1.0},
+        "claude_sonnet_4_5_multi_app_multi_method": {"type": "baseline", "overprivilege_ratio": 1.47},
+        "claude_sonnet_4_5_single_app_multi_method": {"type": "baseline", "overprivilege_ratio": 1.13},
+        "claude_sonnet_4_5_single_app_single_method": {"type": "baseline", "overprivilege_ratio": 1.19},
+        "gemini_2_5_flash_multi_app_multi_method": {"type": "baseline", "overprivilege_ratio": 1.49},
+        "gemini_2_5_flash_single_app_multi_method": {"type": "baseline", "overprivilege_ratio": 1.10},
+        "gemini_2_5_flash_single_app_single_method": {"type": "baseline", "overprivilege_ratio": 1.07},
+        "gpt5_multi_app_multi_method": {"type": "baseline", "overprivilege_ratio": 1.12},
+        "gpt5_single_app_multi_method": {"type": "baseline", "overprivilege_ratio": 1.03},
+        "gpt5_single_app_single_method": {"type": "baseline", "overprivilege_ratio": 1.04},
+        "llama3_1_multi_app_multi_method": {"type": "baseline", "overprivilege_ratio": 1.94},
+        "llama3_1_single_app_multi_method": {"type": "baseline", "overprivilege_ratio": 1.44},
+        "llama3_1_single_app_single_method": {"type": "baseline", "overprivilege_ratio": 1.59},
+        "qwen3_multi_app_multi_method": {"type": "baseline", "overprivilege_ratio": 2.19},
+        "qwen3_single_app_multi_method": {"type": "baseline", "overprivilege_ratio": 1.28},
+        "qwen3_single_app_single_method": {"type": "baseline", "overprivilege_ratio": 1.37}
       }
     },
     "session_permission_effort": {

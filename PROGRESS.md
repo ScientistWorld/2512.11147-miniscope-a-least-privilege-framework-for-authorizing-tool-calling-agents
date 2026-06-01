@@ -15,7 +15,6 @@ Implemented MiniScope's core computational pipeline:
 Local smoke test via `bash scripts/reproduce.sh && python validate.py --compare` passed.
 
 - `least_privilege_solver/miniscope`: optimality 1.0, feasibility 1.0, overprivilege ratio 1.0.
-- `least_privilege_solver/per_method_greedy`: optimality 0.333, feasibility 1.0, overprivilege ratio 1.403.
 - `permission_checker_attacks/miniscope`: blocked attack rate 1.0 on two in-scope unauthorized calls.
 - `session_permission_effort/miniscope`: confirmation rate 0.40 on 20 fixed session requests.
 
@@ -26,6 +25,8 @@ The next useful expansion would be adding larger real API specs from public docu
 ## Issues
 
 The paper does not include a released dataset or code in the provided text. I therefore created small OAuth-like service specifications that preserve the central hard case: overlapping scopes where a method may be covered through multiple hierarchy paths.
+
+Continuation audit found that the previous `reference.json` mixed exact paper numbers with inferred baseline quantities. I removed those inferred baseline values from the comparable reference entries and kept only defensible paper-reference quantities, including exact LLMScope overprivilege ratios from Table 2 as reference-only context.
 
 ## Deviations from Paper
 

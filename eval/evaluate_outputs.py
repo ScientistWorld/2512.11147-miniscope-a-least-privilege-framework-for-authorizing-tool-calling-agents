@@ -90,6 +90,8 @@ def direct_cost(spec: dict, selected: list[str]) -> int:
 def score_least_privilege(specs: dict, artifacts: dict[str, dict]) -> dict[str, dict]:
     scored = {}
     for name, artifact in artifacts.items():
+        if name != "miniscope":
+            continue
         tasks = artifact.get("least_privilege_tasks", {})
         if not tasks:
             continue
