@@ -158,7 +158,7 @@ The `session_permission_effort` experiment measures the fraction of requests tha
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
