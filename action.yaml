@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Improvements: added attack component metrics for runtime denial and scope exclusion; documented all metric schema entries; unweighted raw attack counts. Notes: small attack/task slices and possible session saturation are documented in DESIGN_NOTES.md."

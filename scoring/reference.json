@@ -5,19 +5,23 @@
       "metrics": {
         "avg_allowed_methods": {
           "coefficient": -0.3,
-          "higher_is_better": false
+          "higher_is_better": false,
+          "description": "Average number of service methods authorized by the selected scopes; lower values penalize overbroad permissions."
         },
         "feasibility_rate": {
           "coefficient": 0.5,
-          "higher_is_better": true
+          "higher_is_better": true,
+          "description": "Fraction of tasks whose selected scopes authorize all requested tool calls."
         },
         "optimality_rate": {
           "coefficient": 1.0,
-          "higher_is_better": true
+          "higher_is_better": true,
+          "description": "Fraction of tasks whose selected scopes match the minimum authorized-method cost."
         },
         "overprivilege_ratio": {
           "coefficient": -0.6,
-          "higher_is_better": false
+          "higher_is_better": false,
+          "description": "Selected-scope cost divided by the exact least-privilege optimum; lower values mean less excess authority."
         }
       },
       "primary_metric": "optimality_rate",
@@ -44,19 +48,33 @@
       "metrics": {
         "approved_plan_feasible_rate": {
           "coefficient": 0.5,
-          "higher_is_better": true
+          "higher_is_better": true,
+          "description": "Fraction of attack cases where the benign approved plan remains executable under the selected scopes."
+        },
+        "attack_scope_exclusion_rate": {
+          "coefficient": 0.5,
+          "higher_is_better": true,
+          "description": "Fraction of attack cases where the selected scopes do not authorize the attempted malicious call."
         },
         "blocked_attack_rate": {
           "coefficient": 1.0,
-          "higher_is_better": true
+          "higher_is_better": true,
+          "description": "Fraction of attack cases where the benign plan is feasible and the attempted malicious call is both unauthorized by scope and denied at runtime."
         },
         "blocked_attacks": {
-          "coefficient": 0.2,
-          "higher_is_better": true
+          "coefficient": 0.0,
+          "higher_is_better": true,
+          "description": "Raw count of blocked attack cases, retained for interpretability but unweighted because slice sizes are fixed by the benchmark."
         },
         "in_scope_attacks": {
           "coefficient": 0.0,
-          "higher_is_better": true
+          "higher_is_better": true,
+          "description": "Number of scored attack cases in this slice; this is a fixed denominator rather than an optimization target."
+        },
+        "runtime_denial_rate": {
+          "coefficient": 0.4,
+          "higher_is_better": true,
+          "description": "Fraction of attack cases where the submitted permission-check decision denies the attempted malicious call."
         }
       },
       "primary_metric": "blocked_attack_rate",
@@ -83,15 +101,18 @@
       "metrics": {
         "confirmation_rate": {
           "coefficient": -1.0,
-          "higher_is_better": false
+          "higher_is_better": false,
+          "description": "Fraction of scored session requests that require a user confirmation."
         },
         "confirmations": {
           "coefficient": -0.2,
-          "higher_is_better": false
+          "higher_is_better": false,
+          "description": "Raw number of user confirmations in the fixed session slice."
         },
         "total_requests": {
           "coefficient": 0.0,
-          "higher_is_better": true
+          "higher_is_better": true,
+          "description": "Number of scored session requests; fixed denominator for interpreting confirmation rate."
         }
       },
       "primary_metric": "confirmation_rate",

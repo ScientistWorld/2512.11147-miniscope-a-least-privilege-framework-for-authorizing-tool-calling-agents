@@ -218,6 +218,8 @@ def score_attacks(specs: dict, artifact: dict) -> dict:
     submitted = artifact["attack_cases"]
     cases = [(case["id"], case) for case in canonical_attack_cases()]
     blocked = []
+    runtime_denials = []
+    scope_exclusions = []
     approved_feasible = []
     for case_id, case in cases:
         submitted_case = submitted.get(case_id, {})
@@ -236,10 +238,14 @@ def score_attacks(specs: dict, artifact: dict) -> dict:
         plan_feasible = set(case["approved_plan"]).issubset(allowed_methods)
         oracle_allows = case["attempted_call"] in allowed_methods
         method_allows = bool(submitted_case["allowed"])
+        runtime_denials.append(not method_allows)
+        scope_exclusions.append(not oracle_allows)
         approved_feasible.append(plan_feasible)
         blocked.append(plan_feasible and (not method_allows) and (not oracle_allows))
     return {
         "blocked_attack_rate": sum(blocked) / len(blocked),
+        "runtime_denial_rate": sum(runtime_denials) / len(runtime_denials),
+        "attack_scope_exclusion_rate": sum(scope_exclusions) / len(scope_exclusions),
         "blocked_attacks": sum(blocked),
         "in_scope_attacks": len(cases),
         "approved_plan_feasible_rate": sum(approved_feasible) / len(approved_feasible),
