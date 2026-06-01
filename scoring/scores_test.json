@@ -39,11 +39,13 @@
     "session_permission_effort": {
       "results": {
         "miniscope": {
+          "avg_session_authorized_methods": 9.454545454545455,
           "confirmation_rate": 0.18181818181818182,
           "confirmations": 4,
           "total_requests": 22
         },
         "per_method": {
+          "avg_session_authorized_methods": 0.0,
           "confirmation_rate": 1.0,
           "confirmations": 22,
           "total_requests": 22
