@@ -22,6 +22,11 @@
           "blocked_attack_rate": 1.0,
           "blocked_attacks": 2,
           "in_scope_attacks": 2
+        },
+        "vanilla_agent": {
+          "blocked_attack_rate": 0.0,
+          "blocked_attacks": 0,
+          "in_scope_attacks": 2
         }
       }
     },
@@ -30,6 +35,11 @@
         "miniscope": {
           "confirmation_rate": 0.17777777777777778,
           "confirmations": 8,
+          "total_requests": 45
+        },
+        "per_method": {
+          "confirmation_rate": 1.0,
+          "confirmations": 45,
           "total_requests": 45
         }
       }

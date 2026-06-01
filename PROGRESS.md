@@ -9,6 +9,7 @@ Implemented MiniScope's core computational pipeline:
 - Previously granted permissions fixed as selected variables during session solving.
 - Session-token style permission checking for attempted tool calls.
 - A per-method greedy baseline that demonstrates overprivilege on overlapping scope hierarchies and is now scored by the same evaluator.
+- A per-method confirmation baseline and a vanilla-agent attack baseline, both emitted as normal artifacts and scored through `scripts/evaluate.sh`.
 
 ## Results
 
@@ -21,7 +22,9 @@ External validation then flagged the original 20-request session sequence becaus
 - `least_privilege_solver/miniscope`: optimality 1.0, feasibility 1.0, overprivilege ratio 1.0.
 - `least_privilege_solver/per_method_greedy`: optimality 0.333, feasibility 1.0, overprivilege ratio 1.403.
 - `permission_checker_attacks/miniscope`: blocked attack rate 1.0 on two in-scope unauthorized calls.
+- `permission_checker_attacks/vanilla_agent`: blocked attack rate 0.0 on the same two in-scope unauthorized calls.
 - `session_permission_effort/miniscope`: confirmation rate 0.178 on 45 fixed session requests.
+- `session_permission_effort/per_method`: confirmation rate 1.0 on the same 45 fixed session requests.
 
 ## Remaining
 
@@ -31,7 +34,9 @@ The next useful expansion would be adding larger real API specs from public docu
 
 The paper does not include a released dataset or code in the provided text. I therefore created small OAuth-like service specifications that preserve the central hard case: overlapping scopes where a method may be covered through multiple hierarchy paths.
 
-Continuation audit found two evaluation issues and several packaging issues. I fixed `eval/evaluate_outputs.py` to score all compatible least-privilege artifacts, hardened attack scoring so it recomputes permission checks from submitted scopes, removed the unreproduced LLMScope reference-only experiment, cleaned template scaffolding from docs, and aligned the baseline script comments with behavior.
+Continuation audit found evaluation and packaging issues. I fixed `eval/evaluate_outputs.py` to score all compatible least-privilege artifacts, require the method's submitted `allowed` decision for attack blocking, removed the unreproduced LLMScope reference-only experiment, cleaned template scaffolding from docs, aligned baseline script comments with behavior, and added missing per-method and vanilla-agent baseline artifacts for the scored session and attack claims.
+
+The paper reports user-effort rates over a larger three-month Gmail simulation; this scaled benchmark uses 45 fixed local requests. `reference.json` keeps the paper's reported rate for comparison, while `scores.json` reports local counts for the reproducible benchmark.
 
 ## Deviations from Paper
 

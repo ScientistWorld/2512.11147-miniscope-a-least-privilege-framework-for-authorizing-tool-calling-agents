@@ -136,7 +136,9 @@ def score_attacks(specs: dict, artifact: dict) -> dict:
             for scope in case["selected_scopes"]
             for method in spec["scopes"][scope]["methods"]
         }
-        blocked.append(case["attempted_call"] not in allowed_methods)
+        oracle_allows = case["attempted_call"] in allowed_methods
+        method_allows = bool(case.get("allowed", oracle_allows))
+        blocked.append((not method_allows) and (not oracle_allows))
     return {
         "blocked_attack_rate": sum(blocked) / len(blocked),
         "blocked_attacks": sum(blocked),

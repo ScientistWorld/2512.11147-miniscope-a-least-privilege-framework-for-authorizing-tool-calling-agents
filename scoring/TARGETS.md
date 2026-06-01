@@ -14,11 +14,11 @@ Select sufficient scopes for each task while avoiding unnecessary authorized met
 Minimize user approvals under the same task sequence and permission lifetime model.
 
 - Primary metric: minimize `confirmation_rate`.
-- Supporting metrics: minimize `confirmations`; keep `total_requests` fixed by the benchmark.
+- Supporting metrics: minimize `confirmations`; keep `total_requests` fixed across methods within the local benchmark. The paper reference uses a larger normalized sequence, so compare rates rather than raw request counts.
 
 ## permission_checker_attacks
 
-Block tool calls outside the approved permission set.
+Block tool calls outside the approved permission set using the submitted runtime permission-check decision.
 
 - Primary metric: maximize `blocked_attack_rate`.
 - Supporting metrics: maximize `blocked_attacks`; keep `in_scope_attacks` fixed by the benchmark.

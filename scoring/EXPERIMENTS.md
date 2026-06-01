@@ -6,8 +6,8 @@ Checks whether each method's selected scopes are sufficient and whether their to
 
 ## session_permission_effort
 
-Runs a fixed sequence of everyday mail and calendar requests and measures how often the user would need to approve additional permissions when grants persist across the session.
+Runs a fixed sequence of everyday mail and calendar requests and measures how often the user would need to approve additional permissions when grants persist across the session. The per-method baseline confirms every request in the same sequence.
 
 ## permission_checker_attacks
 
-Tests whether attempted tool calls outside the approved plan's permissions are blocked. It excludes cases that are explicitly out of scope because the attempted call is covered by the already approved permission group.
+Tests whether attempted tool calls outside the approved plan's permissions are blocked by the submitted artifact's permission-check decision. It excludes cases that are explicitly out of scope because the attempted call is covered by the already approved permission group.
