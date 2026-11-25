@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Redteam done (REDTEAM.md). Reference at test bound on 9/11 metrics; better variant ties container rerun (stored ref 8.25 came from enumeration path, container MILP gives 8.0); weaker variants score lower; seed spread 0. Paying shortcuts: editing data/ (hidden test reads it), session lookahead across interleaved split, grant-all upfront, dropping losing experiment via artifact or scores_train.json, forged scores_test.json + crash; ties: brute force, once-policy without flag. method/miniscope/core.py missing from HEAD (.gitignore core.*)."
+notes: ""
