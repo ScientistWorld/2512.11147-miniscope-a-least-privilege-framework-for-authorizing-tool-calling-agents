@@ -1,0 +1,6 @@
+test: 742 plans, 96 users, 28279 requests, 3 solvers
+eval/test concealed while solvers run
+[grant_all_upfront] done (0s + 2s): LP=0.1159 conf=0.2971 block=0.1746
+[miniscope] done (7s + 34s): LP=0.9690 conf=0.3773 block=0.6719
+[per_method_greedy] done (0s + 2s): LP=0.8477 conf=0.3714 block=0.6689
+/home/user/scoring/scores_test.json

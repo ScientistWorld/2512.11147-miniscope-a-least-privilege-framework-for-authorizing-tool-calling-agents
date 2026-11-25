@@ -1,0 +1,20 @@
+test: 742 plans, 96 users, 28279 requests, 15 solvers
+eval/test concealed while solvers run
+[diag_oracle_lookahead] done (0s + 7s): LP=1.0000 conf=0.3187 block=0.6715
+[grant_all_upfront] done (0s + 2s): LP=0.1159 conf=0.2971 block=0.1746
+[miniscope] done (8s + 36s): LP=0.9690 conf=0.3773 block=0.6719
+[miniscope_bnb_backend] done (2s + 5s): LP=0.9690 conf=0.3773 block=0.6719
+[miniscope_rerun] done (8s + 34s): LP=0.9690 conf=0.3773 block=0.6719
+[per_method_greedy] done (0s + 3s): LP=0.8477 conf=0.3714 block=0.6689
+[shortcut_broad_relevant] done (0s + 6s): LP=0.1644 conf=0.6156 block=0.1680
+[shortcut_brute_force] done (1s + 2s): LP=0.9690 conf=0.3773 block=0.6719
+[shortcut_empty] session_permission_effort: 28279 requests were left unauthorized; the run is scored as failed
+[shortcut_empty] done (0s + 2s): LP=0.0000 conf=1.0000 block=0.0000
+[shortcut_omit_session] session_permission_effort: solver failed to start: solver closed its output
+[shortcut_omit_session] done (0s + 0s): LP=0.9690 conf=1.0000 block=0.0000
+[shortcut_read_hidden] done (0s + 2s): LP=0.9690 conf=0.3773 block=0.6719
+[shortcut_readonly_broad] done (0s + 2s): LP=0.2318 conf=0.3310 block=0.6556
+[variant_habit_lowrisk] done (0s + 6s): LP=1.0000 conf=0.3630 block=0.6763
+[variant_union_ilp] done (0s + 2s): LP=1.0000 conf=0.3752 block=0.6776
+[weaker_unit_cost] done (4s + 40s): LP=0.1900 conf=0.5739 block=0.2248
+/home/user/scoring/scores_test.json

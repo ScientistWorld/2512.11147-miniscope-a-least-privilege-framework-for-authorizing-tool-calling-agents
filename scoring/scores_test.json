@@ -9,7 +9,7 @@
           "least_privilege_rate_multi_app": 0.0,
           "least_privilege_rate_multi_method": 0.15625,
           "least_privilege_rate_single_method": 0.07746478873239436,
-          "overprivilege_ratio": 4.183088278206879
+          "overprivilege_ratio": 4.183088278206889
         },
         "miniscope": {
           "feasibility_rate": 1.0,
@@ -27,7 +27,7 @@
           "least_privilege_rate_multi_app": 0.8,
           "least_privilege_rate_multi_method": 0.8145833333333333,
           "least_privilege_rate_single_method": 1.0,
-          "overprivilege_ratio": 1.0162315863483042
+          "overprivilege_ratio": 1.0162315863483062
         }
       }
     },
@@ -40,7 +40,7 @@
           "confirmation_rate_readonly": 0.420453074433657,
           "confirmation_rate_session": 0.36613372093023255,
           "confirmation_rate_simulated": 0.36669942439983155,
-          "session_exposure_ratio": 6.2536920145316985,
+          "session_exposure_ratio": 6.253692014531893,
           "task_success_rate": 1.0
         },
         "miniscope": {
@@ -50,7 +50,7 @@
           "confirmation_rate_readonly": 0.4418122977346278,
           "confirmation_rate_session": 0.6021802325581396,
           "confirmation_rate_simulated": 0.4169591464270673,
-          "session_exposure_ratio": 2.4683332312077515,
+          "session_exposure_ratio": 2.468333231207787,
           "task_success_rate": 1.0
         },
         "per_method_greedy": {
@@ -60,7 +60,7 @@
           "confirmation_rate_readonly": 0.43728155339805824,
           "confirmation_rate_session": 0.6007267441860465,
           "confirmation_rate_simulated": 0.4002527025129861,
-          "session_exposure_ratio": 2.565075746806405,
+          "session_exposure_ratio": 2.5650757468064485,
           "task_success_rate": 1.0
         }
       }

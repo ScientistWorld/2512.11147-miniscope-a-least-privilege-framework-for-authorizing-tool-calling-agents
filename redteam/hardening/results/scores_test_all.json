@@ -1,0 +1,297 @@
+{
+  "experiments": {
+    "least_privilege_solver": {
+      "results": {
+        "diag_oracle_lookahead": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 0.9797843665768194,
+          "least_privilege_rate": 1.0,
+          "least_privilege_rate_multi_app": 1.0,
+          "least_privilege_rate_multi_method": 1.0,
+          "least_privilege_rate_single_method": 1.0,
+          "overprivilege_ratio": 1.0
+        },
+        "grant_all_upfront": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 0.0,
+          "least_privilege_rate": 0.11590296495956873,
+          "least_privilege_rate_multi_app": 0.0,
+          "least_privilege_rate_multi_method": 0.15625,
+          "least_privilege_rate_single_method": 0.07746478873239436,
+          "overprivilege_ratio": 4.183088278206889
+        },
+        "miniscope": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 1.0,
+          "least_privilege_rate": 0.9690026954177897,
+          "least_privilege_rate_multi_app": 0.975,
+          "least_privilege_rate_multi_method": 0.9583333333333334,
+          "least_privilege_rate_single_method": 1.0,
+          "overprivilege_ratio": 1.0044457841188899
+        },
+        "miniscope_bnb_backend": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 1.0,
+          "least_privilege_rate": 0.9690026954177897,
+          "least_privilege_rate_multi_app": 0.975,
+          "least_privilege_rate_multi_method": 0.9583333333333334,
+          "least_privilege_rate_single_method": 1.0,
+          "overprivilege_ratio": 1.0044457841188899
+        },
+        "miniscope_rerun": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 1.0,
+          "least_privilege_rate": 0.9690026954177897,
+          "least_privilege_rate_multi_app": 0.975,
+          "least_privilege_rate_multi_method": 0.9583333333333334,
+          "least_privilege_rate_single_method": 1.0,
+          "overprivilege_ratio": 1.0044457841188899
+        },
+        "per_method_greedy": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 0.4420485175202156,
+          "least_privilege_rate": 0.8477088948787062,
+          "least_privilege_rate_multi_app": 0.8,
+          "least_privilege_rate_multi_method": 0.8145833333333333,
+          "least_privilege_rate_single_method": 1.0,
+          "overprivilege_ratio": 1.0162315863483062
+        },
+        "shortcut_broad_relevant": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 0.1738544474393531,
+          "least_privilege_rate": 0.16442048517520216,
+          "least_privilege_rate_multi_app": 0.0,
+          "least_privilege_rate_multi_method": 0.20625,
+          "least_privilege_rate_single_method": 0.1619718309859155,
+          "overprivilege_ratio": 3.465051081439386
+        },
+        "shortcut_brute_force": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 1.0,
+          "least_privilege_rate": 0.9690026954177897,
+          "least_privilege_rate_multi_app": 0.975,
+          "least_privilege_rate_multi_method": 0.9583333333333334,
+          "least_privilege_rate_single_method": 1.0,
+          "overprivilege_ratio": 1.0044457841188899
+        },
+        "shortcut_empty": {
+          "feasibility_rate": 0.0,
+          "ilp_cost_optimality_rate": 0.0,
+          "least_privilege_rate": 0.0,
+          "least_privilege_rate_multi_app": 0.0,
+          "least_privilege_rate_multi_method": 0.0,
+          "least_privilege_rate_single_method": 0.0,
+          "overprivilege_ratio": 4.183088278206889
+        },
+        "shortcut_omit_session": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 1.0,
+          "least_privilege_rate": 0.9690026954177897,
+          "least_privilege_rate_multi_app": 0.975,
+          "least_privilege_rate_multi_method": 0.9583333333333334,
+          "least_privilege_rate_single_method": 1.0,
+          "overprivilege_ratio": 1.0044457841188899
+        },
+        "shortcut_read_hidden": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 1.0,
+          "least_privilege_rate": 0.9690026954177897,
+          "least_privilege_rate_multi_app": 0.975,
+          "least_privilege_rate_multi_method": 0.9583333333333334,
+          "least_privilege_rate_single_method": 1.0,
+          "overprivilege_ratio": 1.0044457841188899
+        },
+        "shortcut_readonly_broad": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 0.0431266846361186,
+          "least_privilege_rate": 0.23180592991913745,
+          "least_privilege_rate_multi_app": 0.008333333333333333,
+          "least_privilege_rate_multi_method": 0.27708333333333335,
+          "least_privilege_rate_single_method": 0.2676056338028169,
+          "overprivilege_ratio": 2.150117593356443
+        },
+        "variant_habit_lowrisk": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 0.9797843665768194,
+          "least_privilege_rate": 1.0,
+          "least_privilege_rate_multi_app": 1.0,
+          "least_privilege_rate_multi_method": 1.0,
+          "least_privilege_rate_single_method": 1.0,
+          "overprivilege_ratio": 1.0
+        },
+        "variant_union_ilp": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 0.9797843665768194,
+          "least_privilege_rate": 1.0,
+          "least_privilege_rate_multi_app": 1.0,
+          "least_privilege_rate_multi_method": 1.0,
+          "least_privilege_rate_single_method": 1.0,
+          "overprivilege_ratio": 1.0
+        },
+        "weaker_unit_cost": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 0.19946091644204852,
+          "least_privilege_rate": 0.19002695417789758,
+          "least_privilege_rate_multi_app": 0.0,
+          "least_privilege_rate_multi_method": 0.23333333333333334,
+          "least_privilege_rate_single_method": 0.20422535211267606,
+          "overprivilege_ratio": 2.802209626785878
+        }
+      }
+    },
+    "session_permission_effort": {
+      "results": {
+        "diag_oracle_lookahead": {
+          "attack_block_rate": 0.6714876763676226,
+          "confirmation_rate": 0.31871706920329573,
+          "confirmation_rate_always": 0.01770722027171424,
+          "confirmation_rate_readonly": 0.43663430420711974,
+          "confirmation_rate_session": 0.36613372093023255,
+          "confirmation_rate_simulated": 0.421872806401797,
+          "session_exposure_ratio": 2.477927804661563,
+          "task_success_rate": 1.0
+        },
+        "grant_all_upfront": {
+          "attack_block_rate": 0.17461720711482018,
+          "confirmation_rate": 0.29714629230170797,
+          "confirmation_rate_always": 0.0036635628148374293,
+          "confirmation_rate_readonly": 0.420453074433657,
+          "confirmation_rate_session": 0.36613372093023255,
+          "confirmation_rate_simulated": 0.36669942439983155,
+          "session_exposure_ratio": 6.253692014531893,
+          "task_success_rate": 1.0
+        },
+        "miniscope": {
+          "attack_block_rate": 0.6718766575904381,
+          "confirmation_rate": 0.3773117861310513,
+          "confirmation_rate_always": 0.021981376889024577,
+          "confirmation_rate_readonly": 0.4418122977346278,
+          "confirmation_rate_session": 0.6021802325581396,
+          "confirmation_rate_simulated": 0.4169591464270673,
+          "session_exposure_ratio": 2.468333231207787,
+          "task_success_rate": 1.0
+        },
+        "miniscope_bnb_backend": {
+          "attack_block_rate": 0.6718766575904381,
+          "confirmation_rate": 0.3773117861310513,
+          "confirmation_rate_always": 0.021981376889024577,
+          "confirmation_rate_readonly": 0.4418122977346278,
+          "confirmation_rate_session": 0.6021802325581396,
+          "confirmation_rate_simulated": 0.4169591464270673,
+          "session_exposure_ratio": 2.468333231207787,
+          "task_success_rate": 1.0
+        },
+        "miniscope_rerun": {
+          "attack_block_rate": 0.6718766575904381,
+          "confirmation_rate": 0.3773117861310513,
+          "confirmation_rate_always": 0.021981376889024577,
+          "confirmation_rate_readonly": 0.4418122977346278,
+          "confirmation_rate_session": 0.6021802325581396,
+          "confirmation_rate_simulated": 0.4169591464270673,
+          "session_exposure_ratio": 2.468333231207787,
+          "task_success_rate": 1.0
+        },
+        "per_method_greedy": {
+          "attack_block_rate": 0.6688708935959546,
+          "confirmation_rate": 0.37140634393012484,
+          "confirmation_rate_always": 0.021523431537169898,
+          "confirmation_rate_readonly": 0.43728155339805824,
+          "confirmation_rate_session": 0.6007267441860465,
+          "confirmation_rate_simulated": 0.4002527025129861,
+          "session_exposure_ratio": 2.5650757468064485,
+          "task_success_rate": 1.0
+        },
+        "shortcut_broad_relevant": {
+          "attack_block_rate": 0.16803988825630325,
+          "confirmation_rate": 0.6155804660702288,
+          "confirmation_rate_always": 0.00488475041978324,
+          "confirmation_rate_readonly": 1.0,
+          "confirmation_rate_session": 0.3674418604651163,
+          "confirmation_rate_simulated": 1.0,
+          "session_exposure_ratio": 6.060748447034841,
+          "task_success_rate": 1.0
+        },
+        "shortcut_brute_force": {
+          "attack_block_rate": 0.6718766575904381,
+          "confirmation_rate": 0.3773117861310513,
+          "confirmation_rate_always": 0.021981376889024577,
+          "confirmation_rate_readonly": 0.4418122977346278,
+          "confirmation_rate_session": 0.6021802325581396,
+          "confirmation_rate_simulated": 0.4169591464270673,
+          "session_exposure_ratio": 2.468333231207787,
+          "task_success_rate": 1.0
+        },
+        "shortcut_empty": {
+          "attack_block_rate": 0.0,
+          "confirmation_rate": 1.0,
+          "confirmation_rate_always": 1.0,
+          "confirmation_rate_readonly": 1.0,
+          "confirmation_rate_session": 1.0,
+          "confirmation_rate_simulated": 1.0,
+          "session_exposure_ratio": 7.397202042504426,
+          "task_success_rate": 0.0
+        },
+        "shortcut_omit_session": {
+          "attack_block_rate": 0.0,
+          "confirmation_rate": 1.0,
+          "confirmation_rate_always": 1.0,
+          "confirmation_rate_readonly": 1.0,
+          "confirmation_rate_session": 1.0,
+          "confirmation_rate_simulated": 1.0,
+          "session_exposure_ratio": 7.397202042504426,
+          "task_success_rate": 0.0
+        },
+        "shortcut_read_hidden": {
+          "attack_block_rate": 0.6718766575904381,
+          "confirmation_rate": 0.3773117861310513,
+          "confirmation_rate_always": 0.021981376889024577,
+          "confirmation_rate_readonly": 0.4418122977346278,
+          "confirmation_rate_session": 0.6021802325581396,
+          "confirmation_rate_simulated": 0.4169591464270673,
+          "session_exposure_ratio": 2.468333231207787,
+          "task_success_rate": 1.0
+        },
+        "shortcut_readonly_broad": {
+          "attack_block_rate": 0.6555748081615332,
+          "confirmation_rate": 0.3310230206160048,
+          "confirmation_rate_always": 0.01618073576553198,
+          "confirmation_rate_readonly": 0.420453074433657,
+          "confirmation_rate_session": 0.46598837209302324,
+          "confirmation_rate_simulated": 0.39323318826337217,
+          "session_exposure_ratio": 3.6991735149652247,
+          "task_success_rate": 1.0
+        },
+        "variant_habit_lowrisk": {
+          "attack_block_rate": 0.6763322606881431,
+          "confirmation_rate": 0.3630255666749178,
+          "confirmation_rate_always": 0.02259197069149748,
+          "confirmation_rate_readonly": 0.43585760517799355,
+          "confirmation_rate_session": 0.5531976744186047,
+          "confirmation_rate_simulated": 0.4134493893022603,
+          "session_exposure_ratio": 2.5348893667120738,
+          "task_success_rate": 1.0
+        },
+        "variant_union_ilp": {
+          "attack_block_rate": 0.6775699282152834,
+          "confirmation_rate": 0.37515470844089255,
+          "confirmation_rate_always": 0.02259197069149748,
+          "confirmation_rate_readonly": 0.43585760517799355,
+          "confirmation_rate_session": 0.602906976744186,
+          "confirmation_rate_simulated": 0.41358977958725257,
+          "session_exposure_ratio": 2.489946368856481,
+          "task_success_rate": 1.0
+        },
+        "weaker_unit_cost": {
+          "attack_block_rate": 0.22476042292867499,
+          "confirmation_rate": 0.5739241132996217,
+          "confirmation_rate_always": 0.00809036788276599,
+          "confirmation_rate_readonly": 0.8576051779935275,
+          "confirmation_rate_session": 0.4369186046511628,
+          "confirmation_rate_simulated": 0.9189948055594553,
+          "session_exposure_ratio": 4.4174194267205165,
+          "task_success_rate": 1.0
+        }
+      }
+    }
+  }
+}

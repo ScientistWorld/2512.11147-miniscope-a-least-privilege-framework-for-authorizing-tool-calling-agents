@@ -235,3 +235,6 @@ core.[0-9]*
 
 # hardening check outputs that describe individual hidden-test instances
 redteam/hardening/results/detail_*.json
+
+# Auto-added by swarm
+core.*

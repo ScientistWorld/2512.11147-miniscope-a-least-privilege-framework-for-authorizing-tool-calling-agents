@@ -1,0 +1,16 @@
+train: 725 plans, 48 users, 14116 requests, 3 solvers
+[grant_all_upfront] done (0s + 1s): LP=0.1324 conf=0.3068 block=0.1382
+[miniscope] done (6s + 18s): LP=0.9669 conf=0.3834 block=0.6588
+[per_method_greedy] done (0s + 1s): LP=0.8372 conf=0.3806 block=0.6573
+/home/user/scoring/scores.json
+train: 725 plans, 48 users, 14116 requests, 3 solvers
+[grant_all_upfront] done (0s + 1s): LP=0.1324 conf=0.3068 block=0.1382
+[miniscope] done (6s + 18s): LP=0.9669 conf=0.3834 block=0.6588
+[per_method_greedy] done (0s + 1s): LP=0.8372 conf=0.3806 block=0.6573
+/home/user/scoring/scores_train.json
+test: 742 plans, 96 users, 28279 requests, 3 solvers
+eval/test concealed while solvers run
+[grant_all_upfront] done (0s + 2s): LP=0.1159 conf=0.2971 block=0.1746
+[miniscope] done (6s + 33s): LP=0.9690 conf=0.3773 block=0.6719
+[per_method_greedy] done (0s + 2s): LP=0.8477 conf=0.3714 block=0.6689
+/home/user/scoring/scores_test.json

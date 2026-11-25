@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening checks: reference, baselines, better/weaker variants, shortcuts, backend/hash reruns and a diagnostic oracle through the rebuilt hidden test; vandalised-data and forged-score checks; then scripts/reproduce.sh regenerates scores and validate.py runs."

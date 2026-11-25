@@ -1,0 +1,9 @@
+{
+ "attack_block_rate": 0.8934191449485483,
+ "confirmation_rate": 0.40103964072279785,
+ "confirmation_rate_always": 0.05693787208059838,
+ "confirmation_rate_readonly": 0.44349514563106796,
+ "confirmation_rate_session": 0.75625,
+ "confirmation_rate_simulated": 0.3283728765969395,
+ "session_exposure_ratio": 1.1841943541724043
+}

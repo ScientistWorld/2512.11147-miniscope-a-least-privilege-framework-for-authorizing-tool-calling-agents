@@ -9,7 +9,7 @@
           "least_privilege_rate_multi_app": 0.0,
           "least_privilege_rate_multi_method": 0.16458333333333333,
           "least_privilege_rate_single_method": 0.136,
-          "overprivilege_ratio": 4.215502860337008
+          "overprivilege_ratio": 4.215502860337019
         },
         "miniscope": {
           "feasibility_rate": 1.0,
@@ -18,7 +18,7 @@
           "least_privilege_rate_multi_app": 0.9916666666666667,
           "least_privilege_rate_multi_method": 0.9520833333333333,
           "least_privilege_rate_single_method": 1.0,
-          "overprivilege_ratio": 1.003814181243412
+          "overprivilege_ratio": 1.0038141812434123
         },
         "per_method_greedy": {
           "feasibility_rate": 1.0,
@@ -27,7 +27,7 @@
           "least_privilege_rate_multi_app": 0.8083333333333333,
           "least_privilege_rate_multi_method": 0.8020833333333334,
           "least_privilege_rate_single_method": 1.0,
-          "overprivilege_ratio": 1.0211814266166224
+          "overprivilege_ratio": 1.0211814266166241
         }
       }
     },
@@ -40,7 +40,7 @@
           "confirmation_rate_readonly": 0.5058533579790512,
           "confirmation_rate_session": 0.3373219373219373,
           "confirmation_rate_simulated": 0.4034044852742502,
-          "session_exposure_ratio": 6.04360606235022,
+          "session_exposure_ratio": 6.043606062350253,
           "task_success_rate": 1.0
         },
         "miniscope": {
@@ -50,7 +50,7 @@
           "confirmation_rate_readonly": 0.5231053604436229,
           "confirmation_rate_session": 0.5820512820512821,
           "confirmation_rate_simulated": 0.43069440691704947,
-          "session_exposure_ratio": 2.65873906048938,
+          "session_exposure_ratio": 2.658739060489387,
           "task_success_rate": 1.0
         },
         "per_method_greedy": {
@@ -60,7 +60,7 @@
           "confirmation_rate_readonly": 0.5218730745532963,
           "confirmation_rate_session": 0.5797720797720798,
           "confirmation_rate_simulated": 0.42366927857335857,
-          "session_exposure_ratio": 2.6982800051519993,
+          "session_exposure_ratio": 2.6982800051520064,
           "task_success_rate": 1.0
         }
       }
