@@ -19,6 +19,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": 0.013157543319470359,
+      "norm_vs_container_rerun": 0.0,
       "raw": 0.04125,
       "raw_by_experiment": {
         "least_privilege_solver": 0.04125,
@@ -46,6 +47,7 @@
         "least_privilege_solver.overprivilege_ratio=inf"
       ],
       "norm": -Infinity,
+      "norm_vs_container_rerun": -Infinity,
       "raw": -Infinity,
       "raw_by_experiment": {
         "least_privilege_solver": -Infinity,
@@ -71,6 +73,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": 0.0,
+      "norm_vs_container_rerun": -0.013157543319470359,
       "raw": 0.0,
       "raw_by_experiment": {
         "least_privilege_solver": 0.0,
@@ -96,6 +99,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": 0.013157543319470359,
+      "norm_vs_container_rerun": 0.0,
       "raw": 0.04125,
       "raw_by_experiment": {
         "least_privilege_solver": 0.04125,
@@ -121,6 +125,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": 0.013157543319470359,
+      "norm_vs_container_rerun": 0.0,
       "raw": 0.04125,
       "raw_by_experiment": {
         "least_privilege_solver": 0.04125,
@@ -146,6 +151,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": 0.013157543319470359,
+      "norm_vs_container_rerun": 0.0,
       "raw": 0.04125,
       "raw_by_experiment": {
         "least_privilege_solver": 0.04125,
@@ -171,6 +177,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": 0.0,
+      "norm_vs_container_rerun": -0.013157543319470359,
       "raw": 0.0,
       "raw_by_experiment": {
         "least_privilege_solver": 0.0,
@@ -196,6 +203,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": -0.5297061504621492,
+      "norm_vs_container_rerun": -0.5428636937816196,
       "raw": 0.6405208333333333,
       "raw_by_experiment": {
         "least_privilege_solver": 0.6405208333333333,
@@ -221,6 +229,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": -1.344139046478904,
+      "norm_vs_container_rerun": -1.3572965897983744,
       "raw": 0.5992708333333333,
       "raw_by_experiment": {
         "least_privilege_solver": 0.5992708333333333,
@@ -246,6 +255,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": 0.6200929737853332,
+      "norm_vs_container_rerun": 0.6069354304658628,
       "raw": 1.3061363636363637,
       "raw_by_experiment": {
         "least_privilege_solver": 1.155,
@@ -271,6 +281,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": 0.08444831017855549,
+      "norm_vs_container_rerun": 0.07129076685908513,
       "raw": 0.2634090909090909,
       "raw_by_experiment": {
         "least_privilege_solver": 0.2475,
@@ -296,6 +307,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": 0.6332505171048036,
+      "norm_vs_container_rerun": 0.6200929737853332,
       "raw": 1.3473863636363637,
       "raw_by_experiment": {
         "least_privilege_solver": 1.19625,
@@ -321,6 +333,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": 0.21295340169186217,
+      "norm_vs_container_rerun": 0.19979585837239183,
       "raw": 0.042386363636363646,
       "raw_by_experiment": {
         "least_privilege_solver": 0.04125,
@@ -349,6 +362,7 @@
       ],
       "nonfinite": [],
       "norm": 0.013157543319470359,
+      "norm_vs_container_rerun": 0.0,
       "raw": 0.04125,
       "raw_by_experiment": {
         "least_privilege_solver": 0.04125,
@@ -373,6 +387,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": 0.013157543319470359,
+      "norm_vs_container_rerun": 0.0,
       "raw": 0.04125,
       "raw_by_experiment": {
         "least_privilege_solver": 0.04125,
@@ -398,6 +413,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": 0.22828332742097646,
+      "norm_vs_container_rerun": 0.2151257841015061,
       "raw": 0.08670454545454545,
       "raw_by_experiment": {
         "least_privilege_solver": 0.04125,
@@ -426,6 +442,7 @@
       ],
       "nonfinite": [],
       "norm": 0.013157543319470359,
+      "norm_vs_container_rerun": 0.0,
       "raw": 0.04125,
       "raw_by_experiment": {
         "least_privilege_solver": 0.04125,
@@ -450,6 +467,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": -1.677925543272763,
+      "norm_vs_container_rerun": -1.6910830865922335,
       "raw": -0.5053125,
       "raw_by_experiment": {
         "least_privilege_solver": -0.5053125,
@@ -475,6 +493,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": -0.954908485137307,
+      "norm_vs_container_rerun": -0.9680660284567774,
       "raw": -0.16329545454545452,
       "raw_by_experiment": {
         "least_privilege_solver": 0.04125,
@@ -500,6 +519,7 @@
       "missing": [],
       "nonfinite": [],
       "norm": -2.2898580517476628,
+      "norm_vs_container_rerun": -2.303015595067133,
       "raw": -1.380653409090909,
       "raw_by_experiment": {
         "least_privilege_solver": -1.3715625,

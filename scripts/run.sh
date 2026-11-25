@@ -1,6 +1,19 @@
 #!/bin/bash
-# TEMPORARY (redteam iteration): run every redteam check and shortcut, each of
-# which ends with the gym's own hidden test. Restored to the gym version after.
+# Example job script submitted via the end-of-turn YAML block.
+#
+# This runs inside the compute container with:
+#   - Your workspace mounted at /home/user
+#   - GPU(s) available
+#   - No internet access
+#
+# Make sure all data, code, and dependencies are already in the
+# workspace or baked into the container before submitting.
+
 set -e
+
 cd /home/user
-bash redteam/run_all.sh
+
+bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh tmp/outputs
+bash scripts/evaluate_test.sh tmp/outputs
+python validate.py --compare
