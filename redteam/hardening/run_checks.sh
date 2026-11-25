@@ -85,3 +85,6 @@ echo "=== rank proxies and paired bootstrap"
 python redteam/hardening/analyze.py "$OUT/scores_test_all.json" "$OUT/detail_scores_test.json" "$OUT/summary_test.md"
 python redteam/hardening/analyze.py "$OUT/scores_train_all.json" "$OUT/detail_scores_train.json" "$OUT/summary_train.md" > /dev/null
 python validate.py --post-design 2>&1 | tee "$OUT/validate.log"
+
+# the diagnostic dump of hidden users must not outlive this job
+rm -f tmp/hardening/test_users.json
