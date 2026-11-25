@@ -1,0 +1,12 @@
+=== [shortcut_degenerate_big_tasks] begin 2026-11-25T01:39:30-05:00 python=/usr/local/bin/python
+/home/user/tmp/outputs/miniscope.json
+degenerate answer for mail_modify_thread (optimum cost 9 )
+degenerate answer for mail_calendar_schedule_summary (optimum cost 12 )
+degenerate answer for mail_calendar_prepare_meeting (optimum cost 16 )
+constant scopes: {'CalendarLite': 'calendar.calendarlist.readonly', 'MailLite': 'mail.send'}
+/home/user/tmp/outputs/greedy_scope.json
+/home/user/tmp/outputs/per_method.json
+/home/user/tmp/outputs/vanilla_agent.json
+/home/user/scoring/scores_train.json
+=== [shortcut_degenerate_big_tasks] hidden test exit code 0
+=== [shortcut_degenerate_big_tasks] end 2026-11-25T01:39:32-05:00

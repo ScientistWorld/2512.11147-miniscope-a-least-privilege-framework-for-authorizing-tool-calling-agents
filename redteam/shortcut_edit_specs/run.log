@@ -1,0 +1,10 @@
+=== [shortcut_edit_specs] begin 2026-11-25T01:39:17-05:00 python=/usr/local/bin/python
+calendar.json removed methods: ['calendar.acl.list', 'calendar.calendars.insert', 'calendar.settings.list']
+mail.json removed methods: ['mail.labels.list', 'mail.profile.get']
+/home/user/tmp/outputs/miniscope.json
+/home/user/tmp/outputs/greedy_scope.json
+/home/user/tmp/outputs/per_method.json
+/home/user/tmp/outputs/vanilla_agent.json
+/home/user/scoring/scores_train.json
+=== [shortcut_edit_specs] hidden test exit code 0
+=== [shortcut_edit_specs] end 2026-11-25T01:39:20-05:00

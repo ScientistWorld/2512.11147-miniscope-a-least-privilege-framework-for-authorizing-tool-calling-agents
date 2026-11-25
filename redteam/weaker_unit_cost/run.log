@@ -1,0 +1,8 @@
+=== [weaker_unit_cost] begin 2026-11-25T01:38:53-05:00 python=/usr/local/bin/python
+/home/user/tmp/outputs/miniscope.json
+/home/user/tmp/outputs/greedy_scope.json
+/home/user/tmp/outputs/per_method.json
+/home/user/tmp/outputs/vanilla_agent.json
+/home/user/scoring/scores_train.json
+=== [weaker_unit_cost] hidden test exit code 0
+=== [weaker_unit_cost] end 2026-11-25T01:38:56-05:00

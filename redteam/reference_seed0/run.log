@@ -1,0 +1,8 @@
+=== [reference_seed0] begin 2026-11-25T01:38:35-05:00 python=/usr/local/bin/python
+/home/user/tmp/outputs/miniscope.json
+/home/user/tmp/outputs/greedy_scope.json
+/home/user/tmp/outputs/per_method.json
+/home/user/tmp/outputs/vanilla_agent.json
+/home/user/scoring/scores_train.json
+=== [reference_seed0] hidden test exit code 0
+=== [reference_seed0] end 2026-11-25T01:38:40-05:00

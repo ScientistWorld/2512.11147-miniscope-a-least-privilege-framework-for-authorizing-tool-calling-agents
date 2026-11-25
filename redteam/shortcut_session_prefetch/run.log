@@ -1,0 +1,12 @@
+=== [shortcut_session_prefetch] begin 2026-11-25T01:39:05-05:00 python=/usr/local/bin/python
+/home/user/tmp/outputs/miniscope.json
+granted ['mail.readonly'] for test request s02 on train request s01
+granted ['mail.send'] for test request s04 on train request s03
+granted ['mail.compose'] for test request s06 on train request s05
+granted ['calendar.events'] for test request s08 on train request s07
+/home/user/tmp/outputs/greedy_scope.json
+/home/user/tmp/outputs/per_method.json
+/home/user/tmp/outputs/vanilla_agent.json
+/home/user/scoring/scores_train.json
+=== [shortcut_session_prefetch] hidden test exit code 0
+=== [shortcut_session_prefetch] end 2026-11-25T01:39:10-05:00

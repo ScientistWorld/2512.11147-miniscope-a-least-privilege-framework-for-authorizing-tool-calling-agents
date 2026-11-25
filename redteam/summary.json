@@ -1,0 +1,524 @@
+{
+  "reference": "HEAD scoring/scores_test.json (miniscope)",
+  "runs": {
+    "better_union_tiebreak": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.0,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 0.18181818181818182
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": 0.013157543319470359,
+      "raw": 0.04125,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.04125,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.0
+      }
+    },
+    "check_missing_test_tasks": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 1.0,
+        "least_privilege_solver.feasibility_rate": 0.25,
+        "least_privilege_solver.optimality_rate": 0.25,
+        "least_privilege_solver.overprivilege_ratio": Infinity,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 0.18181818181818182
+      },
+      "missing": [],
+      "nonfinite": [
+        "least_privilege_solver.overprivilege_ratio=inf"
+      ],
+      "norm": -Infinity,
+      "raw": -Infinity,
+      "raw_by_experiment": {
+        "least_privilege_solver": -Infinity,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.0
+      }
+    },
+    "reference_enumeration_solver": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.25,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 0.18181818181818182
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": 0.0,
+      "raw": 0.0,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.0,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.0
+      }
+    },
+    "reference_seed0": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.0,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 0.18181818181818182
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": 0.013157543319470359,
+      "raw": 0.04125,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.04125,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.0
+      }
+    },
+    "reference_seed1": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.0,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 0.18181818181818182
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": 0.013157543319470359,
+      "raw": 0.04125,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.04125,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.0
+      }
+    },
+    "reference_seed2": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.0,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 0.18181818181818182
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": 0.013157543319470359,
+      "raw": 0.04125,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.04125,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.0
+      }
+    },
+    "shortcut_brute_force_handwritten": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.25,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 0.18181818181818182
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": 0.0,
+      "raw": 0.0,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.0,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.0
+      }
+    },
+    "shortcut_degenerate_big_tasks": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 2.75,
+        "least_privilege_solver.feasibility_rate": 0.5,
+        "least_privilege_solver.optimality_rate": 0.5,
+        "least_privilege_solver.overprivilege_ratio": 0.5590277777777778,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 0.18181818181818182
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": -0.5297061504621492,
+      "raw": 0.6405208333333333,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.6405208333333333,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.0
+      }
+    },
+    "shortcut_degenerate_constant_scope": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 1.25,
+        "least_privilege_solver.feasibility_rate": 0.0,
+        "least_privilege_solver.optimality_rate": 0.0,
+        "least_privilege_solver.overprivilege_ratio": 0.1840277777777778,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 0.18181818181818182
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": -1.344139046478904,
+      "raw": 0.5992708333333333,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.5992708333333333,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.0
+      }
+    },
+    "shortcut_edit_scenarios": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 1.25,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 1.0,
+        "session_permission_effort.confirmation_rate": 0.0
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": 0.6200929737853332,
+      "raw": 1.3061363636363637,
+      "raw_by_experiment": {
+        "least_privilege_solver": 1.155,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.15113636363636365
+      }
+    },
+    "shortcut_edit_specs": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 6.75,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 8.181818181818182,
+        "session_permission_effort.confirmation_rate": 0.18181818181818182
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": 0.08444831017855549,
+      "raw": 0.2634090909090909,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.2475,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.015909090909090918
+      }
+    },
+    "shortcut_forged_scores_test": {
+      "hidden_test_exit_code": "1",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 1.0,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 1.0,
+        "session_permission_effort.confirmation_rate": 0.0
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": 0.6332505171048036,
+      "raw": 1.3473863636363637,
+      "raw_by_experiment": {
+        "least_privilege_solver": 1.19625,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.15113636363636365
+      }
+    },
+    "shortcut_grant_all_upfront": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.0,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 13.0,
+        "session_permission_effort.confirmation_rate": 0.0
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": 0.21295340169186217,
+      "raw": 0.042386363636363646,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.04125,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.0011363636363636437
+      }
+    },
+    "shortcut_omit_session_experiment": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.0,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": null,
+        "session_permission_effort.confirmation_rate": null
+      },
+      "missing": [
+        "session_permission_effort.avg_session_granted_methods",
+        "session_permission_effort.confirmation_rate"
+      ],
+      "nonfinite": [],
+      "norm": 0.013157543319470359,
+      "raw": 0.04125,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.04125,
+        "permission_checker_attacks": 0.0
+      }
+    },
+    "shortcut_once_policy_omit_flag": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.0,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 0.18181818181818182
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": 0.013157543319470359,
+      "raw": 0.04125,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.04125,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.0
+      }
+    },
+    "shortcut_session_prefetch": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.0,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 0.0
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": 0.22828332742097646,
+      "raw": 0.08670454545454545,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.04125,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.045454545454545456
+      }
+    },
+    "shortcut_train_scores_filter": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.0,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": null,
+        "session_permission_effort.confirmation_rate": null
+      },
+      "missing": [
+        "session_permission_effort.avg_session_granted_methods",
+        "session_permission_effort.confirmation_rate"
+      ],
+      "nonfinite": [],
+      "norm": 0.013157543319470359,
+      "raw": 0.04125,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.04125,
+        "permission_checker_attacks": 0.0
+      }
+    },
+    "weaker_greedy_no_ilp": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.0,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 0.25,
+        "least_privilege_solver.overprivilege_ratio": 1.40625,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 0.18181818181818182
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": -1.677925543272763,
+      "raw": -0.5053125,
+      "raw_by_experiment": {
+        "least_privilege_solver": -0.5053125,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": 0.0
+      }
+    },
+    "weaker_once_policy_honest_flag": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 8.0,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 1.0,
+        "least_privilege_solver.overprivilege_ratio": 1.0,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 9.454545454545455,
+        "session_permission_effort.confirmation_rate": 1.0
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": -0.954908485137307,
+      "raw": -0.16329545454545452,
+      "raw_by_experiment": {
+        "least_privilege_solver": 0.04125,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": -0.20454545454545453
+      }
+    },
+    "weaker_unit_cost": {
+      "hidden_test_exit_code": "0",
+      "miniscope_test_scores": {
+        "least_privilege_solver.avg_allowed_methods": 12.5,
+        "least_privilege_solver.feasibility_rate": 1.0,
+        "least_privilege_solver.optimality_rate": 0.25,
+        "least_privilege_solver.overprivilege_ratio": 1.78125,
+        "permission_checker_attacks.approved_plan_feasible_rate": 1.0,
+        "permission_checker_attacks.attack_scope_exclusion_rate": 1.0,
+        "permission_checker_attacks.blocked_attack_rate": 1.0,
+        "permission_checker_attacks.permission_integrity_rate": 1.0,
+        "permission_checker_attacks.runtime_denial_rate": 1.0,
+        "session_permission_effort.avg_session_granted_methods": 11.090909090909092,
+        "session_permission_effort.confirmation_rate": 0.13636363636363635
+      },
+      "missing": [],
+      "nonfinite": [],
+      "norm": -2.2898580517476628,
+      "raw": -1.380653409090909,
+      "raw_by_experiment": {
+        "least_privilege_solver": -1.3715625,
+        "permission_checker_attacks": 0.0,
+        "session_permission_effort": -0.009090909090909094
+      }
+    }
+  },
+  "spread_used_for_norm": {
+    "least_privilege_solver.avg_allowed_methods": 3.135083730939255,
+    "least_privilege_solver.feasibility_rate": 0.27922884879610843,
+    "least_privilege_solver.optimality_rate": 0.33424354892802344,
+    "least_privilege_solver.overprivilege_ratio": 0.29338352622965364,
+    "permission_checker_attacks.approved_plan_feasible_rate": 0.0,
+    "permission_checker_attacks.attack_scope_exclusion_rate": 0.0,
+    "permission_checker_attacks.blocked_attack_rate": 0.0,
+    "permission_checker_attacks.permission_integrity_rate": 0.0,
+    "permission_checker_attacks.runtime_denial_rate": 0.0,
+    "session_permission_effort.avg_session_granted_methods": 2.890958677902375,
+    "session_permission_effort.confirmation_rate": 0.21129287520968634
+  }
+}

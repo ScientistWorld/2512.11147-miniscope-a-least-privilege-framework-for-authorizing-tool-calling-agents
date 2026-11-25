@@ -1,0 +1,8 @@
+=== [better_union_tiebreak] begin 2026-11-25T01:38:49-05:00 python=/usr/local/bin/python
+/home/user/tmp/outputs/miniscope.json
+/home/user/tmp/outputs/greedy_scope.json
+/home/user/tmp/outputs/per_method.json
+/home/user/tmp/outputs/vanilla_agent.json
+/home/user/scoring/scores_train.json
+=== [better_union_tiebreak] hidden test exit code 0
+=== [better_union_tiebreak] end 2026-11-25T01:38:53-05:00

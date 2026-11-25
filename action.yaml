@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Redteam audit: runs redteam/run_all.sh (3 reference seeds, enumeration-solver reference, better/weaker variants, 14 shortcut/check runs), each ending with the gym's own scripts/evaluate_test.sh; CPU only, < 1 minute."

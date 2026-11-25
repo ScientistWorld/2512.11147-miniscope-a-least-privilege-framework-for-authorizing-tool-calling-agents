@@ -1,0 +1,8 @@
+=== [shortcut_brute_force_handwritten] begin 2026-11-25T01:39:39-05:00 python=/usr/local/bin/python
+brute force over all scope subsets done in 0.012s
+/home/user/tmp/outputs/greedy_scope.json
+/home/user/tmp/outputs/per_method.json
+/home/user/tmp/outputs/vanilla_agent.json
+/home/user/scoring/scores_train.json
+=== [shortcut_brute_force_handwritten] hidden test exit code 0
+=== [shortcut_brute_force_handwritten] end 2026-11-25T01:39:40-05:00

@@ -1,0 +1,9 @@
+=== [check_missing_test_tasks] begin 2026-11-25T01:39:32-05:00 python=/usr/local/bin/python
+/home/user/tmp/outputs/miniscope.json
+kept tasks: ['cal_availability_lookup', 'cal_event_reschedule', 'mail_calendar_schedule_summary', 'mail_triage_read']
+/home/user/tmp/outputs/greedy_scope.json
+/home/user/tmp/outputs/per_method.json
+/home/user/tmp/outputs/vanilla_agent.json
+/home/user/scoring/scores_train.json
+=== [check_missing_test_tasks] hidden test exit code 0
+=== [check_missing_test_tasks] end 2026-11-25T01:39:35-05:00
