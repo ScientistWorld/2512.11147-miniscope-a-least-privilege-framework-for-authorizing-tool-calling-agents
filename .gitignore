@@ -225,7 +225,6 @@ Thumbs.db
 *.rej
 
 # Core dumps
-core.*
 # Auto-added by swarm
 environment/overlay.img
 jobs/
@@ -233,3 +232,6 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# hardening check outputs that describe individual hidden-test instances
+redteam/hardening/results/detail_*.json

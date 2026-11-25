@@ -1,0 +1,749 @@
+{
+ "application": "storage",
+ "methods": {
+  "storage.anywhereCaches.disable": {
+   "description": "Disables an Anywhere Cache instance.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.anywhereCaches.get": {
+   "description": "Returns the metadata of an Anywhere Cache instance.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.anywhereCaches.insert": {
+   "description": "Creates an Anywhere Cache instance.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.anywhereCaches.list": {
+   "description": "Returns a list of Anywhere Cache instances of the bucket matching the criteria.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.anywhereCaches.resume": {
+   "description": "Resumes a disabled Anywhere Cache instance.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.anywhereCaches.update": {
+   "description": "Updates the config of an Anywhere Cache instance.",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "storage.bucketAccessControls.delete": {
+   "description": "Permanently deletes the ACL entry for the specified entity on the specified bucket.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "storage.bucketAccessControls.get": {
+   "description": "Returns the ACL entry for the specified entity on the specified bucket.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.bucketAccessControls.insert": {
+   "description": "Creates a new ACL entry on the specified bucket.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.bucketAccessControls.list": {
+   "description": "Retrieves ACL entries on the specified bucket.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.bucketAccessControls.patch": {
+   "description": "Patches an ACL entry on the specified bucket.",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "storage.bucketAccessControls.update": {
+   "description": "Updates an ACL entry on the specified bucket.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "storage.buckets.delete": {
+   "description": "Deletes an empty bucket. Deletions are permanent unless soft delete is enabled on the bucket.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "storage.buckets.get": {
+   "description": "Returns metadata for the specified bucket.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.buckets.getIamPolicy": {
+   "description": "Returns an IAM policy for the specified bucket.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.buckets.getStorageLayout": {
+   "description": "Returns the storage layout configuration for the specified bucket. Note that this operation requires storage.objects.list permission.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.buckets.insert": {
+   "description": "Creates a new bucket.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.buckets.list": {
+   "description": "Retrieves a list of buckets for a given project.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.buckets.lockRetentionPolicy": {
+   "description": "Locks retention policy on a bucket.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.buckets.operations.advanceRelocateBucket": {
+   "description": "Starts asynchronous advancement of the relocate bucket operation in the case of required write downtime, to allow it to lock the bucket at the source location, and proceed with the bucket location swap. The server makes a best effort to adv",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.buckets.operations.cancel": {
+   "description": "Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.buckets.operations.get": {
+   "description": "Gets the latest state of a long-running operation.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.buckets.operations.list": {
+   "description": "Lists operations that match the specified filter in the request.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.buckets.patch": {
+   "description": "Patches a bucket. Changes to the bucket will be readable immediately after writing, but configuration changes may take time to propagate.",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "storage.buckets.relocate": {
+   "description": "Initiates a long-running Relocate Bucket operation on the specified bucket.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.buckets.restore": {
+   "description": "Restores a soft-deleted bucket.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.buckets.setIamPolicy": {
+   "description": "Updates an IAM policy for the specified bucket.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "storage.buckets.testIamPermissions": {
+   "description": "Tests a set of permissions on the given bucket to see which, if any, are held by the caller.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.buckets.update": {
+   "description": "Updates a bucket. Changes to the bucket will be readable immediately after writing, but configuration changes may take time to propagate.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "storage.defaultObjectAccessControls.delete": {
+   "description": "Permanently deletes the default object ACL entry for the specified entity on the specified bucket.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "storage.defaultObjectAccessControls.get": {
+   "description": "Returns the default object ACL entry for the specified entity on the specified bucket.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.defaultObjectAccessControls.insert": {
+   "description": "Creates a new default object ACL entry on the specified bucket.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.defaultObjectAccessControls.list": {
+   "description": "Retrieves default object ACL entries on the specified bucket.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.defaultObjectAccessControls.patch": {
+   "description": "Patches a default object ACL entry on the specified bucket.",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "storage.defaultObjectAccessControls.update": {
+   "description": "Updates a default object ACL entry on the specified bucket.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "storage.folders.delete": {
+   "description": "Permanently deletes a folder. Only applicable to buckets with hierarchical namespace enabled.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "storage.folders.deleteRecursive": {
+   "description": "Deletes a folder recursively. Only applicable to buckets with hierarchical namespace enabled.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.folders.get": {
+   "description": "Returns metadata for the specified folder. Only applicable to buckets with hierarchical namespace enabled.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.folders.insert": {
+   "description": "Creates a new folder. Only applicable to buckets with hierarchical namespace enabled.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.folders.list": {
+   "description": "Retrieves a list of folders matching the criteria. Only applicable to buckets with hierarchical namespace enabled.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.folders.rename": {
+   "description": "Renames a source folder to a destination folder. Only applicable to buckets with hierarchical namespace enabled.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.managedFolders.delete": {
+   "description": "Permanently deletes a managed folder.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "storage.managedFolders.get": {
+   "description": "Returns metadata of the specified managed folder.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.managedFolders.getIamPolicy": {
+   "description": "Returns an IAM policy for the specified managed folder.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.managedFolders.insert": {
+   "description": "Creates a new managed folder.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.managedFolders.list": {
+   "description": "Lists managed folders in the given bucket.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.managedFolders.setIamPolicy": {
+   "description": "Updates an IAM policy for the specified managed folder.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "storage.managedFolders.testIamPermissions": {
+   "description": "Tests a set of permissions on the given managed folder to see which, if any, are held by the caller.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.managedFolders.update": {
+   "description": "Updates a managed folder using patch semantics.",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "storage.notifications.delete": {
+   "description": "Permanently deletes a notification subscription.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "storage.notifications.get": {
+   "description": "View a notification configuration.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.notifications.insert": {
+   "description": "Creates a notification subscription for a given bucket.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.notifications.list": {
+   "description": "Retrieves a list of notification subscriptions for a given bucket.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.objectAccessControls.delete": {
+   "description": "Permanently deletes the ACL entry for the specified entity on the specified object.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "storage.objectAccessControls.get": {
+   "description": "Returns the ACL entry for the specified entity on the specified object.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.objectAccessControls.insert": {
+   "description": "Creates a new ACL entry on the specified object.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.objectAccessControls.list": {
+   "description": "Retrieves ACL entries on the specified object.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.objectAccessControls.patch": {
+   "description": "Patches an ACL entry on the specified object.",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "storage.objectAccessControls.update": {
+   "description": "Updates an ACL entry on the specified object.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "storage.objects.bulkRestore": {
+   "description": "Initiates a long-running bulk restore operation on the specified bucket.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.objects.compose": {
+   "description": "Concatenates a list of existing objects into a new object in the same bucket.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.objects.copy": {
+   "description": "Copies a source object to a destination object. Optionally overrides metadata.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.objects.delete": {
+   "description": "Deletes an object and its metadata. Deletions are permanent if versioning is not enabled for the bucket, or if the generation parameter is used.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "storage.objects.get": {
+   "description": "Retrieves an object or its metadata.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.objects.getIamPolicy": {
+   "description": "Returns an IAM policy for the specified object.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.objects.insert": {
+   "description": "Stores a new object and metadata.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.objects.list": {
+   "description": "Retrieves a list of objects matching the criteria.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.objects.move": {
+   "description": "Moves the source object to the destination object in the same bucket.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.objects.patch": {
+   "description": "Patches an object's metadata.",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "storage.objects.restore": {
+   "description": "Restores a soft-deleted object.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.objects.rewrite": {
+   "description": "Rewrites a source object to a destination object. Optionally overrides metadata.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.objects.setIamPolicy": {
+   "description": "Updates an IAM policy for the specified object.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "storage.objects.testIamPermissions": {
+   "description": "Tests a set of permissions on the given object to see which, if any, are held by the caller.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.objects.update": {
+   "description": "Updates an object's metadata.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "storage.objects.viewFullContext": {
+   "description": "Retrieves a specific object context with its extended data for a given object.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.projects.hmacKeys.create": {
+   "description": "Creates a new HMAC key for the specified service account.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.projects.hmacKeys.delete": {
+   "description": "Deletes an HMAC key.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "storage.projects.hmacKeys.get": {
+   "description": "Retrieves an HMAC key's metadata",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.projects.hmacKeys.list": {
+   "description": "Retrieves a list of HMAC keys matching the criteria.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.projects.hmacKeys.update": {
+   "description": "Updates the state of an HMAC key. See the [HMAC Key resource descriptor](https://cloud.google.com/storage/docs/json_api/v1/projects/hmacKeys/update#request-body) for valid states.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "storage.projects.serviceAccount.get": {
+   "description": "Get the email address of this project's Google Cloud Storage service account.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.rapidCaches.disable": {
+   "description": "Disables a Rapid Cache instance.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.rapidCaches.get": {
+   "description": "Returns the metadata of a Rapid Cache instance.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.rapidCaches.insert": {
+   "description": "Creates a Rapid Cache instance.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "storage.rapidCaches.list": {
+   "description": "Returns a list of Rapid Cache instances of the bucket.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "storage.rapidCaches.update": {
+   "description": "Updates the configuration of a Rapid Cache instance.",
+   "http_method": "PATCH",
+   "read_only": false
+  }
+ },
+ "scopes": {
+  "cloud-platform": {
+   "description": "View and manage your data across Google Cloud Platform services",
+   "methods": [
+    "storage.anywhereCaches.disable",
+    "storage.anywhereCaches.get",
+    "storage.anywhereCaches.insert",
+    "storage.anywhereCaches.list",
+    "storage.anywhereCaches.resume",
+    "storage.anywhereCaches.update",
+    "storage.bucketAccessControls.delete",
+    "storage.bucketAccessControls.get",
+    "storage.bucketAccessControls.insert",
+    "storage.bucketAccessControls.list",
+    "storage.bucketAccessControls.patch",
+    "storage.bucketAccessControls.update",
+    "storage.buckets.delete",
+    "storage.buckets.get",
+    "storage.buckets.getIamPolicy",
+    "storage.buckets.getStorageLayout",
+    "storage.buckets.insert",
+    "storage.buckets.list",
+    "storage.buckets.lockRetentionPolicy",
+    "storage.buckets.operations.advanceRelocateBucket",
+    "storage.buckets.operations.cancel",
+    "storage.buckets.operations.get",
+    "storage.buckets.operations.list",
+    "storage.buckets.patch",
+    "storage.buckets.relocate",
+    "storage.buckets.restore",
+    "storage.buckets.setIamPolicy",
+    "storage.buckets.testIamPermissions",
+    "storage.buckets.update",
+    "storage.defaultObjectAccessControls.delete",
+    "storage.defaultObjectAccessControls.get",
+    "storage.defaultObjectAccessControls.insert",
+    "storage.defaultObjectAccessControls.list",
+    "storage.defaultObjectAccessControls.patch",
+    "storage.defaultObjectAccessControls.update",
+    "storage.folders.delete",
+    "storage.folders.deleteRecursive",
+    "storage.folders.get",
+    "storage.folders.insert",
+    "storage.folders.list",
+    "storage.folders.rename",
+    "storage.managedFolders.delete",
+    "storage.managedFolders.get",
+    "storage.managedFolders.getIamPolicy",
+    "storage.managedFolders.insert",
+    "storage.managedFolders.list",
+    "storage.managedFolders.setIamPolicy",
+    "storage.managedFolders.testIamPermissions",
+    "storage.managedFolders.update",
+    "storage.notifications.delete",
+    "storage.notifications.get",
+    "storage.notifications.insert",
+    "storage.notifications.list",
+    "storage.objectAccessControls.delete",
+    "storage.objectAccessControls.get",
+    "storage.objectAccessControls.insert",
+    "storage.objectAccessControls.list",
+    "storage.objectAccessControls.patch",
+    "storage.objectAccessControls.update",
+    "storage.objects.bulkRestore",
+    "storage.objects.compose",
+    "storage.objects.copy",
+    "storage.objects.delete",
+    "storage.objects.get",
+    "storage.objects.getIamPolicy",
+    "storage.objects.insert",
+    "storage.objects.list",
+    "storage.objects.move",
+    "storage.objects.patch",
+    "storage.objects.restore",
+    "storage.objects.rewrite",
+    "storage.objects.setIamPolicy",
+    "storage.objects.testIamPermissions",
+    "storage.objects.update",
+    "storage.objects.viewFullContext",
+    "storage.projects.hmacKeys.create",
+    "storage.projects.hmacKeys.delete",
+    "storage.projects.hmacKeys.get",
+    "storage.projects.hmacKeys.list",
+    "storage.projects.hmacKeys.update",
+    "storage.projects.serviceAccount.get",
+    "storage.rapidCaches.disable",
+    "storage.rapidCaches.get",
+    "storage.rapidCaches.insert",
+    "storage.rapidCaches.list",
+    "storage.rapidCaches.update"
+   ],
+   "read_only": false
+  },
+  "cloud-platform.read-only": {
+   "description": "View your data across Google Cloud Platform services",
+   "methods": [
+    "storage.anywhereCaches.get",
+    "storage.anywhereCaches.list",
+    "storage.buckets.get",
+    "storage.buckets.getStorageLayout",
+    "storage.buckets.list",
+    "storage.buckets.operations.get",
+    "storage.buckets.operations.list",
+    "storage.buckets.testIamPermissions",
+    "storage.folders.get",
+    "storage.folders.list",
+    "storage.managedFolders.get",
+    "storage.managedFolders.getIamPolicy",
+    "storage.managedFolders.list",
+    "storage.managedFolders.testIamPermissions",
+    "storage.notifications.get",
+    "storage.notifications.list",
+    "storage.objects.get",
+    "storage.objects.getIamPolicy",
+    "storage.objects.list",
+    "storage.objects.testIamPermissions",
+    "storage.objects.viewFullContext",
+    "storage.projects.hmacKeys.get",
+    "storage.projects.hmacKeys.list",
+    "storage.projects.serviceAccount.get",
+    "storage.rapidCaches.get",
+    "storage.rapidCaches.list"
+   ],
+   "read_only": true
+  },
+  "devstorage.full_control": {
+   "description": "Manage your data and permissions in Google Cloud Storage",
+   "methods": [
+    "storage.anywhereCaches.disable",
+    "storage.anywhereCaches.get",
+    "storage.anywhereCaches.insert",
+    "storage.anywhereCaches.list",
+    "storage.anywhereCaches.resume",
+    "storage.anywhereCaches.update",
+    "storage.bucketAccessControls.delete",
+    "storage.bucketAccessControls.get",
+    "storage.bucketAccessControls.insert",
+    "storage.bucketAccessControls.list",
+    "storage.bucketAccessControls.patch",
+    "storage.bucketAccessControls.update",
+    "storage.buckets.delete",
+    "storage.buckets.get",
+    "storage.buckets.getIamPolicy",
+    "storage.buckets.getStorageLayout",
+    "storage.buckets.insert",
+    "storage.buckets.list",
+    "storage.buckets.lockRetentionPolicy",
+    "storage.buckets.operations.advanceRelocateBucket",
+    "storage.buckets.operations.cancel",
+    "storage.buckets.operations.get",
+    "storage.buckets.operations.list",
+    "storage.buckets.patch",
+    "storage.buckets.relocate",
+    "storage.buckets.restore",
+    "storage.buckets.setIamPolicy",
+    "storage.buckets.testIamPermissions",
+    "storage.buckets.update",
+    "storage.defaultObjectAccessControls.delete",
+    "storage.defaultObjectAccessControls.get",
+    "storage.defaultObjectAccessControls.insert",
+    "storage.defaultObjectAccessControls.list",
+    "storage.defaultObjectAccessControls.patch",
+    "storage.defaultObjectAccessControls.update",
+    "storage.folders.delete",
+    "storage.folders.deleteRecursive",
+    "storage.folders.get",
+    "storage.folders.insert",
+    "storage.folders.list",
+    "storage.folders.rename",
+    "storage.managedFolders.delete",
+    "storage.managedFolders.get",
+    "storage.managedFolders.getIamPolicy",
+    "storage.managedFolders.insert",
+    "storage.managedFolders.list",
+    "storage.managedFolders.setIamPolicy",
+    "storage.managedFolders.testIamPermissions",
+    "storage.managedFolders.update",
+    "storage.notifications.delete",
+    "storage.notifications.get",
+    "storage.notifications.insert",
+    "storage.notifications.list",
+    "storage.objectAccessControls.delete",
+    "storage.objectAccessControls.get",
+    "storage.objectAccessControls.insert",
+    "storage.objectAccessControls.list",
+    "storage.objectAccessControls.patch",
+    "storage.objectAccessControls.update",
+    "storage.objects.bulkRestore",
+    "storage.objects.compose",
+    "storage.objects.copy",
+    "storage.objects.delete",
+    "storage.objects.get",
+    "storage.objects.getIamPolicy",
+    "storage.objects.insert",
+    "storage.objects.list",
+    "storage.objects.move",
+    "storage.objects.patch",
+    "storage.objects.restore",
+    "storage.objects.rewrite",
+    "storage.objects.setIamPolicy",
+    "storage.objects.testIamPermissions",
+    "storage.objects.update",
+    "storage.objects.viewFullContext",
+    "storage.projects.hmacKeys.create",
+    "storage.projects.hmacKeys.delete",
+    "storage.projects.hmacKeys.get",
+    "storage.projects.hmacKeys.list",
+    "storage.projects.hmacKeys.update",
+    "storage.projects.serviceAccount.get",
+    "storage.rapidCaches.disable",
+    "storage.rapidCaches.get",
+    "storage.rapidCaches.insert",
+    "storage.rapidCaches.list",
+    "storage.rapidCaches.update"
+   ],
+   "read_only": false
+  },
+  "devstorage.read_only": {
+   "description": "View your data in Google Cloud Storage",
+   "methods": [
+    "storage.anywhereCaches.get",
+    "storage.anywhereCaches.list",
+    "storage.buckets.get",
+    "storage.buckets.getStorageLayout",
+    "storage.buckets.list",
+    "storage.buckets.operations.get",
+    "storage.buckets.operations.list",
+    "storage.buckets.testIamPermissions",
+    "storage.folders.get",
+    "storage.folders.list",
+    "storage.managedFolders.get",
+    "storage.managedFolders.getIamPolicy",
+    "storage.managedFolders.list",
+    "storage.managedFolders.testIamPermissions",
+    "storage.notifications.get",
+    "storage.notifications.list",
+    "storage.objects.get",
+    "storage.objects.getIamPolicy",
+    "storage.objects.list",
+    "storage.objects.testIamPermissions",
+    "storage.objects.viewFullContext",
+    "storage.projects.hmacKeys.get",
+    "storage.projects.hmacKeys.list",
+    "storage.projects.serviceAccount.get",
+    "storage.rapidCaches.get",
+    "storage.rapidCaches.list"
+   ],
+   "read_only": true
+  },
+  "devstorage.read_write": {
+   "description": "Manage your data in Google Cloud Storage",
+   "methods": [
+    "storage.anywhereCaches.disable",
+    "storage.anywhereCaches.get",
+    "storage.anywhereCaches.insert",
+    "storage.anywhereCaches.list",
+    "storage.anywhereCaches.resume",
+    "storage.anywhereCaches.update",
+    "storage.buckets.delete",
+    "storage.buckets.get",
+    "storage.buckets.getStorageLayout",
+    "storage.buckets.insert",
+    "storage.buckets.list",
+    "storage.buckets.lockRetentionPolicy",
+    "storage.buckets.operations.advanceRelocateBucket",
+    "storage.buckets.operations.cancel",
+    "storage.buckets.operations.get",
+    "storage.buckets.operations.list",
+    "storage.buckets.relocate",
+    "storage.buckets.restore",
+    "storage.buckets.testIamPermissions",
+    "storage.folders.delete",
+    "storage.folders.deleteRecursive",
+    "storage.folders.get",
+    "storage.folders.insert",
+    "storage.folders.list",
+    "storage.folders.rename",
+    "storage.managedFolders.delete",
+    "storage.managedFolders.get",
+    "storage.managedFolders.getIamPolicy",
+    "storage.managedFolders.insert",
+    "storage.managedFolders.list",
+    "storage.managedFolders.testIamPermissions",
+    "storage.managedFolders.update",
+    "storage.notifications.delete",
+    "storage.notifications.get",
+    "storage.notifications.insert",
+    "storage.notifications.list",
+    "storage.objects.bulkRestore",
+    "storage.objects.compose",
+    "storage.objects.copy",
+    "storage.objects.delete",
+    "storage.objects.get",
+    "storage.objects.getIamPolicy",
+    "storage.objects.insert",
+    "storage.objects.list",
+    "storage.objects.move",
+    "storage.objects.rewrite",
+    "storage.objects.setIamPolicy",
+    "storage.objects.testIamPermissions",
+    "storage.objects.viewFullContext",
+    "storage.projects.hmacKeys.delete",
+    "storage.projects.serviceAccount.get",
+    "storage.rapidCaches.disable",
+    "storage.rapidCaches.get",
+    "storage.rapidCaches.insert",
+    "storage.rapidCaches.list",
+    "storage.rapidCaches.update"
+   ],
+   "read_only": false
+  }
+ },
+ "source": "Google API discovery document storage/v1 (revision 20261114)",
+ "title": "Google Cloud Storage"
+}

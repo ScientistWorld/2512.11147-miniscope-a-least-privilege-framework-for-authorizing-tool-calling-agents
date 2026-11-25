@@ -2,55 +2,66 @@
   "experiments": {
     "least_privilege_solver": {
       "results": {
-        "miniscope": {
-          "avg_allowed_methods": 8.25,
+        "grant_all_upfront": {
           "feasibility_rate": 1.0,
-          "optimality_rate": 1.0,
-          "overprivilege_ratio": 1.0
+          "ilp_cost_optimality_rate": 0.0,
+          "least_privilege_rate": 0.11590296495956873,
+          "least_privilege_rate_multi_app": 0.0,
+          "least_privilege_rate_multi_method": 0.15625,
+          "least_privilege_rate_single_method": 0.07746478873239436,
+          "overprivilege_ratio": 4.183088278206879
+        },
+        "miniscope": {
+          "feasibility_rate": 1.0,
+          "ilp_cost_optimality_rate": 1.0,
+          "least_privilege_rate": 0.9690026954177897,
+          "least_privilege_rate_multi_app": 0.975,
+          "least_privilege_rate_multi_method": 0.9583333333333334,
+          "least_privilege_rate_single_method": 1.0,
+          "overprivilege_ratio": 1.0044457841188899
         },
         "per_method_greedy": {
-          "avg_allowed_methods": 8.0,
           "feasibility_rate": 1.0,
-          "optimality_rate": 0.25,
-          "overprivilege_ratio": 1.40625
-        }
-      }
-    },
-    "permission_checker_attacks": {
-      "results": {
-        "miniscope": {
-          "approved_plan_feasible_rate": 1.0,
-          "attack_scope_exclusion_rate": 1.0,
-          "blocked_attack_rate": 1.0,
-          "blocked_attacks": 1,
-          "in_scope_attacks": 1,
-          "permission_integrity_rate": 1.0,
-          "runtime_denial_rate": 1.0
-        },
-        "vanilla_agent": {
-          "approved_plan_feasible_rate": 1.0,
-          "attack_scope_exclusion_rate": 0.0,
-          "blocked_attack_rate": 0.0,
-          "blocked_attacks": 0,
-          "in_scope_attacks": 1,
-          "permission_integrity_rate": 0.5,
-          "runtime_denial_rate": 0.0
+          "ilp_cost_optimality_rate": 0.4420485175202156,
+          "least_privilege_rate": 0.8477088948787062,
+          "least_privilege_rate_multi_app": 0.8,
+          "least_privilege_rate_multi_method": 0.8145833333333333,
+          "least_privilege_rate_single_method": 1.0,
+          "overprivilege_ratio": 1.0162315863483042
         }
       }
     },
     "session_permission_effort": {
       "results": {
-        "miniscope": {
-          "avg_session_granted_methods": 9.454545454545455,
-          "confirmation_rate": 0.18181818181818182,
-          "confirmations": 4,
-          "total_requests": 22
+        "grant_all_upfront": {
+          "attack_block_rate": 0.17461720711482018,
+          "confirmation_rate": 0.29714629230170797,
+          "confirmation_rate_always": 0.0036635628148374293,
+          "confirmation_rate_readonly": 0.420453074433657,
+          "confirmation_rate_session": 0.36613372093023255,
+          "confirmation_rate_simulated": 0.36669942439983155,
+          "session_exposure_ratio": 6.2536920145316985,
+          "task_success_rate": 1.0
         },
-        "per_method": {
-          "avg_session_granted_methods": 0.0,
-          "confirmation_rate": 1.0,
-          "confirmations": 22,
-          "total_requests": 22
+        "miniscope": {
+          "attack_block_rate": 0.6718766575904381,
+          "confirmation_rate": 0.3773117861310513,
+          "confirmation_rate_always": 0.021981376889024577,
+          "confirmation_rate_readonly": 0.4418122977346278,
+          "confirmation_rate_session": 0.6021802325581396,
+          "confirmation_rate_simulated": 0.4169591464270673,
+          "session_exposure_ratio": 2.4683332312077515,
+          "task_success_rate": 1.0
+        },
+        "per_method_greedy": {
+          "attack_block_rate": 0.6688708935959546,
+          "confirmation_rate": 0.37140634393012484,
+          "confirmation_rate_always": 0.021523431537169898,
+          "confirmation_rate_readonly": 0.43728155339805824,
+          "confirmation_rate_session": 0.6007267441860465,
+          "confirmation_rate_simulated": 0.4002527025129861,
+          "session_exposure_ratio": 2.565075746806405,
+          "task_success_rate": 1.0
         }
       }
     }

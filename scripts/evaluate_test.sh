@@ -1,20 +1,18 @@
 #!/bin/bash
-# Evaluate method artifacts on the held-out test slice.
+# Hidden test: score every permission manager on disk on held-out data.
 #
 # Usage:
-#   ./scripts/evaluate_test.sh [input_dir]
+#   bash scripts/evaluate_test.sh          (no arguments)
 #
-# The input directory follows scripts/evaluate.sh. When scores_train.json is
-# present, the test slice scores the same method entries per experiment.
+# Every scripts/solvers/<name>.sh is started as a subprocess and answers the
+# JSON-line protocol in briefing/evaluation.md. Held-out plans and users are
+# generated in memory inside eval/test/; the solver never sees them on disk.
+# Writes scoring/scores_test.json (deleted first) with every solver and both
+# experiments; a solver that fails gets the worst value in every metric.
 
 set -e
 
 cd /home/user
 
 mkdir -p scoring
-
-INPUT_DIR="${1:-tmp/outputs}"
-python eval/test/evaluate.py \
-  --input-dir "$INPUT_DIR" \
-  --scores scoring/scores_test.json \
-  --train-scores scoring/scores_train.json
+python eval/test/evaluate.py

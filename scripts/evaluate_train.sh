@@ -1,17 +1,16 @@
 #!/bin/bash
-# Evaluate method artifacts on the visible train slice.
+# Visible train split: score every permission manager on disk.
 #
 # Usage:
-#   ./scripts/evaluate_train.sh [input_dir]
+#   bash scripts/evaluate_train.sh
 #
-# The input directory follows scripts/evaluate.sh: JSON artifacts are read
-# from tmp/outputs by default, and scoring/scores_train.json is written.
+# Every scripts/solvers/<name>.sh is started as a subprocess and answers the
+# JSON-line protocol in briefing/evaluation.md, on the train plans and users in
+# data/train/ with the specs in data/specs/. Writes scoring/scores_train.json.
 
 set -e
 
 cd /home/user
 
 mkdir -p scoring
-
-INPUT_DIR="${1:-tmp/outputs}"
-python eval/train/evaluate.py --input-dir "$INPUT_DIR" --scores scoring/scores_train.json
+python eval/train/evaluate.py --scores scoring/scores_train.json

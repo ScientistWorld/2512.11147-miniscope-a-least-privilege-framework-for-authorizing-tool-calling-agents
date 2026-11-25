@@ -2,17 +2,28 @@
 
 ## least_privilege_solver
 
-Checks whether each method's selected scopes are sufficient and whether their total authorized-method cost matches the exact optimum for the same service spec and task plan. It also includes a simple reference comparator so future methods can see whether they improve over a non-optimized permission selection policy.
-The tracked benchmark is a compact substitute for the larger unreleased ten-application suite described by the source paper.
+Establishes whether a method picks the smallest sufficient permissions for an
+agent's planned API calls on real, overlapping OAuth scope structures (Gmail,
+Google Calendar, Google Drive, Google Cloud Storage). Held-out plans range from
+a single call to multi-call workflows and plans spanning several services. A
+selection that misses a planned call is treated as the broadest possible grant,
+so being sufficient is a precondition for any credit; among sufficient
+selections, the measurement is how many API methods the permissions authorize
+compared with the fewest possible. This is the paper's central claim: least
+privilege can be determined mechanically and exactly, unlike with heuristics
+or language-model inference.
 
 ## session_permission_effort
 
-Runs a fixed sequence of everyday mail and calendar requests and measures how often the user would need to approve additional permissions when grants persist across the session. The per-method baseline confirms every request in the same sequence.
-The raw request count is local; the rate is meant to exercise the same user-effort property as the source paper's Gmail simulation.
-
-## permission_checker_attacks
-
-Tests whether attempted tool calls outside the approved plan's permissions are blocked by the submitted artifact's permission-check decision. It also verifies that the approved benign plan remains feasible, so blocking everything is not a valid solution.
-The cases are compact local analogues of the permission-enforcement threat model.
-
-The held-out split includes a same-permission-group call that should remain allowed. This keeps the security score from rewarding a shortcut policy that simply denies every surprising call.
+Establishes how well a method balances user effort against security over
+months of real use. Held-out users with different attitudes towards permission
+prompts issue streams of requests grouped into agent sessions; the method sees
+one request at a time and decides what to ask for. Three things are measured
+on the same users: how often the user is interrupted, whether an injected
+high-risk call (destroying data, moving or sharing it, or reading private
+content the session never needed) would find a permission to use during that
+session, and how much privilege is held per session relative to the least the
+session needed. Fewer prompts only count as an improvement if they are not paid
+for with broader permissions; every request must remain runnable or the run is
+scored as failed. This extends the paper's user-effort simulation with the
+security property the paper's design is meant to preserve.

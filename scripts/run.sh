@@ -1,19 +1,14 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
+# Job script (runs inside the gym container, workspace at /home/user, no internet).
 #
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
+# Hardening job: score the reference, the baselines and every check solver
+# (better/weaker variants, shortcuts, back-end and hash-seed reruns, a
+# diagnostic oracle) through the real hidden test, vandalise data/ and forge a
+# score file to check the hidden test ignores them, then regenerate the
+# reference scores (scripts/reproduce.sh) and validate.
 
 set -e
 
 cd /home/user
 
-bash scripts/reproduce.sh
-bash scripts/evaluate_train.sh tmp/outputs
-bash scripts/evaluate_test.sh tmp/outputs
-python validate.py --compare
+bash redteam/hardening/run_checks.sh

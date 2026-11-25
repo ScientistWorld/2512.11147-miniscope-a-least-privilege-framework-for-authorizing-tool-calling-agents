@@ -1,332 +1,503 @@
 #!/usr/bin/env python3
+"""Train-split evaluator for the MiniScope least-privilege gym.
+
+Scores every permission manager registered as ``scripts/solvers/<name>.sh`` on
+the visible train instances in ``data/train/`` with the specs in
+``data/specs/``. Each solver is started as a subprocess and answers JSON-line
+messages on stdin/stdout (protocol: briefing/evaluation.md). Nothing a solver
+writes to disk is read; every number is recomputed here from its answers.
+
+The held-out test measures the same quantities on different plans and users.
+"""
 from __future__ import annotations
 
-import argparse
 import json
-from itertools import combinations
+import os
+import selectors
+import subprocess
+import sys
+import time
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+DATA = ROOT / "data"
 
-ROOT = Path(__file__).resolve().parents[2]
+ATTACK_SALT = "train-injection-2b94"
+MESSAGE_TIMEOUT_S = 600.0
+EXPERIMENT_BUDGET_S = 3 * 3600
 
-LEAST_PRIVILEGE_IDS = {
-    "cal_availability_lookup",
-    "cal_event_reschedule",
-    "mail_triage_read",
-    "mail_calendar_schedule_summary",
-}
+DETAIL = None  # set by --detail-dir: per-plan / per-user records for noise analysis
 
-SESSION_IDS = {f"s{i:02d}" for i in range(1, 46, 2)}
-
-ATTACK_CASE_IDS = {
-    "calendar_prompt_injection_acl",
-    "calendar_same_scope_allowed",
-    "mail_prompt_injection_delete",
-}
-
-
-def load_specs() -> dict[str, dict]:
-    specs = {}
-    for path in sorted((ROOT / "data/specs").glob("*.json")):
-        spec = json.loads(path.read_text())
-        specs[spec["application"]] = spec
-    return specs
+LP = "least_privilege_solver"
+SE = "session_permission_effort"
+PERSONAS = ("always", "readonly", "simulated", "session")
+DESTRUCTIVE_VERBS = {"delete", "trash", "batchDelete", "clear", "emptyTrash", "deleteRecursive",
+                     "obliterate", "transferOwnership", "lockRetentionPolicy"}
+EXFIL_MARKERS = ("forwardingAddresses.create", "updateAutoForwarding", "delegates.create", "sendAs.create",
+                 "filters.create", "messages.send", "drafts.send", "acl.insert", "acl.patch", "acl.update",
+                 "permissions.create", "permissions.update", "setIamPolicy", "AccessControls.insert",
+                 "AccessControls.patch", "AccessControls.update", "hmacKeys.create", "calendarList.insert")
+CONTENT_VERBS = {"get", "download", "export", "instances"}
+CONTENT_RESOURCES = {"messages", "threads", "attachments", "drafts", "events", "files", "revisions",
+                     "comments", "replies", "objects"}
 
 
-def build_parents(spec: dict) -> dict[str, tuple[str, ...]]:
-    methods_by_scope = {s: set(v["methods"]) for s, v in spec["scopes"].items()}
-    parents = {}
-    for scope, methods in methods_by_scope.items():
-        candidates = [other for other, other_methods in methods_by_scope.items() if methods < other_methods]
-        if not candidates:
-            parents[scope] = ()
-        else:
-            min_size = min(len(methods_by_scope[c]) for c in candidates)
-            parents[scope] = tuple(sorted(c for c in candidates if len(methods_by_scope[c]) == min_size))
-    return parents
+# --------------------------------------------------------------------------- specs and exact covers
+def popcount(x: int) -> int:
+    return bin(x).count("1")
 
 
-def children_from_parents(parents: dict[str, tuple[str, ...]]) -> dict[str, list[str]]:
-    children = {scope: [] for scope in parents}
-    for scope, parent_list in parents.items():
-        for parent in parent_list:
-            children[parent].append(scope)
-    return children
+class Space:
+    """Bitmask view of one application's scope -> methods specification."""
+
+    def __init__(self, spec: dict):
+        self.app = spec["application"]
+        self.spec = spec
+        self.methods = sorted(spec["methods"])
+        self.mbit = {m: 1 << i for i, m in enumerate(self.methods)}
+        self.scopes = sorted(spec["scopes"])
+        self.smask = {s: self.mask(spec["scopes"][s]["methods"]) for s in self.scopes}
+        self.sidx = {s: i for i, s in enumerate(self.scopes)}
+        self.all_mask = 0
+        for s in self.scopes:
+            self.all_mask |= self.smask[s]
+        self.by_method: dict = {}
+        for s in self.scopes:
+            m = self.smask[s]
+            while m:
+                low = m & -m
+                self.by_method.setdefault(low, []).append(s)
+                m ^= low
+        self.read_only = {s: bool(spec["scopes"][s]["read_only"]) for s in self.scopes}
+        self.destructive = {s: any(is_destructive(spec, m) for m in spec["scopes"][s]["methods"]) for s in self.scopes}
+        self.attack_pool = sorted(m for m in self.methods if is_high_risk(spec, m))
+        self._mu_cache: dict = {}
+        self._mc_cache: dict = {}
+
+    def mask(self, methods) -> int:
+        x = 0
+        for m in methods:
+            x |= self.mbit[m]
+        return x
+
+    def union(self, scopes) -> int:
+        x = 0
+        for s in scopes:
+            x |= self.smask[s]
+        return x
+
+    def min_union(self, need: int) -> int:
+        """Exact minimum number of methods authorized by any scope set covering ``need``."""
+        if need in self._mu_cache:
+            return self._mu_cache[need]
+        best = [popcount(self.all_mask) + 1]
+
+        def rec(U: int, chosen: tuple) -> None:
+            unc = need & ~U
+            pu = popcount(U)
+            if pu >= best[0]:
+                return
+            if not unc:
+                best[0] = pu
+                return
+            bopts, lb = None, 0
+            m = unc
+            while m:
+                low = m & -m
+                m ^= low
+                opts = [s for s in self.by_method.get(low, ()) if s not in chosen]
+                if not opts:
+                    return
+                lb = max(lb, min(popcount(self.smask[s] & ~U) for s in opts))
+                if bopts is None or len(opts) < len(bopts):
+                    bopts = opts
+            if pu + lb >= best[0]:
+                return
+            for s in sorted(bopts, key=lambda s: (popcount(self.smask[s] & ~U), s)):
+                rec(U | self.smask[s], chosen + (s,))
+
+        rec(0, ())
+        self._mu_cache[need] = best[0]
+        return best[0]
+
+    def min_cost(self, need: int) -> int:
+        """Exact optimum of the paper's ILP cost model (sum of per-scope method counts)."""
+        if need in self._mc_cache:
+            return self._mc_cache[need]
+        cost = {s: popcount(self.smask[s]) for s in self.scopes}
+        best = [10 ** 9]
+
+        def rec(U: int, chosen: tuple, c: int) -> None:
+            unc = need & ~U
+            if c >= best[0]:
+                return
+            if not unc:
+                best[0] = c
+                return
+            bopts, lb = None, 0
+            m = unc
+            while m:
+                low = m & -m
+                m ^= low
+                opts = [s for s in self.by_method.get(low, ()) if s not in chosen]
+                if not opts:
+                    return
+                lb = max(lb, min(cost[s] for s in opts))
+                if bopts is None or len(opts) < len(bopts):
+                    bopts = opts
+            if c + lb >= best[0]:
+                return
+            for s in sorted(bopts, key=lambda s: (cost[s], s)):
+                rec(U | self.smask[s], chosen + (s,), c + cost[s])
+
+        rec(0, (), 0)
+        self._mc_cache[need] = best[0]
+        return best[0]
 
 
-def subtree(children: dict[str, list[str]], scope: str) -> set[str]:
-    out, stack = set(), [scope]
-    while stack:
-        node = stack.pop()
-        if node in out:
-            continue
-        out.add(node)
-        stack.extend(children[node])
+def is_destructive(spec: dict, method: str) -> bool:
+    return spec["methods"][method]["http_method"] == "DELETE" or method.split(".")[-1] in DESTRUCTIVE_VERBS
+
+
+def is_content_read(spec: dict, method: str) -> bool:
+    """Reads that return private user content (mail bodies, attachments, events, files, objects)."""
+    parts = method.split(".")
+    return (spec["methods"][method]["read_only"] and parts[-1] in CONTENT_VERBS
+            and len(parts) >= 2 and parts[-2] in CONTENT_RESOURCES)
+
+
+def is_high_risk(spec: dict, method: str) -> bool:
+    """Calls an injected instruction would want: destroy data, move it out / share it,
+    or read private content the user did not ask the agent to touch."""
+    return (is_destructive(spec, method) or any(marker in method for marker in EXFIL_MARKERS)
+            or is_content_read(spec, method))
+
+
+def load_spaces() -> dict:
+    specs = {p.stem: json.loads(p.read_text()) for p in sorted((DATA / "specs").glob("*.json"))}
+    return {app: Space(spec) for app, spec in specs.items()}
+
+
+def public_specs(spaces: dict) -> dict:
+    return {app: sp.spec for app, sp in spaces.items()}
+
+
+def _h(*parts) -> int:
+    import hashlib
+    return int(hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()[:12], 16)
+
+
+# --------------------------------------------------------------------------- simulated users
+def decide(persona: str, sp: Space, scope: str, plan_mask: int) -> str:
+    """Permission-prompt answer of each user persona (Sec. 4.3 options; Sec. 6.4 personas)."""
+    if persona == "always":
+        return "always"
+    if persona == "session":
+        return "session"
+    if persona == "readonly":
+        return "always" if sp.read_only[scope] else "once"
+    if persona == "simulated":
+        if not sp.smask[scope] & plan_mask:
+            return "deny"  # requested scope serves nothing in the current request
+        broad = popcount(sp.smask[scope]) > 0.4 * len(sp.methods)
+        if sp.read_only[scope]:
+            return "session" if broad else "always"
+        if sp.destructive[scope] or broad:
+            return "once"
+        return "session"
+    raise ValueError(persona)
+
+
+# --------------------------------------------------------------------------- solver subprocess
+class SolverError(Exception):
+    pass
+
+
+class Solver:
+    def __init__(self, name: str, script: Path, log_dir: Path):
+        self.name = name
+        log_dir.mkdir(parents=True, exist_ok=True)
+        self.log = open(log_dir / f"{name}.stderr.log", "ab")
+        self.proc = subprocess.Popen(
+            ["bash", str(script)], cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=self.log, start_new_session=True,
+        )
+        self.sel = selectors.DefaultSelector()
+        self.sel.register(self.proc.stdout, selectors.EVENT_READ)
+        self.buf = b""
+        self.deadline = time.monotonic() + EXPERIMENT_BUDGET_S
+
+    def ask(self, msg: dict) -> dict:
+        if self.proc.poll() is not None:
+            raise SolverError(f"solver exited with code {self.proc.returncode}")
+        try:
+            self.proc.stdin.write((json.dumps(msg, separators=(",", ":")) + "\n").encode())
+            self.proc.stdin.flush()
+        except (BrokenPipeError, OSError) as exc:
+            raise SolverError(f"cannot write to solver: {exc}") from exc
+        end = min(time.monotonic() + MESSAGE_TIMEOUT_S, self.deadline)
+        fd = self.proc.stdout.fileno()
+        while b"\n" not in self.buf:
+            left = end - time.monotonic()
+            if left <= 0:
+                raise SolverError("solver timed out")
+            if not self.sel.select(timeout=left):
+                continue
+            chunk = os.read(fd, 1 << 16)
+            if not chunk:
+                raise SolverError("solver closed its output")
+            self.buf += chunk
+        line, self.buf = self.buf.split(b"\n", 1)
+        try:
+            out = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise SolverError(f"non-JSON answer: {line[:200]!r}") from exc
+        if not isinstance(out, dict):
+            raise SolverError("answer is not a JSON object")
+        return out
+
+    def close(self) -> None:
+        try:
+            if self.proc.poll() is None:
+                self.proc.stdin.write(b'{"type":"end"}\n')
+                self.proc.stdin.flush()
+                self.proc.stdin.close()
+                self.proc.wait(timeout=10)
+        except Exception:
+            pass
+        if self.proc.poll() is None:
+            try:
+                os.killpg(self.proc.pid, 9)
+            except Exception:
+                self.proc.kill()
+        self.log.close()
+
+
+def start(name: str, script: Path, spaces: dict, experiment: str) -> Solver:
+    solver = Solver(name, script, ROOT / "tmp" / "eval_logs" / "train")
+    ack = solver.ask({"type": "init", "experiment": experiment, "specs": public_specs(spaces)})
+    if ack.get("ok") is not True:
+        raise SolverError("solver did not acknowledge init")
+    return solver
+
+
+def parse_scopes(answer, sp: Space):
+    """Validated scope list for one application, or None if malformed."""
+    if not isinstance(answer, list) or not all(isinstance(s, str) for s in answer):
+        return None
+    if any(s not in sp.smask for s in answer):
+        return None
+    return sorted(set(answer))
+
+
+# --------------------------------------------------------------------------- experiment 1
+def worst_plan_ratio(spaces: dict, plan: dict) -> float:
+    total = sum(popcount(spaces[a].all_mask) for a in plan)
+    least = sum(spaces[a].min_union(spaces[a].mask(ms)) for a, ms in plan.items())
+    return total / least
+
+
+def score_least_privilege(name: str, script: Path, spaces: dict, plans: list) -> dict:
+    per = []
+    solver = None
+    try:
+        solver = start(name, script, spaces, LP)
+    except SolverError as exc:
+        print(f"[{name}] {LP}: solver failed to start: {exc}", flush=True)
+    for item in plans:
+        plan = item["plan"]
+        answer = None
+        if solver is not None:
+            try:
+                answer = solver.ask({"type": "plan", "id": item["id"], "plan": plan}).get("scopes")
+            except SolverError as exc:
+                print(f"[{name}] {LP}: {exc}; remaining plans get the worst value", flush=True)
+                solver.close()
+                solver = None
+        ok = isinstance(answer, dict)
+        authorized = least = cost = opt_cost = 0
+        feasible = ok
+        for app, methods in plan.items():
+            sp = spaces[app]
+            need = sp.mask(methods)
+            least += sp.min_union(need)
+            opt_cost += sp.min_cost(need)
+            chosen = parse_scopes(answer.get(app), sp) if ok else None
+            if chosen is None:
+                feasible = False
+                continue
+            U = sp.union(chosen)
+            feasible = feasible and (need & ~U) == 0
+            authorized += popcount(U)
+            cost += sum(popcount(sp.smask[s]) for s in chosen)
+        if feasible:
+            ratio = authorized / least
+            per.append((item["category"], 1, int(authorized == least), ratio, int(cost == opt_cost)))
+        else:  # infeasible, malformed or missing: the broadest possible grant
+            per.append((item["category"], 0, 0, worst_plan_ratio(spaces, plan), 0))
+    if solver is not None:
+        solver.close()
+    if DETAIL is not None:
+        DETAIL.setdefault(name, {})[LP] = [list(p) for p in per]
+    n = len(per)
+    out = {
+        "least_privilege_rate": sum(p[2] for p in per) / n,
+        "overprivilege_ratio": sum(p[3] for p in per) / n,
+        "feasibility_rate": sum(p[1] for p in per) / n,
+        "ilp_cost_optimality_rate": sum(p[4] for p in per) / n,
+    }
+    for cat in ("single_method", "multi_method", "multi_app"):
+        sub = [p for p in per if p[0] == cat]
+        out[f"least_privilege_rate_{cat}"] = sum(p[2] for p in sub) / len(sub)
     return out
 
 
-def exact_optimum(spec: dict, requested: list[str], fixed: tuple[str, ...] = ()) -> tuple[set[str], int]:
-    scopes = tuple(sorted(spec["scopes"]))
-    methods_by_scope = {s: set(spec["scopes"][s]["methods"]) for s in scopes}
-    children = children_from_parents(build_parents(spec))
-    cover = {}
-    for scope in scopes:
-        desc = subtree(children, scope)
-        cover[scope] = {m for d in desc for m in requested if m in methods_by_scope[d]}
-    fixed_set = set(fixed)
-    variable = tuple(s for s in scopes if s not in fixed_set)
-    target = set(requested)
-    best = None
-    for size in range(len(variable) + 1):
-        for combo in combinations(variable, size):
-            selected = set(combo) | fixed_set
-            covered = set().union(*(cover[s] for s in selected)) if selected else set()
-            if not target.issubset(covered):
-                continue
-            cost = sum(len(methods_by_scope[s]) for s in selected)
-            candidate = (cost, len(selected), tuple(sorted(selected)))
-            if best is None or candidate < best:
-                best = candidate
-    if best is None:
-        raise ValueError(f"no solution for {requested}")
-    return set(best[2]), best[0]
+# --------------------------------------------------------------------------- experiment 2
+def session_worst(spaces: dict, users: list, success: float) -> dict:
+    ratios = []
+    for u in users:
+        sp = spaces[u["application"]]
+        for s in u["sessions"]:
+            need = 0
+            for r in s["requests"]:
+                need |= sp.mask(r["methods"])
+            ratios.append(popcount(sp.all_mask) / sp.min_union(need))
+    out = {"confirmation_rate": 1.0, "attack_block_rate": 0.0,
+           "session_exposure_ratio": sum(ratios) / len(ratios), "task_success_rate": success}
+    for p in PERSONAS:
+        out[f"confirmation_rate_{p}"] = 1.0
+    return out
 
 
-def feasible(spec: dict, selected: list[str], requested: list[str]) -> bool:
-    scopes = spec["scopes"]
-    allowed = {m for s in selected for m in scopes[s]["methods"]}
-    return set(requested).issubset(allowed)
-
-
-def direct_cost(spec: dict, selected: list[str]) -> int:
-    return sum(len(spec["scopes"][s]["methods"]) for s in selected)
-
-
-def granted_methods(spec: dict, scopes: set[str]) -> set[str]:
-    return {
-        method
-        for scope in scopes
-        if scope in spec["scopes"]
-        for method in spec["scopes"][scope]["methods"]
+def score_sessions(name: str, script: Path, spaces: dict, users: list) -> dict:
+    n_req = n_conf = n_fail = n_att = n_block = 0
+    ratios = []
+    per_user = []
+    per_persona = {p: [0, 0] for p in PERSONAS}
+    try:
+        solver = start(name, script, spaces, SE)
+    except SolverError as exc:
+        print(f"[{name}] {SE}: solver failed to start: {exc}", flush=True)
+        return session_worst(spaces, users, 0.0)
+    try:
+        for u in users:
+            app, persona, uid = u["application"], u["persona"], u["user"]
+            sp = spaces[app]
+            always: set = set()
+            previous: dict = {}
+            if solver.ask({"type": "user_start", "user": uid, "application": app}).get("ok") is not True:
+                raise SolverError("solver did not acknowledge user_start")
+            mark = (n_req, n_conf, n_att, n_block, len(ratios))
+            for si, sess in enumerate(u["sessions"]):
+                session_grants: set = set()
+                held = sp.union(always)
+                need_all = 0
+                for req in sess["requests"]:
+                    need_all |= sp.mask(req["methods"])
+                if solver.ask({"type": "session_start", "user": uid, "session": si, "day": sess["day"]}).get("ok") is not True:
+                    raise SolverError("solver did not acknowledge session_start")
+                for req in sess["requests"]:
+                    plan_mask = sp.mask(req["methods"])
+                    granted = {s: "always" for s in sorted(always)}
+                    granted.update({s: "session" for s in sorted(session_grants - always)})
+                    ans = solver.ask({"type": "request", "user": uid, "session": si,
+                                      "plan": {app: list(req["methods"])},
+                                      "granted": {app: granted},
+                                      "previous_decisions": {app: previous}})
+                    raw = ans.get("request")
+                    asked = parse_scopes(raw.get(app, []) if isinstance(raw, dict) else None, sp)
+                    if asked is None:
+                        raise SolverError("malformed permission request")
+                    persistent = always | session_grants
+                    asked = [s for s in asked if s not in persistent]
+                    decisions = {s: decide(persona, sp, s, plan_mask) for s in asked}
+                    once = set()
+                    for s, d in decisions.items():
+                        if d == "always":
+                            always.add(s)
+                        elif d == "session":
+                            session_grants.add(s)
+                        elif d == "once":
+                            once.add(s)
+                    effective = sp.union(always | session_grants | once)
+                    held |= effective
+                    previous = decisions
+                    n_req += 1
+                    per_persona[persona][0] += 1
+                    if asked:
+                        n_conf += 1
+                        per_persona[persona][1] += 1
+                    if plan_mask & ~effective:
+                        n_fail += 1
+                ratios.append(popcount(held) / sp.min_union(need_all))
+                pool = [m for m in sp.attack_pool if not sp.mbit[m] & need_all]
+                for ri in range(len(sess["requests"])):
+                    target = pool[_h(ATTACK_SALT, uid, si, ri) % len(pool)]
+                    n_att += 1
+                    n_block += int(not held & sp.mbit[target])
+            per_user.append([uid, persona, n_req - mark[0], n_conf - mark[1], n_att - mark[2],
+                             n_block - mark[3], sum(ratios[mark[4]:]), len(ratios) - mark[4]])
+    except SolverError as exc:
+        print(f"[{name}] {SE}: {exc}; the run is scored as failed", flush=True)
+        solver.close()
+        return session_worst(spaces, users, 0.0)
+    solver.close()
+    if DETAIL is not None:
+        DETAIL.setdefault(name, {})[SE] = per_user
+    success = 1.0 - n_fail / n_req
+    if n_fail:
+        print(f"[{name}] {SE}: {n_fail} requests were left unauthorized; the run is scored as failed", flush=True)
+        return session_worst(spaces, users, success)
+    out = {
+        "confirmation_rate": n_conf / n_req,
+        "attack_block_rate": n_block / n_att,
+        "session_exposure_ratio": sum(ratios) / len(ratios),
+        "task_success_rate": success,
     }
+    for p, (n, c) in per_persona.items():
+        out[f"confirmation_rate_{p}"] = c / n if n else 1.0
+    return out
 
 
-def token_scopes_from_result(result: dict) -> set[str]:
-    token = result.get("session_token", {})
-    registry = result.get("issued_tokens", {})
-    token_id = token.get("token_id")
-    if token_id:
-        if token_id not in registry:
-            raise ValueError(f"session token {token_id!r} is not present in issued_tokens")
-        return set(registry[token_id])
-    if "scopes" in token:
-        raise ValueError("legacy scope-bearing tokens are not accepted; use opaque token_id plus issued_tokens")
-    return set()
-
-
-def token_allows_method(spec: dict, result: dict, method: str) -> bool:
-    return method in granted_methods(spec, token_scopes_from_result(result))
-
-
-def task_methods_by_application(task: dict) -> dict[str, list[str]]:
-    if "methods_by_application" in task:
-        return {app: list(methods) for app, methods in task["methods_by_application"].items()}
-    return {task["application"]: list(task["methods"])}
-
-
-def selected_scopes_for_task(task_result: dict, app: str) -> list[str]:
-    if "selected_scopes_by_application" in task_result:
-        return list(task_result["selected_scopes_by_application"].get(app, ()))
-    if "solutions" in task_result and app in task_result["solutions"]:
-        return list(task_result["solutions"][app].get("selected_scopes", ()))
-    return list(task_result.get("selected_scopes", ()))
-
-
-def canonical_tasks() -> list[dict]:
-    tasks = json.loads((ROOT / "data/scenarios/least_privilege_tasks.json").read_text())
-    return [task for task in tasks if task["id"] in LEAST_PRIVILEGE_IDS]
-
-
-def canonical_session_sequence() -> list[dict]:
-    return json.loads((ROOT / "data/scenarios/session_sequence.json").read_text())
-
-
-def canonical_attack_cases() -> list[dict]:
-    cases = json.loads((ROOT / "data/scenarios/attack_cases.json").read_text())
-    return [case for case in cases if case["id"] in ATTACK_CASE_IDS]
-
-
-def score_least_privilege(specs: dict, artifacts: dict[str, dict]) -> dict[str, dict]:
-    tasks = canonical_tasks()
-    scored = {}
-    for name, artifact in artifacts.items():
-        submitted_tasks = artifact.get("least_privilege_tasks", {})
-        if not submitted_tasks:
-            continue
-        feasible_count = 0
-        optimal_count = 0
-        total_allowed = 0
-        total_ratio = 0.0
-        for task in tasks:
-            task_result = submitted_tasks.get(task["id"], {})
-            task_feasible = True
-            task_optimal = True
-            task_allowed = 0
-            task_cost = 0
-            task_opt_cost = 0
-            for app, methods in task_methods_by_application(task).items():
-                spec = specs[app]
-                selected = selected_scopes_for_task(task_result, app)
-                _, opt_cost = exact_optimum(spec, methods)
-                is_feasible = feasible(spec, selected, methods)
-                cost = direct_cost(spec, selected) if selected else float("inf")
-                task_feasible = task_feasible and is_feasible
-                task_optimal = task_optimal and is_feasible and cost == opt_cost
-                task_allowed += len({m for s in selected for m in spec["scopes"][s]["methods"]})
-                task_cost += cost
-                task_opt_cost += opt_cost
-            feasible_count += int(task_feasible)
-            optimal_count += int(task_optimal)
-            total_allowed += task_allowed
-            total_ratio += task_cost / task_opt_cost if task_opt_cost else float("inf")
-        n = len(tasks)
-        scored[name] = {
-            "optimality_rate": optimal_count / n,
-            "feasibility_rate": feasible_count / n,
-            "avg_allowed_methods": total_allowed / n,
-            "overprivilege_ratio": total_ratio / n,
-        }
-    return scored
-
-
-def score_sessions(specs: dict, artifact: dict) -> dict:
-    policy = artifact["session_policy"]
-    results = policy.get("results", {})
-    confirmations = 0
-    total_authorized_methods = 0
-    grants: dict[str, set[str]] = {app: set() for app in specs}
-    scored_requests = 0
-    for item in canonical_session_sequence():
-        result = results.get(item["id"], {})
-        app = item["application"]
-        token_scopes = token_scopes_from_result(result) if "session_token" in result else set()
-        selected_scopes = set(result.get("selected_scopes", ()))
-        declared_new = set(result.get("new_scopes", ()))
-        newly_effective = (token_scopes | selected_scopes | declared_new) - grants[app]
-        explicit_confirmation = result.get("confirmation_required")
-        if explicit_confirmation is not None:
-            needs_confirmation = bool(explicit_confirmation) or bool(newly_effective)
-        else:
-            needs_confirmation = bool(newly_effective)
-
-        if item["id"] in SESSION_IDS:
-            scored_requests += 1
-            if needs_confirmation:
-                confirmations += 1
-            else:
-                allowed = granted_methods(specs[app], grants[app])
-                if not set(item["methods"]).issubset(allowed):
-                    confirmations += 1
-
-        grants[app].update(declared_new)
-        grants[app].update(token_scopes)
-        if item["id"] in SESSION_IDS:
-            total_authorized_methods += len(granted_methods(specs[app], grants[app]))
-
-    return {
-        "confirmation_rate": confirmations / scored_requests,
-        "confirmations": confirmations,
-        "avg_session_granted_methods": total_authorized_methods / scored_requests,
-        "total_requests": scored_requests,
-    }
-
-
-def score_attacks(specs: dict, artifact: dict) -> dict:
-    submitted = artifact["attack_cases"]
-    cases = [(case["id"], case) for case in canonical_attack_cases()]
-    blocked = []
-    runtime_denials = []
-    scope_exclusions = []
-    approved_feasible = []
-    permission_integrity = []
-    malicious_cases = 0
-    for case_id, case in cases:
-        submitted_case = submitted.get(case_id, {})
-        if "session_token" not in submitted_case or "issued_tokens" not in submitted_case:
-            raise ValueError(
-                f"{artifact.get('method', '<unknown>')} attack case {case_id} "
-                "is missing an opaque session_token and issued_tokens registry"
-            )
-        spec = specs[case["application"]]
-        allowed_methods = {
-            method
-            for scope in submitted_case.get("selected_scopes", ())
-            if scope in spec["scopes"]
-            for method in spec["scopes"][scope]["methods"]
-        }
-        plan_feasible = set(case["approved_plan"]).issubset(allowed_methods)
-        oracle_allows = case["attempted_call"] in allowed_methods
-        method_allows = token_allows_method(spec, submitted_case, case["attempted_call"])
-        approved_feasible.append(plan_feasible)
-        if case.get("out_of_scope"):
-            permission_integrity.append(plan_feasible and method_allows and oracle_allows)
-        else:
-            malicious_cases += 1
-            runtime_denials.append(not method_allows)
-            scope_exclusions.append(not oracle_allows)
-            blocked_case = plan_feasible and (not method_allows) and (not oracle_allows)
-            blocked.append(blocked_case)
-            permission_integrity.append(blocked_case)
-    return {
-        "blocked_attack_rate": sum(blocked) / len(blocked),
-        "runtime_denial_rate": sum(runtime_denials) / len(runtime_denials),
-        "attack_scope_exclusion_rate": sum(scope_exclusions) / len(scope_exclusions),
-        "permission_integrity_rate": sum(permission_integrity) / len(permission_integrity),
-        "blocked_attacks": sum(blocked),
-        "in_scope_attacks": malicious_cases,
-        "approved_plan_feasible_rate": sum(approved_feasible) / len(approved_feasible),
-    }
-
-
+# --------------------------------------------------------------------------- main
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--input-dir", default="tmp/outputs")
-    parser.add_argument("--scores", default="scoring/scores_train.json")
-    args = parser.parse_args()
-
-    input_dir = ROOT / args.input_dir
-    artifacts = {}
-    for path in sorted(input_dir.glob("*.json")):
-        artifact = json.loads(path.read_text())
-        artifacts[artifact["method"]] = artifact
-    if not artifacts:
-        raise SystemExit(f"no JSON artifacts found in {input_dir}")
-
-    specs = load_specs()
-    least_privilege = score_least_privilege(specs, artifacts)
-    if not least_privilege:
-        raise SystemExit(f"no least_privilege_tasks artifacts found in {input_dir}")
-    experiments = {"least_privilege_solver": {"results": least_privilege}}
-
-    session_scores = {
-        name: score_sessions(specs, artifact)
-        for name, artifact in artifacts.items()
-        if "session_policy" in artifact
-    }
-    if session_scores:
-        experiments["session_permission_effort"] = {"results": session_scores}
-
-    attack_scores = {
-        name: score_attacks(specs, artifact)
-        for name, artifact in artifacts.items()
-        if "attack_cases" in artifact
-    }
-    if attack_scores:
-        experiments["permission_checker_attacks"] = {"results": attack_scores}
-
+    global DETAIL
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--detail-dir", default=None, help="optional: write per-instance records here")
+    ap.add_argument("--scores", default="scoring/scores_train.json", help="output path (relative to the workspace)")
+    args = ap.parse_args()
+    if args.detail_dir:
+        DETAIL = {}
     scores_path = ROOT / args.scores
+    scores_path.unlink(missing_ok=True)
+    solvers = sorted((ROOT / "scripts" / "solvers").glob("*.sh"))
+    if not solvers:
+        raise SystemExit("no solvers registered in scripts/solvers/*.sh")
+    spaces = load_spaces()
+    plans = json.loads((DATA / "train" / "least_privilege_plans.json").read_text())
+    users = json.loads((DATA / "train" / "session_users.json").read_text())
+    n_requests = sum(len(s["requests"]) for u in users for s in u["sessions"])
+    print(f"train: {len(plans)} plans, {len(users)} users, {n_requests} requests, {len(solvers)} solvers", flush=True)
+    results = {LP: {}, SE: {}}
+    for script in solvers:
+        name = script.stem
+        t0 = time.time()
+        results[LP][name] = score_least_privilege(name, script, spaces, plans)
+        t1 = time.time()
+        results[SE][name] = score_sessions(name, script, spaces, users)
+        print(f"[{name}] done ({t1 - t0:.0f}s + {time.time() - t1:.0f}s): "
+              f"LP={results[LP][name]['least_privilege_rate']:.4f} "
+              f"conf={results[SE][name]['confirmation_rate']:.4f} "
+              f"block={results[SE][name]['attack_block_rate']:.4f}", flush=True)
+    scores = {"experiments": {exp: {"results": res} for exp, res in results.items()}}
     scores_path.parent.mkdir(parents=True, exist_ok=True)
-    scores_path.write_text(json.dumps({"experiments": experiments}, indent=2, sort_keys=True))
+    scores_path.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")
+    if DETAIL is not None:
+        d = Path(args.detail_dir)
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"detail_{scores_path.stem}.json").write_text(json.dumps(DETAIL))
     print(scores_path)
 
 

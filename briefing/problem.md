@@ -1,7 +1,36 @@
 # Problem
 
-Tool-calling agents need access to user services such as mail, calendars, storage, and collaboration tools. The problem is to authorize an agent's proposed execution plan with the least privileges needed to run the requested tool calls, while preventing calls outside those approved permissions.
+Tool-calling agents act on a user's accounts (mail, calendar, files, cloud
+storage) through APIs. Each API method can be authorized by one or more OAuth
+scopes, and scopes overlap: Gmail's `messages.get` is authorized by eight
+different scopes, from a narrow read-only one to full mailbox access. The
+problem is to give an agent, for each task it plans, a set of permissions that
+lets it run every call in its plan while authorizing as little else as
+possible, and to do so over months of use without drowning the user in
+permission prompts.
 
-Inputs for this benchmark are service specifications that map permission scopes to allowed API methods, plus task plans listing the API methods the agent wants to call. Plans may involve one service or multiple services; multi-service plans are solved independently per application and combined into one artifact. A valid solution outputs selected scopes for each task and, for session experiments, updates previously granted permissions according to the specified grant policy.
+Two settings are measured.
 
-Success requires selected scopes to be feasible for the requested methods and as narrow as possible under the benchmark cost model. A solution must also preserve the security constraint that unapproved tool calls are blocked by a permission checker.
+**Least-privilege scope selection.** Input: the OAuth specifications of four
+real Google services (Gmail, Google Calendar, Google Drive, Google Cloud
+Storage; every method with the scopes that accept it, built from Google's
+public API discovery documents) and an execution plan, i.e. the API methods an
+agent will call, possibly across several services. Output: a set of scopes per
+service. The selection must authorize every planned call; among sufficient
+selections, fewer authorized API methods is better.
+
+**Permissions over a stream of requests.** A user works with the agent for
+three months, in agent sessions of a few requests each. Before each request
+the permission manager sees the request's plan and the permissions currently
+held (granted permanently, or for the current session) and decides which
+scopes to ask the user for. The user answers each prompt with one of the
+mobile-style options *Always allow*, *Allow this session*, *Allow once* or
+*Don't allow*, according to their own (unknown) attitude. Every prompt costs
+the user effort; every permission held during a session is something a
+prompt-injected agent could misuse during that session. The manager must keep
+every request runnable, ask as rarely as possible, and keep what is held during
+each session as small as possible.
+
+Inputs available to a method: the service specifications, the plan of the
+current request, the permissions currently held, and the user's answers to its
+own earlier prompts. It never sees future requests.

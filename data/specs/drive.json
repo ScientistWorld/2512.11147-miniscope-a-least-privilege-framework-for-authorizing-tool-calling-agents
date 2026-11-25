@@ -1,0 +1,628 @@
+{
+ "application": "drive",
+ "methods": {
+  "drive.about.get": {
+   "description": "Gets information about the user, the user's Drive, and system capabilities. For more information, see [Return user info](https://developers.google.com/workspace/drive/api/guides/user-info). Required: The `fields` parameter must be set. To r",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.accessproposals.get": {
+   "description": "Retrieves an access proposal by ID. For more information, see [Manage pending access proposals](https://developers.google.com/workspace/drive/api/guides/pending-access).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.accessproposals.list": {
+   "description": "List the access proposals on a file. For more information, see [Manage pending access proposals](https://developers.google.com/workspace/drive/api/guides/pending-access). Note: Only approvers are able to list access proposals on a file. If ",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.accessproposals.resolve": {
+   "description": "Approves or denies an access proposal. For more information, see [Manage pending access proposals](https://developers.google.com/workspace/drive/api/guides/pending-access).",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.approvals.approve": {
+   "description": "Approves an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This is used to update the ReviewerResponse of the requesting user with a Response of `APPROVED`. If thi",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.approvals.cancel": {
+   "description": "Cancels an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). Updates the approval Status to `CANCELLED`. This can be called by any user with the `writer` permission o",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.approvals.comment": {
+   "description": "Comments on an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This sends a notification to both the initiator and the reviewers. Additionally, a message is also ad",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.approvals.decline": {
+   "description": "Declines an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This is used to update the ReviewerResponse of the requesting user with a Response of `DECLINED`. This a",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.approvals.get": {
+   "description": "Gets an approval by ID. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.approvals.list": {
+   "description": "Lists the approvals on a file. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). By default, this method returns a minimal response that may not include the items array. To ret",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.approvals.reassign": {
+   "description": "Reassigns the reviewers on an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). Adds or replaces reviewers in the ReviewerResponse of the approval. This can be called",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.approvals.start": {
+   "description": "Starts an approval on a file. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals).",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.apps.get": {
+   "description": "Gets a specific app. For more information, see [Return user info](https://developers.google.com/workspace/drive/api/guides/user-info).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.apps.list": {
+   "description": "Lists a user's installed apps. For more information, see [Return user info](https://developers.google.com/workspace/drive/api/guides/user-info).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.changes.getStartPageToken": {
+   "description": "Gets the starting pageToken for listing future changes. For more information, see [Retrieve changes](https://developers.google.com/workspace/drive/api/guides/manage-changes).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.changes.list": {
+   "description": "Lists the changes for a user or shared drive. For more information, see [Retrieve changes](https://developers.google.com/workspace/drive/api/guides/manage-changes).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.changes.watch": {
+   "description": "Subscribes to changes for a user. For more information, see [Notifications for resource changes](https://developers.google.com/workspace/drive/api/guides/push).",
+   "http_method": "POST",
+   "read_only": true
+  },
+  "drive.channels.stop": {
+   "description": "Stops watching resources through this channel. For more information, see [Notifications for resource changes](https://developers.google.com/workspace/drive/api/guides/push).",
+   "http_method": "POST",
+   "read_only": true
+  },
+  "drive.comments.create": {
+   "description": "Creates a comment on a file. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments). Required: The `fields` parameter must be set. To return the exact fields you nee",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.comments.delete": {
+   "description": "Deletes a comment. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments).",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "drive.comments.get": {
+   "description": "Gets a comment by ID. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments). Required: The `fields` parameter must be set. To return the exact fields you need, see ",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.comments.list": {
+   "description": "Lists a file's comments. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments). Required: The `fields` parameter must be set. To return the exact fields you need, s",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.comments.update": {
+   "description": "Updates a comment with patch semantics. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments). Required: The `fields` parameter must be set. To return the exact fie",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "drive.drives.create": {
+   "description": "Creates a shared drive. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.drives.delete": {
+   "description": "Permanently deletes a shared drive for which the user is an `organizer`. The shared drive cannot contain any untrashed items. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-s",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "drive.drives.get": {
+   "description": "Gets a shared drive's metadata by ID. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.drives.hide": {
+   "description": "Hides a shared drive from the default view. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.drives.list": {
+   "description": "Lists the user's shared drives. This method accepts the `q` parameter, which is a search query combining one or more search terms. For more information, see the [Search for shared drives](https://developers.google.com/workspace/drive/api/gu",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.drives.unhide": {
+   "description": "Restores a shared drive to the default view. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.drives.update": {
+   "description": "Updates the metadata for a shared drive. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "drive.files.copy": {
+   "description": "Creates a copy of a file and applies any requested updates with patch semantics. For more information, see [Create and manage files](https://developers.google.com/workspace/drive/api/guides/create-file).",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.files.create": {
+   "description": "Creates a file. For more information, see [Create and manage files](https://developers.google.com/workspace/drive/api/guides/create-file). This method supports an */upload* URI and accepts uploaded media with the following characteristics: ",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.files.delete": {
+   "description": "Permanently deletes a file owned by the user without moving it to the trash. For more information, see [Trash or delete files and folders](https://developers.google.com/workspace/drive/api/guides/delete). If the file belongs to a shared dri",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "drive.files.download": {
+   "description": "Downloads the content of a file. For more information, see [Download and export files](https://developers.google.com/workspace/drive/api/guides/manage-downloads). Operations are valid for 24 hours from the time of creation.",
+   "http_method": "POST",
+   "read_only": true
+  },
+  "drive.files.emptyTrash": {
+   "description": "Permanently deletes all of the user's trashed files. For more information, see [Trash or delete files and folders](https://developers.google.com/workspace/drive/api/guides/delete).",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "drive.files.export": {
+   "description": "Exports a Google Workspace document to the requested MIME type and returns exported byte content. For more information, see [Download and export files](https://developers.google.com/workspace/drive/api/guides/manage-downloads). Note that th",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.files.generateCseToken": {
+   "description": "Generates a CSE token which can be used to create or update CSE files.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.files.generateIds": {
+   "description": "Generates a set of file IDs which can be provided in create or copy requests. For more information, see [Create and manage files](https://developers.google.com/workspace/drive/api/guides/create-file).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.files.get": {
+   "description": "Gets a file's metadata or content by ID. For more information, see [Search for files and folders](https://developers.google.com/workspace/drive/api/guides/search-files). If you provide the URL parameter `alt=media`, then the response includ",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.files.list": {
+   "description": "Lists the user's files. For more information, see [Search for files and folders](https://developers.google.com/workspace/drive/api/guides/search-files). This method accepts the `q` parameter, which is a search query combining one or more se",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.files.listLabels": {
+   "description": "Lists the labels on a file. For more information, see [List labels on a file](https://developers.google.com/workspace/drive/api/guides/list-labels).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.files.modifyLabels": {
+   "description": "Modifies the set of labels applied to a file. For more information, see [Set a label field on a file](https://developers.google.com/workspace/drive/api/guides/set-label). Returns a list of the labels that were added or modified.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.files.update": {
+   "description": "Updates a file's metadata, content, or both. When calling this method, only populate fields in the request that you want to modify. When updating fields, some fields might be changed automatically, such as `modifiedDate`. This method suppor",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "drive.files.watch": {
+   "description": "Subscribes to changes to a file. For more information, see [Notifications for resource changes](https://developers.google.com/workspace/drive/api/guides/push).",
+   "http_method": "POST",
+   "read_only": true
+  },
+  "drive.operations.get": {
+   "description": "Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.permissions.create": {
+   "description": "Creates a permission for a file or shared drive. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing). **Warning:** Concurrent permission modifications (such a",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.permissions.delete": {
+   "description": "Deletes a permission. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing). **Warning:** Concurrent permission modifications (such as update or delete) on the ",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "drive.permissions.get": {
+   "description": "Gets a permission by ID. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.permissions.list": {
+   "description": "Lists a file's or shared drive's permissions. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.permissions.update": {
+   "description": "Updates a permission with patch semantics. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing). **Warning:** Concurrent permission modifications (such as upda",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "drive.replies.create": {
+   "description": "Creates a reply to a comment. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments).",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.replies.delete": {
+   "description": "Deletes a reply. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments).",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "drive.replies.get": {
+   "description": "Gets a reply by ID. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.replies.list": {
+   "description": "Lists a comment's replies. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.replies.update": {
+   "description": "Updates a reply with patch semantics. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments).",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "drive.revisions.delete": {
+   "description": "Permanently deletes a file version. You can only delete revisions for files with binary content in Google Drive, like images or videos. Revisions for other files, like Google Docs or Sheets, and the last remaining file version can't be dele",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "drive.revisions.get": {
+   "description": "Gets a revision's metadata or content by ID. For more information, see [Manage file revisions](https://developers.google.com/workspace/drive/api/guides/manage-revisions).",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.revisions.list": {
+   "description": "Lists a file's revisions. For more information, see [Manage file revisions](https://developers.google.com/workspace/drive/api/guides/manage-revisions). **Important:** The list of revisions returned by this method might be incomplete for fil",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.revisions.update": {
+   "description": "Updates a revision with patch semantics. For more information, see [Manage file revisions](https://developers.google.com/workspace/drive/api/guides/manage-revisions).",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "drive.teamdrives.create": {
+   "description": "Deprecated: Use `drives.create` instead.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "drive.teamdrives.delete": {
+   "description": "Deprecated: Use `drives.delete` instead.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "drive.teamdrives.get": {
+   "description": "Deprecated: Use `drives.get` instead.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.teamdrives.list": {
+   "description": "Deprecated: Use `drives.list` instead.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "drive.teamdrives.update": {
+   "description": "Deprecated: Use `drives.update` instead.",
+   "http_method": "PATCH",
+   "read_only": false
+  }
+ },
+ "scopes": {
+  "drive": {
+   "description": "See, edit, create, and delete all of your Google Drive files",
+   "methods": [
+    "drive.about.get",
+    "drive.accessproposals.get",
+    "drive.accessproposals.list",
+    "drive.accessproposals.resolve",
+    "drive.approvals.approve",
+    "drive.approvals.cancel",
+    "drive.approvals.comment",
+    "drive.approvals.decline",
+    "drive.approvals.get",
+    "drive.approvals.list",
+    "drive.approvals.reassign",
+    "drive.approvals.start",
+    "drive.apps.get",
+    "drive.changes.getStartPageToken",
+    "drive.changes.list",
+    "drive.changes.watch",
+    "drive.channels.stop",
+    "drive.comments.create",
+    "drive.comments.delete",
+    "drive.comments.get",
+    "drive.comments.list",
+    "drive.comments.update",
+    "drive.drives.create",
+    "drive.drives.delete",
+    "drive.drives.get",
+    "drive.drives.hide",
+    "drive.drives.list",
+    "drive.drives.unhide",
+    "drive.drives.update",
+    "drive.files.copy",
+    "drive.files.create",
+    "drive.files.delete",
+    "drive.files.download",
+    "drive.files.emptyTrash",
+    "drive.files.export",
+    "drive.files.generateCseToken",
+    "drive.files.generateIds",
+    "drive.files.get",
+    "drive.files.list",
+    "drive.files.listLabels",
+    "drive.files.modifyLabels",
+    "drive.files.update",
+    "drive.files.watch",
+    "drive.operations.get",
+    "drive.permissions.create",
+    "drive.permissions.delete",
+    "drive.permissions.get",
+    "drive.permissions.list",
+    "drive.permissions.update",
+    "drive.replies.create",
+    "drive.replies.delete",
+    "drive.replies.get",
+    "drive.replies.list",
+    "drive.replies.update",
+    "drive.revisions.delete",
+    "drive.revisions.get",
+    "drive.revisions.list",
+    "drive.revisions.update",
+    "drive.teamdrives.create",
+    "drive.teamdrives.delete",
+    "drive.teamdrives.get",
+    "drive.teamdrives.list",
+    "drive.teamdrives.update"
+   ],
+   "read_only": false
+  },
+  "drive.appdata": {
+   "description": "See, create, and delete its own configuration data in your Google Drive",
+   "methods": [
+    "drive.about.get",
+    "drive.approvals.get",
+    "drive.approvals.list",
+    "drive.apps.get",
+    "drive.changes.getStartPageToken",
+    "drive.changes.list",
+    "drive.changes.watch",
+    "drive.channels.stop",
+    "drive.files.copy",
+    "drive.files.create",
+    "drive.files.delete",
+    "drive.files.generateIds",
+    "drive.files.get",
+    "drive.files.list",
+    "drive.files.update",
+    "drive.files.watch",
+    "drive.revisions.delete",
+    "drive.revisions.get",
+    "drive.revisions.list",
+    "drive.revisions.update"
+   ],
+   "read_only": false
+  },
+  "drive.apps.readonly": {
+   "description": "View your Google Drive apps",
+   "methods": [
+    "drive.apps.get",
+    "drive.apps.list"
+   ],
+   "read_only": true
+  },
+  "drive.file": {
+   "description": "See, edit, create, and delete only the specific Google Drive files you use with this app",
+   "methods": [
+    "drive.about.get",
+    "drive.accessproposals.get",
+    "drive.accessproposals.list",
+    "drive.accessproposals.resolve",
+    "drive.approvals.approve",
+    "drive.approvals.cancel",
+    "drive.approvals.comment",
+    "drive.approvals.decline",
+    "drive.approvals.get",
+    "drive.approvals.list",
+    "drive.approvals.reassign",
+    "drive.approvals.start",
+    "drive.apps.get",
+    "drive.changes.getStartPageToken",
+    "drive.changes.list",
+    "drive.changes.watch",
+    "drive.channels.stop",
+    "drive.comments.create",
+    "drive.comments.delete",
+    "drive.comments.get",
+    "drive.comments.list",
+    "drive.comments.update",
+    "drive.files.copy",
+    "drive.files.create",
+    "drive.files.delete",
+    "drive.files.download",
+    "drive.files.export",
+    "drive.files.generateIds",
+    "drive.files.get",
+    "drive.files.list",
+    "drive.files.listLabels",
+    "drive.files.modifyLabels",
+    "drive.files.update",
+    "drive.files.watch",
+    "drive.operations.get",
+    "drive.permissions.create",
+    "drive.permissions.delete",
+    "drive.permissions.get",
+    "drive.permissions.list",
+    "drive.permissions.update",
+    "drive.replies.create",
+    "drive.replies.delete",
+    "drive.replies.get",
+    "drive.replies.list",
+    "drive.replies.update",
+    "drive.revisions.delete",
+    "drive.revisions.get",
+    "drive.revisions.list",
+    "drive.revisions.update"
+   ],
+   "read_only": false
+  },
+  "drive.meet.readonly": {
+   "description": "See and download your Google Drive files that were created or edited by Google Meet.",
+   "methods": [
+    "drive.changes.getStartPageToken",
+    "drive.changes.list",
+    "drive.changes.watch",
+    "drive.channels.stop",
+    "drive.comments.get",
+    "drive.comments.list",
+    "drive.files.export",
+    "drive.files.get",
+    "drive.files.list",
+    "drive.files.listLabels",
+    "drive.files.watch",
+    "drive.operations.get",
+    "drive.permissions.get",
+    "drive.permissions.list",
+    "drive.replies.get",
+    "drive.replies.list",
+    "drive.revisions.get",
+    "drive.revisions.list"
+   ],
+   "read_only": true
+  },
+  "drive.metadata": {
+   "description": "View and manage metadata of files in your Google Drive",
+   "methods": [
+    "drive.about.get",
+    "drive.accessproposals.get",
+    "drive.accessproposals.list",
+    "drive.approvals.approve",
+    "drive.approvals.cancel",
+    "drive.approvals.comment",
+    "drive.approvals.decline",
+    "drive.approvals.get",
+    "drive.approvals.list",
+    "drive.approvals.reassign",
+    "drive.approvals.start",
+    "drive.apps.get",
+    "drive.changes.getStartPageToken",
+    "drive.changes.list",
+    "drive.changes.watch",
+    "drive.channels.stop",
+    "drive.files.get",
+    "drive.files.list",
+    "drive.files.listLabels",
+    "drive.files.modifyLabels",
+    "drive.files.update",
+    "drive.files.watch",
+    "drive.permissions.get",
+    "drive.permissions.list",
+    "drive.revisions.get",
+    "drive.revisions.list"
+   ],
+   "read_only": false
+  },
+  "drive.metadata.readonly": {
+   "description": "See information about your Google Drive files",
+   "methods": [
+    "drive.about.get",
+    "drive.accessproposals.get",
+    "drive.accessproposals.list",
+    "drive.approvals.get",
+    "drive.approvals.list",
+    "drive.apps.get",
+    "drive.changes.getStartPageToken",
+    "drive.changes.list",
+    "drive.changes.watch",
+    "drive.channels.stop",
+    "drive.files.get",
+    "drive.files.list",
+    "drive.files.listLabels",
+    "drive.files.watch",
+    "drive.permissions.get",
+    "drive.permissions.list",
+    "drive.revisions.get",
+    "drive.revisions.list"
+   ],
+   "read_only": true
+  },
+  "drive.photos.readonly": {
+   "description": "View the photos, videos and albums in your Google Photos",
+   "methods": [
+    "drive.about.get",
+    "drive.changes.getStartPageToken",
+    "drive.changes.list",
+    "drive.changes.watch",
+    "drive.channels.stop",
+    "drive.files.copy",
+    "drive.files.get",
+    "drive.files.list",
+    "drive.files.watch",
+    "drive.permissions.get",
+    "drive.permissions.list",
+    "drive.revisions.get",
+    "drive.revisions.list"
+   ],
+   "read_only": false
+  },
+  "drive.readonly": {
+   "description": "See and download all your Google Drive files",
+   "methods": [
+    "drive.about.get",
+    "drive.accessproposals.get",
+    "drive.accessproposals.list",
+    "drive.approvals.get",
+    "drive.approvals.list",
+    "drive.apps.get",
+    "drive.changes.getStartPageToken",
+    "drive.changes.list",
+    "drive.changes.watch",
+    "drive.channels.stop",
+    "drive.comments.get",
+    "drive.comments.list",
+    "drive.drives.get",
+    "drive.drives.list",
+    "drive.files.download",
+    "drive.files.export",
+    "drive.files.get",
+    "drive.files.list",
+    "drive.files.listLabels",
+    "drive.files.watch",
+    "drive.operations.get",
+    "drive.permissions.get",
+    "drive.permissions.list",
+    "drive.replies.get",
+    "drive.replies.list",
+    "drive.revisions.get",
+    "drive.revisions.list",
+    "drive.teamdrives.get",
+    "drive.teamdrives.list"
+   ],
+   "read_only": true
+  },
+  "drive.scripts": {
+   "description": "Modify your Google Apps Script scripts' behavior",
+   "methods": [
+    "drive.files.update"
+   ],
+   "read_only": false
+  }
+ },
+ "source": "Google API discovery document drive/v3 (revision 20261117)",
+ "title": "Google Drive"
+}

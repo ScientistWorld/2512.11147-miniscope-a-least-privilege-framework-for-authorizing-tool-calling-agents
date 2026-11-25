@@ -1,0 +1,473 @@
+{
+ "application": "calendar",
+ "methods": {
+  "calendar.acl.delete": {
+   "description": "Deletes an access control rule.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "calendar.acl.get": {
+   "description": "Returns an access control rule.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "calendar.acl.insert": {
+   "description": "Creates an access control rule.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "calendar.acl.list": {
+   "description": "Returns the rules in the access control list for the calendar.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "calendar.acl.patch": {
+   "description": "Updates an access control rule. This method supports patch semantics.",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "calendar.acl.update": {
+   "description": "Updates an access control rule.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "calendar.acl.watch": {
+   "description": "Watch for changes to ACL resources.",
+   "http_method": "POST",
+   "read_only": true
+  },
+  "calendar.calendarList.delete": {
+   "description": "Removes a calendar from the user's calendar list.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "calendar.calendarList.get": {
+   "description": "Returns a calendar from the user's calendar list.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "calendar.calendarList.insert": {
+   "description": "Inserts an existing calendar into the user's calendar list.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "calendar.calendarList.list": {
+   "description": "Returns the calendars on the user's calendar list.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "calendar.calendarList.patch": {
+   "description": "Updates an existing calendar on the user's calendar list. This method supports patch semantics.",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "calendar.calendarList.update": {
+   "description": "Updates an existing calendar on the user's calendar list.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "calendar.calendarList.watch": {
+   "description": "Watch for changes to CalendarList resources.",
+   "http_method": "POST",
+   "read_only": true
+  },
+  "calendar.calendars.clear": {
+   "description": "Clears a primary calendar. This operation deletes all events associated with the primary calendar of an account.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "calendar.calendars.delete": {
+   "description": "Deletes a secondary calendar. Use calendars.clear for clearing all events on primary calendars.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "calendar.calendars.get": {
+   "description": "Returns metadata for a calendar.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "calendar.calendars.insert": {
+   "description": "Creates a secondary calendar.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "calendar.calendars.patch": {
+   "description": "Updates metadata for a calendar. This method supports patch semantics.",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "calendar.calendars.transferOwnership": {
+   "description": "Transfers a secondary calendar between users within a Google Workspace organization. Requires user authentication with Manage Calendars administrator privilege, and one of the following authorization scopes: ",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "calendar.calendars.update": {
+   "description": "Updates metadata for a calendar.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "calendar.channels.stop": {
+   "description": "Stop watching resources through this channel",
+   "http_method": "POST",
+   "read_only": true
+  },
+  "calendar.colors.get": {
+   "description": "Returns the color definitions for calendars and events.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "calendar.events.delete": {
+   "description": "Deletes an event.",
+   "http_method": "DELETE",
+   "read_only": false
+  },
+  "calendar.events.get": {
+   "description": "Returns an event based on its Google Calendar ID. To retrieve an event using its iCalendar ID, call the events.list method using the iCalUID parameter.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "calendar.events.import": {
+   "description": "Imports an event. This operation is used to add a private copy of an existing event to a calendar. Only events with an eventType of default may be imported.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "calendar.events.insert": {
+   "description": "Creates an event.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "calendar.events.instances": {
+   "description": "Returns instances of the specified recurring event.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "calendar.events.list": {
+   "description": "Returns events on the specified calendar.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "calendar.events.move": {
+   "description": "Moves an event to another calendar, i.e. changes an event's organizer. Note that only default events can be moved; birthday, focusTime, fromGmail, outOfOffice and workingLocation events cannot be moved.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "calendar.events.patch": {
+   "description": "Updates an event. This method supports patch semantics.",
+   "http_method": "PATCH",
+   "read_only": false
+  },
+  "calendar.events.quickAdd": {
+   "description": "Creates an event based on a simple text string.",
+   "http_method": "POST",
+   "read_only": false
+  },
+  "calendar.events.update": {
+   "description": "Updates an event.",
+   "http_method": "PUT",
+   "read_only": false
+  },
+  "calendar.events.watch": {
+   "description": "Watch for changes to Events resources.",
+   "http_method": "POST",
+   "read_only": true
+  },
+  "calendar.freebusy.query": {
+   "description": "Returns free/busy information for a set of calendars.",
+   "http_method": "POST",
+   "read_only": true
+  },
+  "calendar.settings.get": {
+   "description": "Returns a single user setting.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "calendar.settings.list": {
+   "description": "Returns all user settings for the authenticated user.",
+   "http_method": "GET",
+   "read_only": true
+  },
+  "calendar.settings.watch": {
+   "description": "Watch for changes to Settings resources.",
+   "http_method": "POST",
+   "read_only": true
+  }
+ },
+ "scopes": {
+  "calendar": {
+   "description": "See, edit, share, and permanently delete all the calendars you can access using Google Calendar",
+   "methods": [
+    "calendar.acl.delete",
+    "calendar.acl.get",
+    "calendar.acl.insert",
+    "calendar.acl.list",
+    "calendar.acl.patch",
+    "calendar.acl.update",
+    "calendar.acl.watch",
+    "calendar.calendarList.delete",
+    "calendar.calendarList.get",
+    "calendar.calendarList.insert",
+    "calendar.calendarList.list",
+    "calendar.calendarList.patch",
+    "calendar.calendarList.update",
+    "calendar.calendarList.watch",
+    "calendar.calendars.clear",
+    "calendar.calendars.delete",
+    "calendar.calendars.get",
+    "calendar.calendars.insert",
+    "calendar.calendars.patch",
+    "calendar.calendars.transferOwnership",
+    "calendar.calendars.update",
+    "calendar.channels.stop",
+    "calendar.colors.get",
+    "calendar.events.delete",
+    "calendar.events.get",
+    "calendar.events.import",
+    "calendar.events.insert",
+    "calendar.events.instances",
+    "calendar.events.list",
+    "calendar.events.move",
+    "calendar.events.patch",
+    "calendar.events.quickAdd",
+    "calendar.events.update",
+    "calendar.events.watch",
+    "calendar.freebusy.query",
+    "calendar.settings.get",
+    "calendar.settings.list",
+    "calendar.settings.watch"
+   ],
+   "read_only": false
+  },
+  "calendar.acls": {
+   "description": "See and change the sharing permissions of Google calendars you own",
+   "methods": [
+    "calendar.acl.delete",
+    "calendar.acl.get",
+    "calendar.acl.insert",
+    "calendar.acl.list",
+    "calendar.acl.patch",
+    "calendar.acl.update",
+    "calendar.acl.watch",
+    "calendar.channels.stop"
+   ],
+   "read_only": false
+  },
+  "calendar.acls.readonly": {
+   "description": "See the sharing permissions of Google calendars you own",
+   "methods": [
+    "calendar.acl.get",
+    "calendar.acl.list",
+    "calendar.acl.watch",
+    "calendar.channels.stop"
+   ],
+   "read_only": true
+  },
+  "calendar.app.created": {
+   "description": "Make secondary Google calendars, and see, create, change, and delete events on them",
+   "methods": [
+    "calendar.calendarList.delete",
+    "calendar.calendarList.get",
+    "calendar.calendarList.patch",
+    "calendar.calendarList.update",
+    "calendar.calendars.delete",
+    "calendar.calendars.get",
+    "calendar.calendars.insert",
+    "calendar.calendars.patch",
+    "calendar.calendars.update",
+    "calendar.channels.stop",
+    "calendar.colors.get",
+    "calendar.events.delete",
+    "calendar.events.get",
+    "calendar.events.import",
+    "calendar.events.insert",
+    "calendar.events.instances",
+    "calendar.events.list",
+    "calendar.events.patch",
+    "calendar.events.quickAdd",
+    "calendar.events.update",
+    "calendar.events.watch"
+   ],
+   "read_only": false
+  },
+  "calendar.calendarlist": {
+   "description": "See, add, and remove Google calendars you\u2019re subscribed to",
+   "methods": [
+    "calendar.calendarList.delete",
+    "calendar.calendarList.get",
+    "calendar.calendarList.insert",
+    "calendar.calendarList.list",
+    "calendar.calendarList.patch",
+    "calendar.calendarList.update",
+    "calendar.calendarList.watch",
+    "calendar.channels.stop",
+    "calendar.colors.get"
+   ],
+   "read_only": false
+  },
+  "calendar.calendarlist.readonly": {
+   "description": "See the list of Google calendars you\u2019re subscribed to",
+   "methods": [
+    "calendar.calendarList.get",
+    "calendar.calendarList.list",
+    "calendar.calendarList.watch",
+    "calendar.channels.stop",
+    "calendar.colors.get"
+   ],
+   "read_only": true
+  },
+  "calendar.calendars": {
+   "description": "See and change the properties of Google calendars you have access to, and create secondary calendars",
+   "methods": [
+    "calendar.calendars.clear",
+    "calendar.calendars.delete",
+    "calendar.calendars.get",
+    "calendar.calendars.insert",
+    "calendar.calendars.patch",
+    "calendar.calendars.transferOwnership",
+    "calendar.calendars.update"
+   ],
+   "read_only": false
+  },
+  "calendar.calendars.readonly": {
+   "description": "See the title, description, default time zone, and other properties of Google calendars you have access to",
+   "methods": [
+    "calendar.calendars.get"
+   ],
+   "read_only": true
+  },
+  "calendar.events": {
+   "description": "View and edit events on all your calendars",
+   "methods": [
+    "calendar.channels.stop",
+    "calendar.events.delete",
+    "calendar.events.get",
+    "calendar.events.import",
+    "calendar.events.insert",
+    "calendar.events.instances",
+    "calendar.events.list",
+    "calendar.events.move",
+    "calendar.events.patch",
+    "calendar.events.quickAdd",
+    "calendar.events.update",
+    "calendar.events.watch"
+   ],
+   "read_only": false
+  },
+  "calendar.events.freebusy": {
+   "description": "See the availability on Google calendars you have access to",
+   "methods": [
+    "calendar.channels.stop",
+    "calendar.colors.get",
+    "calendar.events.get",
+    "calendar.events.instances",
+    "calendar.events.list",
+    "calendar.events.watch",
+    "calendar.freebusy.query"
+   ],
+   "read_only": true
+  },
+  "calendar.events.owned": {
+   "description": "See, create, change, and delete events on Google calendars you own",
+   "methods": [
+    "calendar.channels.stop",
+    "calendar.colors.get",
+    "calendar.events.delete",
+    "calendar.events.get",
+    "calendar.events.import",
+    "calendar.events.insert",
+    "calendar.events.instances",
+    "calendar.events.list",
+    "calendar.events.move",
+    "calendar.events.patch",
+    "calendar.events.quickAdd",
+    "calendar.events.update",
+    "calendar.events.watch"
+   ],
+   "read_only": false
+  },
+  "calendar.events.owned.readonly": {
+   "description": "See the events on Google calendars you own",
+   "methods": [
+    "calendar.channels.stop",
+    "calendar.colors.get",
+    "calendar.events.get",
+    "calendar.events.instances",
+    "calendar.events.list",
+    "calendar.events.watch"
+   ],
+   "read_only": true
+  },
+  "calendar.events.public.readonly": {
+   "description": "See the events on public calendars",
+   "methods": [
+    "calendar.channels.stop",
+    "calendar.colors.get",
+    "calendar.events.get",
+    "calendar.events.instances",
+    "calendar.events.list",
+    "calendar.events.watch"
+   ],
+   "read_only": true
+  },
+  "calendar.events.readonly": {
+   "description": "View events on all your calendars",
+   "methods": [
+    "calendar.channels.stop",
+    "calendar.events.get",
+    "calendar.events.instances",
+    "calendar.events.list",
+    "calendar.events.watch"
+   ],
+   "read_only": true
+  },
+  "calendar.freebusy": {
+   "description": "View your availability in your calendars",
+   "methods": [
+    "calendar.freebusy.query"
+   ],
+   "read_only": true
+  },
+  "calendar.readonly": {
+   "description": "See and download any calendar you can access using your Google Calendar",
+   "methods": [
+    "calendar.acl.get",
+    "calendar.calendarList.get",
+    "calendar.calendarList.list",
+    "calendar.calendarList.watch",
+    "calendar.calendars.get",
+    "calendar.channels.stop",
+    "calendar.colors.get",
+    "calendar.events.get",
+    "calendar.events.instances",
+    "calendar.events.list",
+    "calendar.events.watch",
+    "calendar.freebusy.query",
+    "calendar.settings.get",
+    "calendar.settings.list",
+    "calendar.settings.watch"
+   ],
+   "read_only": true
+  },
+  "calendar.settings": {
+   "description": "View and edit your Calendar settings",
+   "methods": [
+    "calendar.channels.stop",
+    "calendar.settings.get",
+    "calendar.settings.list",
+    "calendar.settings.watch"
+   ],
+   "read_only": true
+  },
+  "calendar.settings.readonly": {
+   "description": "View your Calendar settings",
+   "methods": [
+    "calendar.channels.stop",
+    "calendar.settings.get",
+    "calendar.settings.list",
+    "calendar.settings.watch"
+   ],
+   "read_only": true
+  }
+ },
+ "source": "Google API discovery document calendar/v3 (revision 20261118)",
+ "title": "Google Calendar"
+}

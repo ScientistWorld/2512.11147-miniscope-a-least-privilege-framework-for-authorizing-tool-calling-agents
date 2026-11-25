@@ -46,3 +46,8 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
+
+### [2026-11-25] - core_claim_plus
+- Hardening: rebuilt the benchmark on the real Gmail/Calendar/Drive/Cloud Storage OAuth specifications from Google's discovery documents; replaced artifact replay with online solver queries on in-memory held-out plans and users.
+- Restored the paper's session model (Always / session / once / deny lifetimes, four user types) and added injected-call blocking and session overprivilege as the constraint side of user effort.
+- Reference = paper's hierarchy + least-privilege ILP with a deterministic tie-break; restored the missing method code (the `core.*` ignore rule is gone).
